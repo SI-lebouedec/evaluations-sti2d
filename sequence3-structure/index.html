@@ -1,0 +1,1531 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Évaluation Séquence 3 – Structure</title>
+<style>
+/* Même construction que le carnet de chantier et le jeu (bandeau de plan quadrillé, cartes à cartouche),
+   mais en brique et vert-de-gris pour ne pas les confondre. */
+:root{
+  color-scheme: light;
+  --fond:#f7f2ee; --quadrillage:rgba(143,58,36,.06); --carte:#ffffff; --champ:#ffffff; --trait:#e3d2c7;
+  --encre:#2a1a14; --encre-2:#6b564b;
+  --brique:#8f3a24; --brique-fonce:#6b2817; --brique-clair:#f7e5dc; --sur-brique:#ffffff;
+  --entete:#4a1d14; --entete-fin:#8f3a24; --entete-2:#f3d6c8;
+  --accent:#3f8f7b; --accent-clair:#dcefe8; --accent-texte:#245b4d;
+  --good:#24683f; --good-bg:#e2f2e8; --bad:#b3261e; --bad-bg:#fbe6e4; --warn:#8a5000; --warn-bg:#fdefd6;
+  --r:12px; --font:Arial, Calibri, "Helvetica Neue", Helvetica, sans-serif; --mono:Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --fond:#1a1310; --quadrillage:rgba(208,105,75,.06); --carte:#241a16; --champ:#1d1512; --trait:#433128;
+    --encre:#f3e9e3; --encre-2:#c4aea3; --brique:#c95e40; --brique-fonce:#e08263; --brique-clair:#3a231b; --sur-brique:#fff;
+    --entete:#2b120c; --entete-fin:#5a2416; --entete-2:#f0c9b8; --accent:#5cb59c; --accent-clair:#1e3530; --accent-texte:#8fd3c0;
+    --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --fond:#1a1310; --quadrillage:rgba(208,105,75,.06); --carte:#241a16; --champ:#1d1512; --trait:#433128;
+  --encre:#f3e9e3; --encre-2:#c4aea3; --brique:#c95e40; --brique-fonce:#e08263; --brique-clair:#3a231b; --sur-brique:#fff;
+  --entete:#2b120c; --entete-fin:#5a2416; --entete-2:#f0c9b8; --accent:#5cb59c; --accent-clair:#1e3530; --accent-texte:#8fd3c0;
+  --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background-color:var(--fond);background-image:linear-gradient(var(--quadrillage) 1px,transparent 1px),linear-gradient(90deg,var(--quadrillage) 1px,transparent 1px);background-size:24px 24px;
+  color:var(--encre);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;padding-bottom:60px;}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px;}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0;}
+h2{font-size:19px;margin:28px 0 10px;color:var(--brique);display:flex;gap:10px;align-items:baseline;}
+h2 .lettre{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:var(--brique);color:var(--sur-brique);font-size:17px;flex:none;}
+p{margin:0 0 10px;}
+.muted{color:var(--encre-2);} .small{font-size:15px;}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brique);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.label::before{content:"";width:9px;height:9px;background:var(--accent);flex:none;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+.top{background-color:var(--entete);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(120deg,var(--entete) 0%,var(--entete-fin) 100%);
+  background-size:16px 16px,16px 16px,auto;color:#fff;padding:18px 0 16px;padding-top:calc(18px + env(safe-area-inset-top));border-bottom:4px solid var(--accent);}
+.top .wrap{display:flex;align-items:center;gap:14px;}
+.top .logo{width:44px;height:44px;flex:none;}
+.top h1{font-size:21px;color:#fff;}
+.top .sub{font-size:15px;color:var(--entete-2);margin-top:2px;}
+.bandeau{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.bandeau span{font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 10px;color:var(--entete-2);}
+
+.card{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:16px;margin:14px 0;}
+.card.cle{background-image:linear-gradient(150deg,var(--carte) 45%,var(--accent-clair) 100%);border-top:3px solid var(--accent);}
+.card.plat{background:transparent;border-style:dashed;}
+label.lab{display:block;font-size:15px;font-weight:700;margin:12px 0 5px;}
+input[type=text],input[type=password],select{font-family:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:2px solid var(--trait);border-radius:8px;background:var(--champ);color:var(--encre);max-width:100%;}
+input.large{width:100%;}
+input:focus,select:focus{outline:none;border-color:var(--accent);}
+button{font-family:inherit;font-size:inherit;color:inherit;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:var(--r);border:2px solid var(--brique);background:var(--brique);color:var(--sur-brique);font-weight:700;cursor:pointer;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn.sec{background:transparent;color:var(--brique);}
+.btn.vert{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lien{background:none;border:none;color:var(--brique);text-decoration:underline;cursor:pointer;font-size:15px;padding:6px 2px;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+.status{font-size:15px;color:var(--encre-2);margin-top:8px;min-height:1.2em;text-align:center;}
+.status.err{color:var(--bad);}
+ul.regles{margin:0;padding-left:20px;font-size:15px;color:var(--encre-2);} ul.regles li{margin:3px 0;}
+
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.tab{flex:1 1 140px;min-height:44px;padding:8px 10px;border-radius:8px;border:2px solid var(--trait);background:var(--champ);color:var(--encre-2);cursor:pointer;font-weight:700;font-size:15px;}
+.tab.active{border-color:var(--brique);background:var(--brique-clair);color:var(--brique);}
+
+.progress-bar{position:sticky;top:0;z-index:5;background:var(--entete);color:var(--entete-2);padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:14px;border-bottom:3px solid var(--accent);}
+#pb-eleve{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%;}
+.track{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s;}
+
+.q .q-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.q-num{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--brique);font-weight:700;}
+.q-pts{font-size:14px;color:var(--encre-2);white-space:nowrap;font-weight:700;}
+.q-enonce{margin:0 0 10px;}
+.tab-aciers{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:14px;background:var(--brique-clair);padding:4px 8px;border-radius:6px;}
+figure.fig{margin:8px 0 12px;}
+svg.schema{max-width:100%;height:auto;display:block;border:1px solid var(--trait);border-radius:8px;}
+.champ{margin:12px 0;}
+.champ .lbl{font-weight:700;margin-right:6px;}
+.ligne-rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;}
+.ligne-rep input[type=text]{width:170px;}
+.qcm{display:flex;flex-direction:column;gap:7px;margin-top:6px;}
+.qcm label{display:flex;gap:10px;align-items:flex-start;background:var(--champ);border:2px solid var(--trait);border-radius:8px;padding:10px 12px;cursor:pointer;}
+.qcm input{accent-color:var(--brique);margin-top:5px;flex:none;width:18px;height:18px;}
+.qcm label:has(input:checked){border-color:var(--brique);background:var(--brique-clair);}
+.formule{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:10px 12px;margin:10px 0;}
+.formule .titre{font-size:15px;color:var(--encre-2);margin-bottom:6px;}
+.toks{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.tok{display:inline-flex;flex-direction:column;gap:3px;align-items:center;}
+.tok .sym-fixe{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;padding:2px 6px;}
+.tok select{font-size:16px;padding:6px 2px;min-height:40px;width:68px;}
+.tok select.o{width:50px;}
+.tok select.u{font-size:12px;padding:3px 1px;min-height:32px;width:68px;color:var(--encre-2);}
+.tok.txt{font-family:Georgia,"Times New Roman",serif;font-size:19px;}
+.fb{margin-top:10px;font-size:15px;padding:8px 12px;border-radius:8px;display:none;font-weight:700;}
+.fb.ok{display:block;background:var(--good-bg);color:var(--good);}
+.fb.mid{display:block;background:var(--warn-bg);color:var(--warn);}
+.fb.ko{display:block;background:var(--bad-bg);color:var(--bad);}
+.corr{display:none;margin-top:8px;font-size:15px;border-left:4px solid var(--accent);background:var(--accent-clair);border-radius:0 8px 8px 0;padding:8px 12px;}
+.corr p{margin:4px 0;}
+.corr .inut{color:var(--encre-2);font-style:italic;}
+.corr .err{color:var(--bad);}
+.ok-mark{color:var(--good);font-weight:700;} .ko-mark{color:var(--bad);font-weight:700;}
+.score{text-align:center;}
+.score .big{font-size:56px;font-weight:700;color:var(--brique);line-height:1.1;margin:6px 0;}
+.score .big small{font-size:24px;color:var(--encre-2);}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;}
+.parts div{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;text-align:left;}
+.parts span{display:block;font-size:13px;color:var(--encre-2);}
+.parts b{font-size:20px;color:var(--brique);}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;}
+table.tb th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--encre-2);border-bottom:2px solid var(--trait);padding:6px 4px;}
+table.tb td{border-bottom:1px solid var(--trait);padding:6px 4px;vertical-align:top;}
+table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--brique-clair);}
+.scroll{overflow-x:auto;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
+.kpis div{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;}
+.kpis b{display:block;font-size:24px;color:var(--brique);} .kpis span{font-size:13px;color:var(--encre-2);}
+.barre{height:10px;background:var(--trait);border-radius:99px;overflow:hidden;min-width:60px;}
+.barre i{display:block;height:100%;background:var(--accent);}
+.pastille{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--brique-clair);color:var(--brique);font-weight:700;}
+.card,.q-enonce,.corr,.formule .titre{user-select:none;-webkit-user-select:none;}
+[hidden]{display:none !important;}
+@media (max-width:520px){ .ligne-rep input[type=text]{width:140px;} .actions .btn{width:100%;} body{font-size:16px;} }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="pb" hidden>
+  <span id="pb-eleve"></span><span id="pb-txt">0 / 14</span>
+  <div class="track"><div class="fill" id="pb-fill"></div></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="8" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)"/><rect x="8" y="10" width="28" height="5" fill="#fff"/><rect x="11" y="15" width="4" height="18" fill="#fff"/><rect x="29" y="15" width="4" height="18" fill="#fff"/><path d="M6 33h32" stroke="#5cb59c" stroke-width="3"/><path d="M8 37l4-4M14 37l4-4M20 37l4-4M26 37l4-4M32 37l4-4" stroke="#5cb59c" stroke-width="1.5"/></svg>
+    <div style="flex:1;min-width:0">
+      <h1>Séquence 3 — Dimensionner une structure</h1>
+      <div class="sub">Évaluation intermédiaire · Terminale STI2D AC</div>
+      <div class="bandeau"><span>14 questions</span><span>note sur 20</span><span>25 à 35 min</span><span>brouillon + calculatrice</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="card" id="rules">
+  <div class="label">Avant de commencer</div>
+  <ul class="regles">
+    <li>Pose tes calculs au brouillon : ce que l’on cherche, la formule, la formule isolée, l’application numérique, puis le résultat avec son unité.</li>
+    <li>Chaque réponse chiffrée se note sur la valeur <b>et</b> sur l’unité choisie dans le menu. Tu peux écrire 0,000308, 3,08e-4 ou 3,08×10^-4.</li>
+    <li>Certaines données ne servent à rien : à toi de trier.</li>
+    <li>Le copier-coller est désactivé. Les sorties de la page sont comptées et transmises à ton professeur.</li>
+  </ul>
+</div>
+
+<div class="card cle" id="carte-connexion">
+  <div class="label">Connexion</div>
+  <p class="small muted">Utilise les mêmes informations que sur le carnet de chantier et le jeu.</p>
+  <label class="lab" for="c-classe">Code de ta classe</label>
+  <input type="text" class="large" id="c-classe" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <label class="lab" for="c-nom">Ton nom de famille</label>
+  <input type="text" class="large" id="c-nom" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <label class="lab" for="c-code">Ton code personnel</label>
+  <input type="password" class="large" id="c-code" autocomplete="current-password">
+  <div class="actions"><button type="button" class="btn" id="b-connexion">Se connecter</button></div>
+  <p class="status" id="st-connexion"></p>
+  <div id="zone-apercu" hidden>
+    <p class="status">Page pas encore reliée au Google Sheet : tu peux tester l’entraînement en mode aperçu (rien n’est enregistré).</p>
+    <div class="actions"><button type="button" class="btn sec" id="b-apercu">Tester l’entraînement (aperçu)</button></div>
+  </div>
+</div>
+
+<div class="card cle" id="carte-mode" hidden>
+  <div class="label">Bonjour <span id="m-nom" style="margin-left:4px"></span></div>
+  <div class="tabs">
+    <button type="button" class="tab active" id="t-entr">Entraînement</button>
+    <button type="button" class="tab" id="t-eval">Évaluation intermédiaire</button>
+  </div>
+  <div id="p-entr">
+    <p>Un sujet tiré au hasard dans la banque d’entraînement. Tu peux recommencer autant de fois que tu veux : les situations et les valeurs changent. La correction s’affiche à la fin.</p>
+    <div class="actions"><button type="button" class="btn" id="b-entr">Commencer un entraînement</button></div>
+  </div>
+  <div id="p-eval" hidden>
+    <p>Évaluation notée, une seule copie. Elle ne s’ouvre qu’avec le <b>code du jour</b> donné par ton professeur.</p>
+    <label class="lab" for="c-jour">Code du jour</label>
+    <input type="text" id="c-jour" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;width:210px;">
+    <div class="actions"><button type="button" class="btn" id="b-eval">Ouvrir l’évaluation</button></div>
+  </div>
+  <p class="status" id="st-mode"></p>
+  <div class="actions"><button type="button" class="lien" id="b-deco">Ce n’est pas moi / se déconnecter</button></div>
+</div>
+
+<div id="quiz" hidden></div>
+<div class="actions" id="zone-envoi" hidden><button type="button" class="btn" id="b-envoi">Envoyer ma copie</button></div>
+<p class="status" id="st-envoi"></p>
+<div class="card cle" id="resultat" hidden></div>
+
+<!-- Espace enseignant -->
+<div class="card plat" id="carte-ens-lien"><button type="button" class="lien" id="b-ens">Espace enseignant</button></div>
+<div class="card" id="carte-ens" hidden>
+  <div class="label">Espace enseignant</div>
+  <div id="ens-login">
+    <label class="lab" for="c-mdp">Mot de passe enseignant</label>
+    <input type="password" class="large" id="c-mdp" autocomplete="current-password">
+    <div class="actions"><button type="button" class="btn" id="b-ens-ok">Ouvrir le tableau de bord</button></div>
+    <p class="status" id="st-ens"></p>
+  </div>
+  <div id="ens-tb" hidden></div>
+</div>
+
+</main>
+
+<script>
+/* =========================================================================
+   CONFIGURATION — URL du script Google (Application Web) de cette évaluation
+   ========================================================================= */
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
+const PAGE_VERSION = "v2.1 - 2026-12-01";
+
+/* =========================================================================
+   NOYAU — outils partagés par les deux banques (entraînement et évaluation)
+   Séquence 3 « Dimensionner une structure porteuse » — AC Terminale STI2D
+   ========================================================================= */
+const K = (function () {
+  'use strict';
+
+  /* ---------- Aléatoire (r) : Math.random sur la page, graine fixe pour la relecture ---------- */
+  function rng(seed) {
+    let s = seed == null ? null : (seed >>> 0) || 1;
+    const rnd = s == null ? Math.random : function () {
+      s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+      return (s % 1000000) / 1000000;
+    };
+    return {
+      rnd: rnd,
+      int(a, b, step) { step = step || 1; const n = Math.floor(rnd() * (Math.floor((b - a) / step + 1e-9) + 1)); return +(a + n * step).toFixed(6); },
+      pick(arr) { return arr[Math.floor(rnd() * arr.length)]; },
+      shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; },
+    };
+  }
+
+  /* ---------- Format français ---------- */
+  const NBSP = ' ';
+  function grp(intStr) { return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP); }
+  /** d : donnée de l'énoncé, jusqu'à 3 décimales, zéros inutiles retirés */
+  function d(x, dec) {
+    dec = dec == null ? 3 : dec;
+    const neg = x < 0; x = Math.abs(x);
+    let s = (+x.toFixed(dec)).toString();
+    if (s.indexOf('e') >= 0) s = x.toFixed(dec);
+    let [i, f] = s.split('.');
+    return (neg ? '−' : '') + grp(i) + (f ? ',' + f : '');
+  }
+  /** f : résultat arrondi à 3 chiffres significatifs (écriture scientifique si très petit) */
+  function f(x, sig) {
+    sig = sig || 3;
+    if (x === 0) return '0';
+    const a = Math.abs(x);
+    if (a < 1e-2) return sci(x, sig);
+    const p = Math.floor(Math.log10(a));
+    const dec = Math.max(0, sig - 1 - p);
+    return d(+x.toFixed(dec), dec);
+  }
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  function sci(x, sig) {
+    sig = sig || 3;
+    const p = Math.floor(Math.log10(Math.abs(x)));
+    const m = x / Math.pow(10, p);
+    return d(+m.toFixed(sig - 1), sig - 1) + ' × 10' + String(p).split('').map((c) => SUP[c] || c).join('');
+  }
+  const PI = Math.PI;
+  const aireRond = (D) => (PI * D * D) / 4;
+  const aireTube = (D, di) => (PI * (D * D - di * di)) / 4;
+
+  /* ---------- Unités ---------- */
+  const U = {
+    'MPa': ['pression', 1e6], 'Pa': ['pression', 1], 'kPa': ['pression', 1e3], 'N·mm⁻²': ['pression', 1e6],
+    'N': ['force', 1], 'kN': ['force', 1e3], 'MN': ['force', 1e6], 'daN': ['force', 10],
+    'mm': ['longueur', 1e-3], 'cm': ['longueur', 1e-2], 'm': ['longueur', 1],
+    'mm²': ['surface', 1e-6], 'cm²': ['surface', 1e-4], 'm²': ['surface', 1],
+    'sans unité': ['sans', 1], '%': ['sans', 0.01],
+    'kg': ['masse', 1], 'kg·m⁻¹': ['masseLin', 1], 'kg·m⁻²': ['masseSurf', 1], 'kg·m⁻³': ['masseVol', 1],
+    'N·m⁻¹': ['poidsLin', 1], 'kN·m⁻¹': ['poidsLin', 1e3], 'N·m⁻²': ['poidsSurf', 1], 'kN·m⁻²': ['poidsSurf', 1e3],
+    'm·s⁻²': ['acc', 1], 'm³': ['volume', 1],
+  };
+  /* Menus d'unités proposés selon la grandeur attendue (bonnes unités équivalentes + pièges) */
+  const MENUS = {
+    pression: ['MPa', 'Pa', 'N', 'kN', 'mm²'],
+    force: ['N', 'kN', 'MPa', 'mm²', 'kg'],
+    longueur: ['mm', 'm', 'mm²', 'MPa', 'sans unité'],
+    cote: ['cm', 'm', 'mm', 'm²', 'MPa'],
+    sans: ['sans unité', 'mm', 'MPa', 'N', '%'],
+    surface: ['m²', 'mm²', 'cm²', 'm', 'm³'],
+    masseLin: ['kg·m⁻¹', 'kg·m⁻²', 'kg·m⁻³', 'kg', 'N·m⁻¹'],
+    masseSurf: ['kg·m⁻²', 'kg·m⁻¹', 'kg·m⁻³', 'kg', 'N·m⁻²'],
+    poidsLin: ['N·m⁻¹', 'kN·m⁻¹', 'N·m⁻²', 'kg·m⁻¹', 'N'],
+    poidsSurf: ['N·m⁻²', 'kN·m⁻²', 'N·m⁻¹', 'kg·m⁻²', 'N'],
+  };
+
+  /* ---------- Fabriques de champs de réponse ---------- */
+  /** Réponse numérique : valeur attendue exprimée dans « unite » ; toute unité équivalente est acceptée */
+  function num(label, valeur, unite, opts) {
+    opts = opts || {};
+    const u = U[unite];
+    const dim = u[0];
+    return { kind: 'num', label: label, dim: dim, attendu: valeur, unite: unite, si: valeur * u[1],
+      menu: opts.menu || MENUS[opts.menuKey || dim], tol: opts.tol || 0.03, w: opts.w || 1,
+      pieges: (opts.pieges || []).filter((p) => Math.abs(p[0] - valeur) > 0.06 * Math.abs(valeur)).map((p) => [p[0] * u[1], p[1]]) };
+  }
+  /** Nature d'une erreur sur une réponse chiffrée (enregistrée dans le Google Sheet) */
+  function natureNum(f, v, uLabel) {
+    if (isNaN(v) || !uLabel) return 'sans réponse';
+    const u = U[uLabel];
+    const vSI = v * u[1];
+    const proche = (a, b, t) => Math.abs(a - b) <= t * Math.abs(b);
+    for (const p of f.pieges || []) if (proche(vSI, p[0], 0.03)) return 'piège : ' + p[1];
+    if (proche(vSI, f.si, f.tol)) return u[0] === f.dim ? 'juste' : 'unité';
+    if (proche(v, f.attendu, f.tol)) return 'unité';
+    if (u[0] !== f.dim) return 'unité et valeur';
+    const k = Math.log10(Math.abs(vSI / f.si));
+    if (vSI / f.si > 0 && Math.abs(k - Math.round(k)) < 0.015 && Math.round(k) !== 0) return 'conversion (×10^' + Math.round(k) + ')';
+    if (proche(vSI, f.si, 0.12)) return 'arrondi trop grossier';
+    return 'valeur fausse';
+  }
+  /** Choix unique : options = [bonne, piège1, piège2, piège3] (mélangées à l'affichage) */
+  function qcm(label, options, opts) {
+    opts = opts || {};
+    return { kind: 'qcm', label: label, options: options.slice(), w: opts.w || 1 };
+  }
+
+  /* ---------- Formules à compléter (menus déroulants) ---------- */
+  const SYMBOLES = ['σ', 'σmax', 'N', 'S', 'Re', 'Rpe', 'Cs', 'E', 'ε', 'ΔL', 'L0', 'Nu', 'q', 'G', 'Q', 'P', 'm', 'g'];
+  const SYM_UNITES = {
+    'σ': ['MPa', 'Pa', 'N·mm⁻²'], 'σmax': ['MPa', 'Pa', 'N·mm⁻²'], 'Re': ['MPa', 'Pa', 'N·mm⁻²'], 'Rpe': ['MPa', 'Pa', 'N·mm⁻²'],
+    'E': ['MPa', 'Pa', 'N·mm⁻²'], 'q': ['MPa', 'Pa', 'N·mm⁻²'],
+    'N': ['N', 'kN', 'MN'], 'Nu': ['N', 'kN', 'MN'], 'G': ['N', 'kN', 'MN'], 'Q': ['N', 'kN', 'MN'], 'P': ['N', 'kN', 'MN'],
+    'S': ['mm²', 'm²'], 'ΔL': ['mm', 'm'], 'L0': ['mm', 'm'], 'ε': ['sans unité'], 'Cs': ['sans unité'],
+    'm': ['kg'], 'g': ['m·s⁻²'],
+  };
+  const MENU_UNITES_FORMULE = ['sans unité', 'N', 'kN', 'MPa', 'N·mm⁻²', 'mm', 'm', 'mm²', 'm²', 'kg', 'm·s⁻²', 'kg·m⁻³', 'N·m⁻¹'];
+  const COEFS = ['1', '1,35', '1,5', '2'];
+  const OPS = ['×', '÷', '+', '−'];
+  const RELS = ['=', '≤', '≥'];
+  /* Jetons d'une ligne : {fixe:'σ'} (symbole imposé, unité demandée) ; {sym:'N'} (symbole à choisir + unité) ;
+     {op:'÷'} ; {rel:'≤'} ; {coef:'1,35'} ; {txt:' × ΣG + '} (texte imposé).
+     comm : liste de paires d'indices de jetons interchangeables (a × b = b × a). */
+  const L = {
+    sig: { titre: 'Contrainte normale dans la section', t: [{ fixe: 'σ' }, { txt: '=' }, { sym: 'N' }, { op: '÷' }, { sym: 'S' }] },
+    N: { titre: 'Effort normal repris par la section', t: [{ fixe: 'N' }, { txt: '=' }, { sym: 'σ' }, { op: '×' }, { sym: 'S' }], comm: [[2, 4]] },
+    S: { titre: 'Aire de la section nécessaire', t: [{ fixe: 'S' }, { txt: '=' }, { sym: 'N' }, { op: '÷' }, { sym: 'σ' }] },
+    Rpe: { titre: 'Résistance pratique à l’extension', t: [{ fixe: 'Rpe' }, { txt: '=' }, { sym: 'Re' }, { op: '÷' }, { sym: 'Cs' }] },
+    Re: { titre: 'Résistance élastique du matériau', t: [{ fixe: 'Re' }, { txt: '=' }, { sym: 'Rpe' }, { op: '×' }, { sym: 'Cs' }], comm: [[2, 4]] },
+    Cs: { titre: 'Coefficient de sécurité', t: [{ fixe: 'Cs' }, { txt: '=' }, { sym: 'Re' }, { op: '÷' }, { sym: 'Rpe' }] },
+    cond: { titre: 'Condition de résistance', t: [{ fixe: 'σmax' }, { rel: '≤' }, { sym: 'Re' }, { op: '÷' }, { sym: 'Cs' }] },
+    cond2: { titre: 'Condition de résistance (avec la résistance pratique)', t: [{ fixe: 'σmax' }, { rel: '≤' }, { sym: 'Rpe' }] },
+    hooke: { titre: 'Loi de Hooke', t: [{ fixe: 'σ' }, { txt: '=' }, { sym: 'E' }, { op: '×' }, { sym: 'ε' }], comm: [[2, 4]] },
+    eps: { titre: 'Allongement relatif', t: [{ fixe: 'ε' }, { txt: '=' }, { sym: 'ΔL' }, { op: '÷' }, { sym: 'L0' }] },
+    dL: { titre: 'Allongement de la pièce', t: [{ fixe: 'ΔL' }, { txt: '=' }, { sym: 'ε' }, { op: '×' }, { sym: 'L0' }], comm: [[2, 4]] },
+    E: { titre: 'Module d’Young (exploitation d’un essai)', t: [{ fixe: 'E' }, { txt: '=' }, { sym: 'σ' }, { op: '÷' }, { sym: 'ε' }] },
+    eps2: { titre: 'Allongement relatif à partir de la contrainte', t: [{ fixe: 'ε' }, { txt: '=' }, { sym: 'σ' }, { op: '÷' }, { sym: 'E' }] },
+    L0: { titre: 'Longueur initiale', t: [{ fixe: 'L0' }, { txt: '=' }, { sym: 'ΔL' }, { op: '÷' }, { sym: 'ε' }] },
+    sol: { titre: 'Surface minimale d’une semelle (stabilité du sol)', t: [{ fixe: 'S' }, { rel: '≥' }, { sym: 'Nu' }, { op: '÷' }, { sym: 'q' }] },
+    sol2: { titre: 'Pression sous la semelle comparée au sol', t: [{ fixe: 'Nu' }, { op: '÷' }, { sym: 'S' }, { rel: '≤' }, { sym: 'q' }] },
+    sol3: { titre: 'Charge maximale qu’une semelle peut transmettre au sol', t: [{ fixe: 'Nu' }, { rel: '≤' }, { sym: 'q' }, { op: '×' }, { sym: 'S' }], comm: [[2, 4]] },
+    elu: { titre: 'Charge à l’ELU (état limite ultime)', t: [{ fixe: 'Nu' }, { txt: '=' }, { coef: '1,35' }, { txt: '× ΣG +' }, { coef: '1,5' }, { txt: '× ΣQ + S + W' }] },
+    els: { titre: 'Charge à l’ELS (état limite de service)', t: [{ fixe: 'Ns' , sansUnite: true }, { txt: '=' }, { coef: '1' }, { txt: '× ΣG +' }, { coef: '1' }, { txt: '× ΣQ + S + W' }] },
+    poids: { titre: 'Poids d’un élément', t: [{ fixe: 'P' }, { txt: '=' }, { sym: 'm' }, { op: '×' }, { sym: 'g' }], comm: [[2, 4]] },
+  };
+  function formules(cles) { return { kind: 'formule', lignes: cles.map((k) => ({ cle: k, titre: L[k].titre, t: L[k].t, comm: L[k].comm || [] })), w: 1 }; }
+
+  /** Correction d'une ligne de formule : rep = tableau aligné sur les jetons {v, u} */
+  function corrigerLigne(ligne, rep) {
+    const t = ligne.t;
+    const attendu = t.map((j) => (j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : null));
+    // affectations possibles (échanges autorisés)
+    const variantes = [attendu.slice()];
+    (ligne.comm || []).forEach(([a, b]) => { variantes.slice().forEach((v) => { const w = v.slice(); const x = w[a]; w[a] = w[b]; w[b] = x; variantes.push(w); }); });
+    let best = null;
+    variantes.forEach((att) => {
+      let ok = true; const symOk = {};
+      t.forEach((j, i) => {
+        if (att[i] == null) return;
+        const bon = rep[i] && rep[i].v === att[i];
+        if (!bon) ok = false;
+        if (j.sym != null) symOk[i] = bon;
+      });
+      const score = (ok ? 100 : 0) + Object.values(symOk).filter(Boolean).length;
+      if (!best || score > best.score) best = { score: score, ok: ok, symOk: symOk, att: att };
+    });
+    // unités : symbole imposé, ou symbole choisi juste
+    let uTot = 0, uOk = 0;
+    t.forEach((j, i) => {
+      if (j.fixe != null && !j.sansUnite) { uTot++; if (rep[i] && (SYM_UNITES[j.fixe] || []).indexOf(rep[i].u) >= 0) uOk++; }
+      if (j.sym != null) { uTot++; if (best.symOk[i] && rep[i] && (SYM_UNITES[rep[i].v] || []).indexOf(rep[i].u) >= 0) uOk++; }
+    });
+    return { formuleOk: best.ok, uOk: uOk, uTot: uTot };
+  }
+  function texteLigne(ligne) {
+    return ligne.t.map((j) => (j.fixe != null ? j.fixe : j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : j.txt)).join(' ');
+  }
+  function unitesLigne(ligne) {
+    return ligne.t.filter((j) => (j.fixe != null && !j.sansUnite) || j.sym != null).map((j) => { const s = j.fixe != null ? j.fixe : j.sym; return s + ' en ' + SYM_UNITES[s].slice(0, 2).join(' ou '); }).join(' ; ');
+  }
+
+  /* ---------- Schémas SVG (fond clair intégré : lisibles en mode sombre) ---------- */
+  const C = { trait: '#1c2620', cote: '#2e4d5e', accent: '#b3401f', beton: '#d9d4c7', acier: '#9fb0bd', bois: '#d8b47c', sol: '#b89f7a', fond: '#fbf9f3' };
+  const T = (x, y, s, o) => `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${(o && o.fs) || 12}" fill="${(o && o.c) || C.cote}" text-anchor="${(o && o.a) || 'middle'}"${o && o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''}${o && o.b ? ' font-weight="700"' : ''}>${s}</text>`;
+  function coteH(x1, x2, y, s) { return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.cote}" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T((x1 + x2) / 2, y - 5, s); }
+  function coteV(x, y1, y2, s, gauche) { return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${C.cote}" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T(gauche ? x - 6 : x + 6, (y1 + y2) / 2 + 4, s, { a: gauche ? 'end' : 'start' }); }
+  const DEFS = `<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${C.cote}"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#8a7350" stroke-width="1.2"/></pattern></defs>`;
+  const svg = (w, h, inner, label) => `<svg class="schema" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label || 'schéma'}"><rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${C.fond}"/>${DEFS}${inner}</svg>`;
+
+  /** Plan de structure (vue de dessus) : xs, ys = longueurs des travées (m) ; cible = {type:'poteau', i, j} ou {type:'poutre', j}
+      poutres : 'x' = poutres parallèles à x sur chaque file j (la dalle porte entre elles) */
+  function plan(xs, ys, cible, o) {
+    o = o || {};
+    const W = 360, H = 270, m = 44;
+    const Lx = xs.reduce((a, b) => a + b, 0), Ly = ys.reduce((a, b) => a + b, 0);
+    const k = Math.min((W - 2 * m) / Lx, (H - 2 * m - 10) / Ly);
+    const X = [m]; xs.forEach((a) => X.push(X[X.length - 1] + a * k));
+    const Y = [m]; ys.forEach((b) => Y.push(Y[Y.length - 1] + b * k));
+    let s = `<rect x="${X[0]}" y="${Y[0]}" width="${X[X.length - 1] - X[0]}" height="${Y[Y.length - 1] - Y[0]}" fill="${C.beton}" opacity=".45" stroke="${C.trait}" stroke-width="1"/>`;
+    s += T((X[0] + X[X.length - 1]) / 2, Y[0] - 26, o.titre || 'Plancher (vue de dessus)', { fs: 11, c: C.trait });
+    if (o.poutres === 'x') Y.forEach((y, j) => {
+      const cib = cible.type === 'poutre' && cible.j === j;
+      s += `<line x1="${X[0]}" y1="${y}" x2="${X[X.length - 1]}" y2="${y}" stroke="${cib ? C.accent : C.trait}" stroke-width="${cib ? 6 : 4}"/>`;
+      if (cib) s += T(X[X.length - 1] - 30, y - 8, o.nomCible || 'poutre B', { c: C.accent, b: 1 });
+    });
+    else { // trame de poutres dans les deux sens (traits fins)
+      Y.forEach((y) => { s += `<line x1="${X[0]}" y1="${y}" x2="${X[X.length - 1]}" y2="${y}" stroke="${C.trait}" stroke-width="1.6"/>`; });
+      X.forEach((x) => { s += `<line x1="${x}" y1="${Y[0]}" x2="${x}" y2="${Y[Y.length - 1]}" stroke="${C.trait}" stroke-width="1.6"/>`; });
+    }
+    X.forEach((x, i) => Y.forEach((y, j) => {
+      if (o.poutres === 'x' && !(i === 0 || i === X.length - 1)) return;
+      const cib = cible.type === 'poteau' && cible.i === i && cible.j === j;
+      s += `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${cib ? C.accent : C.trait}"/>`;
+      if (cib) s += T(x + 14, y - 9, o.nomCible || 'P1', { c: C.accent, b: 1, a: 'start' });
+    }));
+    xs.forEach((a, i) => { s += coteH(X[i], X[i + 1], Y[Y.length - 1] + 26, d(a) + ' m'); });
+    ys.forEach((b, j) => { s += coteV(X[X.length - 1] + 22, Y[j], Y[j + 1], d(b) + ' m'); });
+    return svg(W, H, s, 'Plan de structure');
+  }
+
+  /** Élément prismatique en perspective cavalière : long (profondeur), larg, haut + libellés */
+  function prisme(o) {
+    const W = 380, H = 215;
+    const kx = 0.62, ky = 0.36;
+    const sc = Math.min(1, 205 / (o.lx + o.lz * kx), 140 / (o.ly + o.lz * ky));
+    const lx = o.lx * sc, ly = o.ly * sc, lz = o.lz * sc; // largeur (écran x), hauteur (écran y), profondeur (fuyante)
+    const x0 = 84, y0 = 178;
+    const P = (x, y, z) => [x0 + x + z * kx, y0 - y - z * ky];
+    const pts = (a) => a.map((p) => p.join(',')).join(' ');
+    const A = P(0, 0, 0), B = P(lx, 0, 0), Cc = P(lx, ly, 0), D = P(0, ly, 0);
+    const E = P(0, ly, lz), F = P(lx, ly, lz), G = P(lx, 0, lz);
+    const fill = o.fill || C.beton;
+    let s = `<polygon points="${pts([A, B, Cc, D])}" fill="${fill}" stroke="${C.trait}"/>`;
+    s += `<polygon points="${pts([D, Cc, F, E])}" fill="${fill}" stroke="${C.trait}" opacity=".85"/>`;
+    s += `<polygon points="${pts([B, G, F, Cc])}" fill="${fill}" stroke="${C.trait}" opacity=".7"/>`;
+    s += coteH(A[0], B[0], A[1] + 18, o.tx);
+    s += coteV(A[0] - 14, D[1], A[1], o.ty, true);
+    s += `<line x1="${G[0] + 10}" y1="${G[1] + 6}" x2="${B[0] + 10}" y2="${B[1] + 6}" stroke="${C.cote}" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T((G[0] + B[0]) / 2 + 16, (G[1] + B[1]) / 2 + 14, o.tz, { a: 'start' });
+    if (o.titre) s += T(W / 2, 18, o.titre, { fs: 11, c: C.trait });
+    return svg(W, H, s, o.titre || 'élément');
+  }
+
+  /** Section 2D composée de rectangles [{x,y,w,h}] en mm + cotes données sous forme de libellés */
+  function section(rects, cotes, o) {
+    o = o || {};
+    const W = 320, H = 232;
+    const minx = Math.min(...rects.map((r) => r.x)), maxx = Math.max(...rects.map((r) => r.x + r.w));
+    const miny = Math.min(...rects.map((r) => r.y)), maxy = Math.max(...rects.map((r) => r.y + r.h));
+    const k = Math.min(200 / (maxx - minx), 130 / (maxy - miny));
+    const ox = (W - (maxx - minx) * k) / 2 - minx * k, oy = 62 - miny * k;
+    let s = rects.map((r) => `<rect x="${ox + r.x * k}" y="${oy + r.y * k}" width="${r.w * k}" height="${r.h * k}" fill="${o.fill || C.beton}" stroke="${C.trait}"/>`).join('');
+    cotes.forEach((c) => {
+      if (c.h) s += coteH(ox + c.x1 * k, ox + c.x2 * k, oy + c.y * k + (c.dy || 0), c.s);
+      else s += coteV(ox + c.x * k + (c.dx || 0), oy + c.y1 * k, oy + c.y2 * k, c.s, c.gauche);
+    });
+    if (o.titre) s += T(W / 2, 20, o.titre, { fs: 11, c: C.trait });
+    return svg(W, H, s, o.titre || 'section');
+  }
+
+  /** Sections usuelles : rond plein, tube, rectangle */
+  function sectionRonde(D, di, o) {
+    o = o || {};
+    const W = 220, H = 170, cx = 110, cy = 92, R = 52, r = di ? (52 * di) / D : 0;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${o.fill || C.acier}" stroke="${C.trait}"/>`;
+    if (r) s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.fond}" stroke="${C.trait}"/>`;
+    s += coteH(cx - R, cx + R, cy + R + 16, (di ? 'D = ' : 'd = ') + d(D) + ' mm');
+    if (r) s += coteH(cx - r, cx + r, cy, 'd = ' + d(di) + ' mm');
+    s += T(cx, 20, o.titre || 'Section', { fs: 11, c: C.trait });
+    return svg(W, H, s, 'section circulaire');
+  }
+  function sectionRect(b, h, ub, o) {
+    o = o || {};
+    const W = 230, H = 180, k = Math.min(120 / b, 110 / h), w = b * k, hh = h * k, x = (W - w) / 2, y = 36;
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${o.fill || C.bois}" stroke="${C.trait}"/>`;
+    s += coteH(x, x + w, y + hh + 18, d(b) + ' ' + ub) + coteV(x + w + 14, y, y + hh, d(h) + ' ' + ub);
+    s += T(W / 2, 20, o.titre || 'Section', { fs: 11, c: C.trait });
+    return svg(W, H, s, 'section rectangulaire');
+  }
+
+  /** Semelle isolée sous poteau (coupe) */
+  function semelle(o) {
+    const W = 330, H = 210;
+    let s = `<rect x="0" y="150" width="${W}" height="60" fill="url(#hach)" opacity=".7"/><line x1="0" y1="150" x2="${W}" y2="150" stroke="#8a7350" stroke-width="2"/>`;
+    s += `<rect x="150" y="30" width="30" height="95" fill="${C.beton}" stroke="${C.trait}"/>`;
+    s += `<rect x="100" y="125" width="130" height="25" fill="${C.beton}" stroke="${C.trait}"/>`;
+    s += `<line x1="165" y1="2" x2="165" y2="28" stroke="${C.accent}" stroke-width="3" marker-end="url(#fl)"/>` + T(178, 16, o.charge || 'Nu', { c: C.accent, a: 'start', b: 1 });
+    s += `<line x1="100" y1="125" x2="100" y2="172" stroke="${C.cote}" stroke-dasharray="3 2"/><line x1="230" y1="125" x2="230" y2="172" stroke="${C.cote}" stroke-dasharray="3 2"/>`;
+    s += `<rect x="100" y="160" width="130" height="34" fill="${C.fond}" opacity=".92"/>` + coteH(100, 230, 184, o.cote || 'a');
+    s += `<rect x="236" y="176" width="92" height="22" fill="${C.fond}" opacity=".92"/>` + T(240, 192, o.sol || 'sol : q', { c: C.trait, a: 'start', fs: 11 });
+    return svg(W, H, s, 'semelle sous poteau');
+  }
+
+  return { rng, d, f, sci, PI, aireRond, aireTube, U, MENUS, num, natureNum, qcm, formules, corrigerLigne, texteLigne, unitesLigne,
+    SYMBOLES, SYM_UNITES, MENU_UNITES_FORMULE, COEFS, OPS, RELS, plan, prisme, section, sectionRonde, sectionRect, semelle };
+})();
+
+/* Les 12 emplacements de l'évaluation (barème /20) */
+const SLOTS = [
+  { id: 'A1', partie: 'A', pts: 2, titre: 'Formules : contrainte et condition de résistance' },
+  { id: 'A2', partie: 'A', pts: 2, titre: 'Formules : déformation et loi de Hooke' },
+  { id: 'A3', partie: 'A', pts: 2, titre: 'Formules : charges et stabilité du sol' },
+  { id: 'B1', partie: 'B', pts: 1.5, titre: 'Calculer une contrainte' },
+  { id: 'B2', partie: 'B', pts: 1.5, titre: 'Condition de résistance' },
+  { id: 'B3', partie: 'B', pts: 2, titre: 'Loi de Hooke et allongement' },
+  { id: 'C1', partie: 'C', pts: 2, titre: 'Surface d’influence' },
+  { id: 'C2', partie: 'C', pts: 2, titre: 'Masse et poids linéiques' },
+  { id: 'C3', partie: 'C', pts: 2, titre: 'Masse et poids surfaciques' },
+  { id: 'C4', partie: 'C', pts: 2, titre: 'Des charges réparties aux efforts' },
+  { id: 'C5', partie: 'C', pts: 2, titre: 'Charge à l’ELU et semelle' },
+  { id: 'D1', partie: 'D', pts: 1, titre: 'Charges, ELS et ELU' },
+  { id: 'D2', partie: 'D', pts: 1, titre: 'Matériaux' },
+  { id: 'D3', partie: 'D', pts: 1, titre: 'Poutre et essai de traction' },
+];
+const TOTAL_BAREME = SLOTS.reduce((a, s) => a + s.pts, 0);
+const PARTIES = {
+  A: 'Formules et unités', B: 'Traction, compression, déformation', C: 'Descente de charges', D: 'Questions de cours',
+};
+
+
+/* Pot d'entraînement (le pot d'évaluation n'est PAS dans cette page : le script l'envoie après le code du jour) */
+const BANQUE_ENTR = (function (K) {
+/* =========================================================================
+   POT D'ENTRAÎNEMENT — Séquence 3 (à relire par l'enseignant)
+   Corps de fonction exécuté avec K (noyau). Chaque variante = un intitulé ;
+   les valeurs sont retirées au hasard à chaque tirage.
+   Pondérations retenues : Nu = 1,35 × ΣG + 1,5 × ΣQ + S + W (S = W = 0 dans
+   les calculs) ; ELS : coefficients 1. g = 10 m·s⁻².
+   ========================================================================= */
+const { d, f, sci, PI, aireRond, aireTube, num, qcm, formules } = K;
+const V = (id, fn) => ({ id: id, fn: fn });
+const oui = (cond, txtOui, txtNon) => (cond ? [txtOui, txtNon] : [txtNon, txtOui]);
+
+return {
+  A1: [
+    V('A1-e1', () => ({ fields: [formules(['sig', 'Rpe'])] })),
+    V('A1-e2', () => ({ fields: [formules(['sig', 'cond'])] })),
+    V('A1-e3', () => ({ fields: [formules(['N', 'Rpe'])] })),
+    V('A1-e4', () => ({ fields: [formules(['S', 'cond'])] })),
+    V('A1-e5', () => ({ fields: [formules(['sig', 'Re'])] })),
+    V('A1-e6', () => ({ fields: [formules(['N', 'cond'])] })),
+    V('A1-e7', () => ({ fields: [formules(['Rpe', 'cond2'])] })),
+  ],
+  A2: [
+    V('A2-e1', () => ({ fields: [formules(['hooke', 'eps'])] })),
+    V('A2-e2', () => ({ fields: [formules(['hooke', 'dL'])] })),
+    V('A2-e3', () => ({ fields: [formules(['eps2', 'eps'])] })),
+    V('A2-e4', () => ({ fields: [formules(['E', 'eps'])] })),
+    V('A2-e5', () => ({ fields: [formules(['hooke', 'L0'])] })),
+    V('A2-e6', () => ({ fields: [formules(['eps2', 'dL'])] })),
+  ],
+  A3: [
+    V('A3-e1', () => ({ fields: [formules(['sol', 'elu'])] })),
+    V('A3-e2', () => ({ fields: [formules(['sol', 'poids'])] })),
+    V('A3-e3', () => ({ fields: [formules(['elu', 'poids'])] })),
+    V('A3-e4', () => ({ fields: [formules(['sol2', 'elu'])] })),
+    V('A3-e5', () => ({ fields: [formules(['sol2', 'poids'])] })),
+    V('A3-e6', () => ({ fields: [formules(['els', 'sol'])] })),
+  ],
+  B1: [
+    V('B1-tirant', (r) => {
+      const D = r.pick([12, 14, 16, 20]), N = r.int(8, 25, 0.5), L = r.int(2.5, 6, 0.1);
+      const S = aireRond(D), s = (N * 1000) / S;
+      return { enonce: `Un tirant de charpente métallique est un rond plein en acier de diamètre ${d(D)} mm et de longueur ${d(L)} m. Il est tendu par un effort N = ${d(N)} kN. Module d’Young de l’acier : E = 210 000 MPa.<br>Calcule la contrainte normale σ dans le tirant.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section du tirant' }),
+        fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
+        corr: [`On cherche σ. Formule : σ = N / S, avec S = π × d² / 4.`, `S = π × ${d(D)}² / 4 = ${f(S)} mm² ; N = ${d(N)} kN = ${d(N * 1000)} N.`, `σ = ${d(N * 1000)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la longueur ${d(L)} m et le module d’Young E` };
+    }),
+    V('B1-suspente', (r) => {
+      const D = r.pick([10, 12, 14]), N = r.int(600, 1500, 50), n = r.pick([10, 12, 16]), P = r.pick([16, 18, 22]);
+      const S = aireRond(D), s = (N * 10) / S;
+      return { enonce: `Une passerelle piétonne de ${d(P)} m de portée est suspendue par ${n} suspentes. Chaque suspente est une barre ronde pleine de diamètre ${d(D)} mm et reprend un effort de traction N = ${d(N)} daN.<br>Calcule la contrainte normale σ dans une suspente.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section d’une suspente' }),
+        fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
+        corr: [`On cherche σ dans UNE suspente : σ = N / S.`, `N = ${d(N)} daN = ${d(N * 10)} N ; S = π × ${d(D)}² / 4 = ${f(S)} mm².`, `σ = ${d(N * 10)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la portée ${d(P)} m et le nombre de suspentes (l’effort donné est déjà celui d’une suspente)` };
+    }),
+    V('B1-poteau-bois', (r) => {
+      const a = r.pick([100, 120, 140, 150]), N = r.int(20, 60, 1), H = r.int(2.4, 3, 0.1), rho = r.pick([450, 500, 550]);
+      const S = a * a, s = (N * 1000) / S;
+      return { enonce: `Un poteau en bois de section carrée ${d(a)} mm × ${d(a)} mm et de hauteur ${d(H)} m supporte un effort de compression N = ${d(N)} kN. Masse volumique du bois : ${d(rho)} kg·m⁻³.<br>Calcule la contrainte de compression σ dans le poteau.`,
+        schema: K.sectionRect(a, a, 'mm', { titre: 'Section du poteau' }),
+        fields: [num('σ', s, 'MPa')],
+        corr: [`On cherche σ : σ = N / S.`, `S = ${d(a)} × ${d(a)} = ${d(S)} mm² ; N = ${d(N * 1000)} N.`, `σ = ${d(N * 1000)} / ${d(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la hauteur ${d(H)} m et la masse volumique` };
+    }),
+    V('B1-gousset', (r) => {
+      const b = r.pick([40, 50, 60, 80]), e = r.pick([5, 6, 8, 10]), N = r.int(1500, 6000, 100);
+      const S = b * e, s = (N * 10) / S;
+      return { enonce: `Un plat en acier (gousset) de largeur ${d(b)} mm et d’épaisseur ${d(e)} mm est tendu par un effort N = ${d(N)} daN. Acier S235 : Re = 235 MPa ; coefficient de sécurité Cs = 1,5.<br>Calcule la contrainte normale σ dans le plat.`,
+        schema: K.sectionRect(b, e, 'mm', { titre: 'Section du plat', fill: '#9fb0bd' }),
+        fields: [num('σ', s, 'MPa')],
+        corr: [`On cherche σ : σ = N / S.`, `S = ${d(b)} × ${d(e)} = ${d(S)} mm² ; N = ${d(N)} daN = ${d(N * 10)} N.`, `σ = ${d(N * 10)} / ${d(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `Re et Cs (ils servent à vérifier la résistance, pas à calculer σ)` };
+    }),
+    V('B1-tube', (r) => {
+      const D = r.pick([40, 50, 60]), t = r.pick([3, 4, 5]), N = r.int(10, 40, 1), L = r.pick([2.5, 3, 3.5]);
+      const di = D - 2 * t, S = aireTube(D, di), s = (N * 1000) / S;
+      return { enonce: `Un tube rond en acier de diamètre extérieur D = ${d(D)} mm et de diamètre intérieur d = ${d(di)} mm, long de ${d(L)} m, est tendu par un effort N = ${d(N)} kN.<br>Calcule la contrainte normale σ dans le tube.`,
+        schema: K.sectionRonde(D, di, { titre: 'Section du tube' }),
+        fields: [num('σ', s, 'MPa')],
+        corr: [`On cherche σ : σ = N / S, avec S = π × (D² − d²) / 4 (on retire le vide intérieur).`, `S = π × (${d(D)}² − ${d(di)}²) / 4 = ${f(S)} mm².`, `σ = ${d(N * 1000)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la longueur ${d(L)} m` };
+    }),
+    V('B1-poteau-beton', (r) => {
+      const [b, h] = r.pick([[20, 25], [20, 30], [25, 25], [25, 30]]), N = r.int(200, 600, 10), H = r.pick([2.7, 3, 3.2]);
+      const S = b * 10 * h * 10, s = (N * 1000) / S;
+      return { enonce: `Un poteau en béton armé de section ${d(b)} cm × ${d(h)} cm et de ${d(H)} m de haut reçoit un effort de compression N = ${d(N)} kN. Poids volumique du béton armé : 25 kN·m⁻³.<br>Calcule la contrainte de compression σ dans le poteau.`,
+        schema: K.sectionRect(b, h, 'cm', { titre: 'Section du poteau', fill: '#d9d4c7' }),
+        fields: [num('σ', s, 'MPa')],
+        corr: [`On cherche σ : σ = N / S ; on travaille en N et en mm² pour obtenir des MPa.`, `S = ${d(b * 10)} × ${d(h * 10)} = ${d(S)} mm² ; N = ${d(N * 1000)} N.`, `σ = ${d(N * 1000)} / ${d(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la hauteur ${d(H)} m et le poids volumique` };
+    }),
+    V('B1-tige-filetee', (r) => {
+      const m = r.int(80, 300, 10), D = r.pick([8, 10, 12]), L = r.pick([0.8, 1, 1.2]);
+      const N = m * 10, S = aireRond(D), s = N / S;
+      return { enonce: `Une tige filetée de ${d(L)} m suspend un élément de faux plafond de masse ${d(m)} kg. On assimile sa section à un disque de diamètre ${d(D)} mm. On prend g = 10 m·s⁻².<br>Calcule la contrainte normale σ dans la tige.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section de la tige' }),
+        fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
+        corr: [`On cherche σ = N / S. L’effort est le poids : N = m × g = ${d(m)} × 10 = ${d(N)} N.`, `S = π × ${d(D)}² / 4 = ${f(S)} mm².`, `σ = ${d(N)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la longueur de la tige` };
+    }),
+    V('B1-contreventement', (r) => {
+      const D = r.pick([16, 18, 20, 22]), F = r.int(1500, 3500, 100), L = r.pick([6, 8, 10]), a = r.pick([40, 45, 50]);
+      const S = aireRond(D), s = (F * 10) / S;
+      return { enonce: `Une barre de contreventement ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m, inclinée à ${d(a)}°, est tendue par un effort F = ${d(F)} daN (dans l’axe de la barre).<br>Calcule la contrainte normale σ dans la barre.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section de la barre' }),
+        fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
+        corr: [`σ = N / S avec N = F = ${d(F * 10)} N (l’effort est dans l’axe de la barre).`, `S = π × ${d(D)}² / 4 = ${f(S)} mm².`, `σ = ${d(F * 10)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la longueur et l’angle d’inclinaison` };
+    }),
+  ],
+  B2: [
+    V('B2-verif-rond', (r) => {
+      let D, N, Re, Cs, s, Rpe;
+      do { D = r.pick([10, 12, 14, 16]); N = r.int(5, 30, 0.5); Re = r.pick([235, 275, 355]); Cs = r.pick([2, 3, 4]); s = (N * 1000) / aireRond(D); Rpe = Re / Cs; } while (Math.abs(s - Rpe) / Rpe < 0.15);
+      const L = r.pick([1.5, 2, 3]);
+      return { enonce: `Une barre ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m est tendue par N = ${d(N)} kN. Acier : Re = ${d(Re)} MPa ; coefficient de sécurité imposé Cs = ${d(Cs)} ; E = 210 000 MPa.<br>Calcule la résistance pratique Rpe, puis indique si la condition de résistance est vérifiée.`,
+        fields: [num('Rpe', Rpe, 'MPa'), qcm('La condition de résistance est-elle vérifiée ?', oui(s <= Rpe, 'Oui : σ ≤ Rpe', 'Non : σ > Rpe').concat(['On ne peut pas conclure sans la longueur', 'Oui, car σ ≤ Re']))],
+        corr: [`Rpe = Re / Cs = ${d(Re)} / ${d(Cs)} = <b>${f(Rpe)} MPa</b>.`, `σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `${f(s)} MPa ${s <= Rpe ? '≤' : '>'} ${f(Rpe)} MPa : <b>${s <= Rpe ? 'la condition est vérifiée' : 'la condition n’est pas vérifiée'}</b>.`],
+        inutiles: `la longueur et le module d’Young E` };
+    }),
+    V('B2-nmax-verin', (r) => {
+      const D = r.pick([10, 12, 16, 20]), Re = r.pick([235, 355, 380]), Cs = r.pick([2, 3, 4, 5]), c = r.pick([200, 300, 400]);
+      const Rpe = Re / Cs, Nmax = Rpe * aireRond(D);
+      return { enonce: `La tige d’un vérin, de diamètre ${d(D)} mm et de course ${d(c)} mm, est en acier tel que Re = ${d(Re)} MPa. On souhaite un coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule Rpe, puis l’effort normal maximal Nmax que peut admettre la tige.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section de la tige' }),
+        fields: [num('Rpe', Rpe, 'MPa'), num('Nmax', Nmax / 1000, 'kN')],
+        corr: [`Rpe = Re / Cs = ${d(Re)} / ${d(Cs)} = <b>${f(Rpe)} MPa</b>.`, `Condition : N / S ≤ Rpe, donc Nmax = Rpe × S.`, `S = π × ${d(D)}² / 4 = ${f(aireRond(D))} mm² ; Nmax = ${f(Rpe)} × ${f(aireRond(D))} = <b>${f(Nmax)} N</b> (${f(Nmax / 1000)} kN).`],
+        inutiles: `la course du vérin` };
+    }),
+    V('B2-cs-reel', (r) => {
+      const D = r.pick([12, 14, 16]), N = r.int(6, 20, 0.5), Re = r.pick([235, 355]), L = r.pick([1, 2, 2.5]);
+      const s = (N * 1000) / aireRond(D), Cs = Re / s;
+      return { enonce: `Une barre ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m est tendue par N = ${d(N)} kN. L’acier a une résistance élastique Re = ${d(Re)} MPa.<br>Calcule la contrainte σ, puis le coefficient de sécurité réel Cs de cette barre.`,
+        fields: [num('σ', s, 'MPa'), num('Cs', Cs, 'sans unité')],
+        corr: [`σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = <b>${f(s)} MPa</b>.`, `À la limite, σ = Re / Cs, donc Cs = Re / σ.`, `Cs = ${d(Re)} / ${f(s)} = <b>${f(Cs)}</b> (sans unité).`],
+        inutiles: `la longueur de la barre` };
+    }),
+    V('B2-choix-acier', (r) => {
+      const ACIERS = [['S185', 185], ['S235', 235], ['E295', 295], ['S355', 355], ['E360', 360], ['C55', 420]];
+      let D, F, Cs, s, Remin, choix;
+      do {
+        D = r.pick([12, 14, 16]); F = r.int(400, 1000, 20); Cs = r.pick([3, 4, 5, 6]);
+        s = (F * 10) / aireRond(D); Remin = s * Cs; choix = ACIERS.find((a) => a[1] >= Remin);
+      } while (!choix || ACIERS.some((a) => Math.abs(a[1] - Remin) / a[1] < 0.06) || choix[1] === 360);
+      const L = r.pick([0.8, 1.2]);
+      const autres = ACIERS.filter((a) => a !== choix && a[0] !== 'E360');
+      const pieges = [autres.filter((a) => a[1] < Remin).pop(), autres.find((a) => a[1] > choix[1]), autres[0]].filter((x, i, t) => x && t.indexOf(x) === i);
+      while (pieges.length < 3) { const x = autres.find((a) => pieges.indexOf(a) < 0); pieges.push(x); }
+      return { enonce: `Une barre ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m supporte un effort de traction F = ${d(F)} daN. On impose un coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule la résistance élastique minimale Re nécessaire, puis choisis l’acier le moins résistant qui convient.<br><span class="tab-aciers">S185 : 185 MPa · S235 : 235 MPa · E295 : 295 MPa · S355 : 355 MPa · C55 : 420 MPa</span>`,
+        fields: [num('Re minimale', Remin, 'MPa'), qcm('Acier choisi', [choix[0]].concat(pieges.slice(0, 3).map((a) => a[0])))],
+        corr: [`σ = N / S = ${d(F * 10)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `Condition : σ ≤ Re / Cs, donc Re ≥ σ × Cs = ${f(s)} × ${d(Cs)} = <b>${f(Remin)} MPa</b>.`, `On prend l’acier dont Re est juste au-dessus : <b>${choix[0]}</b> (Re = ${choix[1]} MPa).`],
+        inutiles: `la longueur de la barre` };
+    }),
+    V('B2-section-mini', (r) => {
+      const N = r.int(20, 80, 2), Re = r.pick([235, 355]), Cs = r.pick([1.5, 2, 3]), L = r.pick([3, 4, 5]);
+      const S = (N * 1000 * Cs) / Re, D = Math.sqrt((4 * S) / PI);
+      return { enonce: `Un tirant de ${d(L)} m doit reprendre un effort N = ${d(N)} kN. Acier : Re = ${d(Re)} MPa ; coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule la section minimale S du tirant, puis le diamètre minimal d d’un rond plein.`,
+        fields: [num('S minimale', S, 'mm²'), num('d minimal', D, 'mm')],
+        corr: [`Condition : N / S ≤ Re / Cs, donc S ≥ N × Cs / Re.`, `S ≥ ${d(N * 1000)} × ${d(Cs)} / ${d(Re)} = <b>${f(S)} mm²</b>.`, `S = π × d² / 4, donc d = √(4 × S / π) = <b>${f(D)} mm</b> (on choisira le diamètre du commerce juste au-dessus).`],
+        inutiles: `la longueur du tirant` };
+    }),
+    V('B2-poteau-chene', (r) => {
+      const [b, h] = r.pick([[150, 150], [200, 200], [200, 300], [150, 200]]), Re = r.pick([7, 8, 9]), Cs = r.pick([1.5, 2]), H = r.pick([2.5, 3]);
+      const Rpe = Re / Cs, N = Rpe * b * h;
+      return { enonce: `Un poteau en chêne de section ${d(b)} mm × ${d(h)} mm et de ${d(H)} m de haut travaille en compression. Contrainte limite élastique du bois : Re = ${d(Re)} MPa ; coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule Rpe, puis l’effort de compression maximal Nmax que le poteau peut reprendre.`,
+        schema: K.sectionRect(b, h, 'mm', { titre: 'Section du poteau' }),
+        fields: [num('Rpe', Rpe, 'MPa'), num('Nmax', N / 1000, 'kN')],
+        corr: [`Rpe = Re / Cs = ${d(Re)} / ${d(Cs)} = <b>${f(Rpe)} MPa</b>.`, `Nmax = Rpe × S = ${f(Rpe)} × ${d(b * h)} = <b>${f(N)} N</b> (${f(N / 1000)} kN).`],
+        inutiles: `la hauteur du poteau` };
+    }),
+    V('B2-plat-cs', (r) => {
+      const b = r.pick([30, 40, 50]), e = r.pick([4, 5, 6]), N = r.int(1000, 4000, 100), Re = r.pick([235, 275]);
+      const s = (N * 10) / (b * e), Cs = Re / s;
+      return { enonce: `Un plat en acier de ${d(b)} mm × ${d(e)} mm (Re = ${d(Re)} MPa ; E = 210 000 MPa) est tendu par N = ${d(N)} daN.<br>Calcule la contrainte σ, puis le coefficient de sécurité réel Cs.`,
+        fields: [num('σ', s, 'MPa'), num('Cs', Cs, 'sans unité')],
+        corr: [`σ = N / S = ${d(N * 10)} / (${d(b)} × ${d(e)}) = <b>${f(s)} MPa</b>.`, `Cs = Re / σ = ${d(Re)} / ${f(s)} = <b>${f(Cs)}</b>.`],
+        inutiles: `le module d’Young E` };
+    }),
+  ],
+  B3: [
+    V('B3-barre-acier', (r) => {
+      const D = r.pick([10, 12, 14, 16]), L = r.pick([0.8, 1, 1.5, 2]), N = r.int(5, 25, 0.5), E = 210000, Re = r.pick([235, 355]);
+      const s = (N * 1000) / aireRond(D), eps = s / E, dL = eps * L * 1000;
+      return { enonce: `Une barre ronde en acier de diamètre ${d(D)} mm et de longueur L0 = ${d(L)} m est tendue par N = ${d(N)} kN. E = 210 000 MPa ; Re = ${d(Re)} MPa.<br>Calcule l’allongement relatif ε, puis l’allongement ΔL de la barre.`,
+        fields: [num('ε', eps, 'sans unité', { tol: 0.03 }), num('ΔL', dL, 'mm')],
+        corr: [`σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `Loi de Hooke : σ = E × ε, donc ε = σ / E = ${f(s)} / 210 000 = <b>${sci(eps)}</b>.`, `ε = ΔL / L0, donc ΔL = ε × L0 = ${sci(eps)} × ${d(L * 1000)} = <b>${f(dL)} mm</b>.`],
+        inutiles: `Re (il sert à vérifier la résistance, pas la déformation)` };
+    }),
+    V('B3-cable', (r) => {
+      const D = r.pick([8, 10, 12]), L = r.pick([5, 8, 10, 12]), N = r.int(400, 1500, 50), E = 190000, ml = r.pick([0.4, 0.6, 0.9]);
+      const s = (N * 10) / aireRond(D), eps = s / E, dL = eps * L * 1000;
+      return { enonce: `Un câble de hauban de longueur L0 = ${d(L)} m, de section assimilée à un disque de diamètre ${d(D)} mm, est tendu à ${d(N)} daN. Module d’Young du câble : E = 190 000 MPa ; masse linéique : ${d(ml)} kg·m⁻¹.<br>Calcule l’allongement relatif ε, puis l’allongement ΔL du câble.`,
+        fields: [num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
+        corr: [`σ = N / S = ${d(N * 10)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `ε = σ / E = ${f(s)} / 190 000 = <b>${sci(eps)}</b>.`, `ΔL = ε × L0 = ${sci(eps)} × ${d(L * 1000)} = <b>${f(dL)} mm</b>.`],
+        inutiles: `la masse linéique du câble` };
+    }),
+    V('B3-alu', (r) => {
+      const b = r.pick([30, 40, 50]), e = r.pick([4, 5, 6]), L = r.pick([1, 1.5, 2]), N = r.int(4, 15, 0.5), E = 70000;
+      const s = (N * 1000) / (b * e), eps = s / E, dL = eps * L * 1000;
+      return { enonce: `Un plat en aluminium de ${d(b)} mm × ${d(e)} mm et de longueur L0 = ${d(L)} m est tendu par N = ${d(N)} kN. Module d’Young de l’aluminium : E = 70 000 MPa ; masse volumique : 2 700 kg·m⁻³.<br>Calcule l’allongement relatif ε, puis l’allongement ΔL.`,
+        fields: [num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
+        corr: [`σ = N / S = ${d(N * 1000)} / (${d(b)} × ${d(e)}) = ${f(s)} MPa.`, `ε = σ / E = ${f(s)} / 70 000 = <b>${sci(eps)}</b>.`, `ΔL = ε × L0 = ${sci(eps)} × ${d(L * 1000)} = <b>${f(dL)} mm</b>.`],
+        inutiles: `la masse volumique` };
+    }),
+    V('B3-essai-sigma', (r) => {
+      const L0 = r.pick([50, 80, 100]), dL = r.int(0.05, 0.15, 0.01), E = r.pick([200000, 210000]), S0 = r.pick([78.5, 113, 150]);
+      const eps = dL / L0, s = E * eps;
+      return { enonce: `Lors d’un essai de traction (domaine élastique), une éprouvette en acier de longueur initiale L0 = ${d(L0)} mm et de section S0 = ${d(S0)} mm² s’allonge de ΔL = ${d(dL)} mm. Module d’Young : E = ${d(E)} MPa.<br>Calcule l’allongement relatif ε, puis la contrainte σ dans l’éprouvette.`,
+        fields: [num('ε', eps, 'sans unité'), num('σ', s, 'MPa')],
+        corr: [`ε = ΔL / L0 = ${d(dL)} / ${d(L0)} = <b>${sci(eps)}</b>.`, `Loi de Hooke : σ = E × ε = ${d(E)} × ${sci(eps)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `la section S0 (avec Hooke, on n’en a pas besoin ici)` };
+    }),
+    V('B3-essai-E', (r) => {
+      const D = r.pick([8, 10]), L0 = r.pick([50, 100]), N = r.int(4, 10, 0.5), Rm = r.pick([360, 430, 510]);
+      const E = r.pick([200000, 205000, 210000]);
+      const s = (N * 1000) / aireRond(D), eps = s / E, dL = +(eps * L0).toFixed(3);
+      const epsR = dL / L0, ER = s / epsR;
+      return { enonce: `Une éprouvette de diamètre ${d(D)} mm et de longueur initiale L0 = ${d(L0)} mm est soumise à N = ${d(N)} kN ; elle s’allonge alors de ΔL = ${d(dL)} mm (domaine élastique). Résistance à la rupture du matériau : Rm = ${d(Rm)} MPa.<br>Calcule l’allongement relatif ε, puis le module d’Young E du matériau.`,
+        fields: [num('ε', epsR, 'sans unité'), num('E', ER, 'MPa', { tol: 0.04 })],
+        corr: [`ε = ΔL / L0 = ${d(dL)} / ${d(L0)} = <b>${sci(epsR)}</b>.`, `σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `σ = E × ε, donc E = σ / ε = ${f(s)} / ${sci(epsR)} = <b>${f(ER)} MPa</b>.`],
+        inutiles: `la résistance à la rupture Rm` };
+    }),
+    V('B3-dL-max', (r) => {
+      const L = r.pick([4, 6, 8]), dLmax = r.pick([4, 6, 8, 10]), E = 210000, D = r.pick([16, 20]), Re = 235;
+      const eps = dLmax / (L * 1000), s = E * eps;
+      return { enonce: `Une barre de contreventement de longueur L0 = ${d(L)} m (diamètre ${d(D)} mm, acier S235 : Re = ${d(Re)} MPa ; E = 210 000 MPa) ne doit pas s’allonger de plus de ΔLmax = ${d(dLmax)} mm.<br>Calcule l’allongement relatif maximal εmax, puis la contrainte maximale σmax correspondante.`,
+        fields: [num('εmax', eps, 'sans unité'), num('σmax', s, 'MPa')],
+        corr: [`εmax = ΔLmax / L0 = ${d(dLmax)} / ${d(L * 1000)} = <b>${sci(eps)}</b> (L0 en mm).`, `σmax = E × εmax = 210 000 × ${sci(eps)} = <b>${f(s)} MPa</b>.`],
+        inutiles: `le diamètre et Re` };
+    }),
+    V('B3-poteau-beton', (r) => {
+      const a = r.pick([20, 25, 30]), H = r.pick([2.5, 2.8, 3]), N = r.int(300, 900, 10), E = 30000;
+      const s = (N * 1000) / (a * 10 * a * 10), eps = s / E, dL = eps * H * 1000;
+      return { enonce: `Un poteau en béton de section carrée ${d(a)} cm × ${d(a)} cm et de hauteur L0 = ${d(H)} m est comprimé par N = ${d(N)} kN. Module d’Young du béton : E = 30 000 MPa ; poids volumique : 25 kN·m⁻³.<br>Calcule l’allongement relatif ε (ici un raccourcissement), puis le raccourcissement ΔL du poteau.`,
+        fields: [num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
+        corr: [`σ = N / S = ${d(N * 1000)} / (${d(a * 10)} × ${d(a * 10)}) = ${f(s)} MPa.`, `ε = σ / E = ${f(s)} / 30 000 = <b>${sci(eps)}</b>.`, `ΔL = ε × L0 = ${sci(eps)} × ${d(H * 1000)} = <b>${f(dL)} mm</b>.`],
+        inutiles: `le poids volumique du béton` };
+    }),
+  ],
+  C1: [
+    V('C1-central', (r) => {
+      const a = r.pick([4, 4.5, 5, 6]), b = r.pick([3.5, 4, 5]), p = r.int(6, 12, 0.5);
+      const S = a * b;
+      return { enonce: `Le plancher ci-dessous repose sur une trame régulière de poteaux. La charge du plancher, déjà pondérée à l’ELU, vaut p = ${d(p)} kN·m⁻². Poteaux 25 cm × 25 cm ; hauteur d’étage 2,8 m.<br>Détermine la surface d’influence du poteau P1, puis la charge qu’il reprend.`,
+        schema: K.plan([a, a], [b, b], { type: 'poteau', i: 1, j: 1 }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`P1 reprend la moitié de chaque travée autour de lui : (${d(a)}/2 + ${d(a)}/2) × (${d(b)}/2 + ${d(b)}/2) = <b>${f(S)} m²</b>.`, `F = p × S = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `la section des poteaux et la hauteur d’étage` };
+    }),
+    V('C1-rive', (r) => {
+      const a = r.pick([4, 5, 6]), b = r.pick([3, 4, 5]), p = r.int(6, 12, 0.5);
+      const S = a * (b / 2);
+      return { enonce: `Plancher sur trame régulière de poteaux ; charge du plancher à l’ELU : p = ${d(p)} kN·m⁻² (dalle de 20 cm).<br>Détermine la surface d’influence du poteau de rive P1, puis la charge qu’il reprend.`,
+        schema: K.plan([a, a], [b, b], { type: 'poteau', i: 1, j: 0 }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`P1 est en rive : il reprend la moitié des deux travées horizontales (${d(a)}/2 + ${d(a)}/2 = ${d(a)} m) mais seulement la moitié de la travée verticale d’un seul côté (${d(b)}/2 = ${d(b / 2)} m).`, `S = ${d(a)} × ${d(b / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `l’épaisseur de la dalle (déjà comptée dans p)` };
+    }),
+    V('C1-angle', (r) => {
+      const a = r.pick([4, 5, 6]), b = r.pick([3.5, 4, 5]), p = r.int(6, 12, 0.5);
+      const S = (a / 2) * (b / 2);
+      return { enonce: `Plancher sur trame régulière de poteaux ; charge du plancher à l’ELU : p = ${d(p)} kN·m⁻². Poteaux 20 cm × 20 cm.<br>Détermine la surface d’influence du poteau d’angle P1, puis la charge qu’il reprend.`,
+        schema: K.plan([a, a], [b, b], { type: 'poteau', i: 0, j: 2 }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`Un poteau d’angle ne reprend qu’un quart de travée : ${d(a)}/2 × ${d(b)}/2 = ${d(a / 2)} × ${d(b / 2)} = <b>${f(S)} m²</b>.`, `F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `la section des poteaux` };
+    }),
+    V('C1-central-inegal', (r) => {
+      const a1 = r.pick([4, 5]), a2 = r.pick([6, 3]), b1 = r.pick([4, 3.5]), b2 = r.pick([5, 6]), p = r.int(6, 12, 0.5);
+      const S = ((a1 + a2) / 2) * ((b1 + b2) / 2);
+      return { enonce: `Les travées de ce plancher n’ont pas toutes la même longueur. Charge du plancher à l’ELU : p = ${d(p)} kN·m⁻².<br>Détermine la surface d’influence du poteau P1, puis la charge qu’il reprend.`,
+        schema: K.plan([a1, a2], [b1, b2], { type: 'poteau', i: 1, j: 1 }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`Dans chaque direction, P1 reprend la moitié de la travée de chaque côté : (${d(a1)} + ${d(a2)}) / 2 = ${d((a1 + a2) / 2)} m et (${d(b1)} + ${d(b2)}) / 2 = ${d((b1 + b2) / 2)} m.`, `S = ${d((a1 + a2) / 2)} × ${d((b1 + b2) / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `aucune` };
+    }),
+    V('C1-poutre-inter', (r) => {
+      const L = r.pick([5, 6, 7]), e = r.pick([3, 3.5, 4]), p = r.int(5, 10, 0.5);
+      const S = L * e;
+      return { enonce: `Une dalle porte entre des poutres parallèles espacées de ${d(e)} m (portée des poutres : ${d(L)} m, entre deux poteaux). Charge de la dalle à l’ELU : p = ${d(p)} kN·m⁻². Poutres de 25 cm × 40 cm.<br>Détermine la surface d’influence de la poutre B, puis la charge totale qu’elle reprend.`,
+        schema: K.plan([L], [e, e], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre B' }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`La poutre B reprend la moitié de la dalle de chaque côté : ${d(e)}/2 + ${d(e)}/2 = ${d(e)} m de largeur, sur ${d(L)} m de long.`, `S = ${d(L)} × ${d(e)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `la section des poutres (leur poids propre n’est pas demandé ici)` };
+    }),
+    V('C1-poutre-rive', (r) => {
+      const L = r.pick([5, 6, 7.5]), e = r.pick([3, 4, 4.5]), p = r.int(5, 10, 0.5);
+      const S = L * (e / 2);
+      return { enonce: `Une dalle porte entre des poutres parallèles espacées de ${d(e)} m ; portée des poutres : ${d(L)} m. Charge de la dalle à l’ELU : p = ${d(p)} kN·m⁻².<br>Détermine la surface d’influence de la poutre de rive A, puis la charge totale qu’elle reprend.`,
+        schema: K.plan([L], [e, e], { type: 'poutre', j: 0 }, { poutres: 'x', nomCible: 'poutre A' }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`La poutre de rive ne reprend la dalle que d’un côté : ${d(e)}/2 = ${d(e / 2)} m de largeur, sur ${d(L)} m.`, `S = ${d(L)} × ${d(e / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `aucune` };
+    }),
+    V('C1-abri', (r) => {
+      const l = r.pick([3, 3.5, 4]), L = r.pick([5, 5.75, 6]), pp = r.pick([5, 4.5]), Q = 1.5;
+      const S = (l / 2) * L, p = 1.35 * pp + 1.5 * Q;
+      return { enonce: `Un abri de jardin est couvert par une dalle de ${d(l)} m × ${d(L)} m qui repose sur deux poutres de ${d(L)} m (une de chaque côté). Charge de la dalle à l’ELU : p = 1,35 × G + 1,5 × Q = ${d(+p.toFixed(2))} kN·m⁻² (avec G = ${d(pp)} kN·m⁻² et Q = 1,5 kN·m⁻²).<br>Détermine la surface d’influence d’une poutre, puis la charge qu’elle reprend.`,
+        schema: K.plan([L], [l], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre 2', titre: 'Dalle de l’abri (vue de dessus)' }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', +p.toFixed(2) * S, 'kN')],
+        corr: [`Chaque poutre reprend la moitié de la dalle : ${d(l)}/2 × ${d(L)} = <b>${f(S)} m²</b>.`, `F = ${d(+p.toFixed(2))} × ${f(S)} = <b>${f(+p.toFixed(2) * S)} kN</b>.`],
+        inutiles: `le détail de G et Q (p est déjà calculée à l’ELU)` };
+    }),
+    V('C1-rive-inegal', (r) => {
+      const a1 = r.pick([4, 5]), a2 = r.pick([6, 3]), b = r.pick([4, 5]), p = r.int(6, 12, 0.5);
+      const S = ((a1 + a2) / 2) * (b / 2);
+      return { enonce: `Plancher à travées inégales ; charge à l’ELU : p = ${d(p)} kN·m⁻².<br>Détermine la surface d’influence du poteau de rive P1, puis la charge qu’il reprend.`,
+        schema: K.plan([a1, a2], [b, b], { type: 'poteau', i: 1, j: 2 }),
+        fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: [`Horizontalement : (${d(a1)} + ${d(a2)}) / 2 = ${d((a1 + a2) / 2)} m ; verticalement, P1 est en rive : ${d(b)}/2 = ${d(b / 2)} m.`, `S = ${d((a1 + a2) / 2)} × ${d(b / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        inutiles: `aucune` };
+    }),
+  ],
+  C2: [
+    V('C2-poutre-beton', (r) => {
+      const b = r.pick([20, 25, 30]), h = r.pick([40, 45, 50]), L = r.pick([4, 5, 6]);
+      const m = 2500 * (b / 100) * (h / 100);
+      return { enonce: `Une poutre en béton armé a une section de ${d(b)} cm × ${d(h)} cm et une longueur de ${d(L)} m. Masse volumique du béton armé : ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique de la poutre, puis son poids linéique.`,
+        schema: K.prisme({ lx: 70, ly: 110, lz: 230, tx: d(b) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Poutre béton armé' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`On cherche la masse d’UN mètre de poutre : volume de 1 m = ${d(b / 100)} × ${d(h / 100)} × 1 = ${d((b * h) / 10000)} m³.`, `Masse linéique = ρ × section = 2 500 × ${d((b * h) / 10000)} = <b>${f(m)} kg·m⁻¹</b>.`, `Poids linéique = ${f(m)} × 10 = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        inutiles: `la longueur de la poutre (on raisonne sur 1 m)` };
+    }),
+    V('C2-semelle-filante', (r) => {
+      const l = r.pick([600, 800, 1000]), h = r.pick([25, 30, 35]), L = r.pick([3, 4, 8]);
+      const m = 2300 * (l / 1000) * (h / 100);
+      return { enonce: `Une semelle filante en béton mesure L = ${d(L)} m, l = ${d(l)} mm (largeur) et h = ${d(h)} cm (hauteur). ρ béton = 2 300 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique de la semelle, puis son poids linéique.`,
+        schema: K.prisme({ lx: 130, ly: 50, lz: 230, tx: 'l = ' + d(l) + ' mm', ty: 'h = ' + d(h) + ' cm', tz: 'L = ' + d(L) + ' m', titre: 'Semelle filante' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Section en m : ${d(l / 1000)} × ${d(h / 100)} = ${d((l / 1000) * (h / 100))} m².`, `Masse linéique = 2 300 × ${d((l / 1000) * (h / 100))} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        inutiles: `la longueur L` };
+    }),
+    V('C2-poutre-bois', (r) => {
+      const b = r.pick([75, 100, 120]), h = r.pick([200, 225, 250]), rho = r.pick([450, 500, 550]), L = r.pick([3, 4, 5]);
+      const m = rho * (b / 1000) * (h / 1000);
+      return { enonce: `Une solive en bois de section ${d(b)} mm × ${d(h)} mm et de ${d(L)} m de long a une masse volumique ρ = ${d(rho)} kg·m⁻³. g = 10 m·s⁻².<br>Calcule la masse linéique de la solive, puis son poids linéique.`,
+        schema: K.prisme({ lx: 50, ly: 110, lz: 230, tx: d(b) + ' mm', ty: d(h) + ' mm', tz: d(L) + ' m', titre: 'Solive bois', fill: '#d8b47c' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Section en m² : ${d(b / 1000)} × ${d(h / 1000)} = ${d((b * h) / 1e6, 4)} m².`, `Masse linéique = ${d(rho)} × ${d((b * h) / 1e6, 4)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        inutiles: `la longueur` };
+    }),
+    V('C2-tablier-T', (r) => {
+      const B = r.pick([2, 2.4, 3]), e1 = r.pick([20, 25]), b = r.pick([40, 50]), h = r.pick([60, 80]);
+      const A = B * (e1 / 100) + (b / 100) * (h / 100), m = 2500 * A;
+      return { enonce: `Le tablier d’une passerelle en béton armé a la section en T ci-dessous (dalle de ${d(B)} m × ${d(e1)} cm, nervure de ${d(b)} cm × ${d(h)} cm sous la dalle). ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du tablier, puis son poids linéique.`,
+        schema: K.section([{ x: 0, y: 0, w: B * 1000, h: e1 * 10 }, { x: (B * 1000 - b * 10) / 2, y: e1 * 10, w: b * 10, h: h * 10 }],
+          [{ h: 1, x1: 0, x2: B * 1000, y: 0, dy: -8, s: d(B) + ' m' }, { x: B * 1000, y1: 0, y2: e1 * 10, dx: 8, s: d(e1) + ' cm' },
+           { h: 1, x1: (B * 1000 - b * 10) / 2, x2: (B * 1000 + b * 10) / 2, y: (e1 + h) * 10, dy: 16, s: d(b) + ' cm' }, { x: (B * 1000 + b * 10) / 2, y1: e1 * 10, y2: (e1 + h) * 10, dx: 8, s: d(h) + ' cm' }], { titre: 'Section du tablier' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Aire de la section = dalle + nervure = ${d(B)} × ${d(e1 / 100)} + ${d(b / 100)} × ${d(h / 100)} = ${d(A, 4)} m².`, `Masse linéique = 2 500 × ${d(A, 4)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        inutiles: `aucune` };
+    }),
+    V('C2-muret', (r) => {
+      const e = r.pick([20, 25]), h = r.pick([60, 80, 100]), L = r.pick([5, 5.75, 6]);
+      const m = 2500 * (e / 100) * (h / 100);
+      return { enonce: `Un muret en béton armé de ${d(L)} m de long a une section de ${d(e)} cm × ${d(h)} cm. ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du muret, puis son poids linéique (en kN·m⁻¹ si tu veux).`,
+        schema: K.prisme({ lx: 40, ly: 90, lz: 230, tx: d(e) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Muret béton armé' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', (m * 10) / 1000, 'kN·m⁻¹', { pieges: [[((m * 10) / 1000) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Section : ${d(e / 100)} × ${d(h / 100)} = ${d((e * h) / 10000)} m².`, `Masse linéique = 2 500 × ${d((e * h) / 10000)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = ${f(m * 10)} N·m⁻¹ = <b>${f((m * 10) / 1000)} kN·m⁻¹</b>.`],
+        inutiles: `la longueur` };
+    }),
+    V('C2-plat-acier', (r) => {
+      const b = r.pick([40, 50, 60, 80]), e = r.pick([5, 8, 10]), L = r.pick([2, 3, 6]);
+      const m = 7850 * (b / 1000) * (e / 1000);
+      return { enonce: `Un plat en acier de ${d(b)} mm × ${d(e)} mm, livré en barres de ${d(L)} m, sert de tirant. ρ acier = 7 850 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du plat, puis son poids linéique.`,
+        schema: K.prisme({ lx: 120, ly: 24, lz: 230, tx: d(b) + ' mm', ty: d(e) + ' mm', tz: d(L) + ' m', titre: 'Plat en acier', fill: '#9fb0bd' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹', { pieges: [[m * L, 'longueur multipliée (donnée inutile)']] }), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Section en m² : ${d(b / 1000)} × ${d(e / 1000)} = ${d((b * e) / 1e6, 5)} m².`, `Masse linéique = 7 850 × ${d((b * e) / 1e6, 5)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        inutiles: `la longueur des barres` };
+    }),
+    V('C2-tube-acier', (r) => {
+      const D = r.pick([60, 76, 89, 114]), t = r.pick([3, 4, 5]), L = r.pick([3, 4]);
+      const di = D - 2 * t, A = aireTube(D, di) / 1e6, m = 7850 * A;
+      return { enonce: `Un poteau en tube rond d’acier (D = ${d(D)} mm, d = ${d(di)} mm) mesure ${d(L)} m de haut. ρ acier = 7 850 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du tube, puis son poids linéique.`,
+        schema: K.sectionRonde(D, di, { titre: 'Section du tube' }),
+        fields: [num('Masse linéique', m, 'kg·m⁻¹', { pieges: [[7850 * K.aireRond(D) / 1e6, 'aire du disque plein (vide intérieur oublié)']] }), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Aire de la section : π × (${d(D)}² − ${d(di)}²) / 4 = ${f(A * 1e6)} mm² = ${sci(A)} m².`, `Masse linéique = 7 850 × ${sci(A)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        inutiles: `la hauteur du poteau` };
+    }),
+  ],
+  C3: [
+    V('C3-dalle', (r) => {
+      const e = r.pick([16, 18, 20, 22]), L = r.pick([4, 5, 6]), l = r.pick([3, 3.5, 4]);
+      const m = 2500 * (e / 100);
+      return { enonce: `Une dalle en béton armé de ${d(L)} m × ${d(l)} m a une épaisseur de ${d(e)} cm. ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse surfacique de la dalle, puis son poids surfacique.`,
+        schema: K.prisme({ lx: 190, ly: 22, lz: 170, tx: d(L) + ' m', ty: d(e) + ' cm', tz: d(l) + ' m', titre: 'Dalle béton armé' }),
+        fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`On cherche la masse d’UN m² de dalle : 1 × 1 × ${d(e / 100)} = ${d(e / 100)} m³.`, `Masse surfacique = 2 500 × ${d(e / 100)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        inutiles: `la longueur et la largeur de la dalle` };
+    }),
+    V('C3-tole', (r) => {
+      const e = r.pick([8, 10, 12, 15, 18]), L = r.pick([6, 8]), l = r.pick([150, 200, 250]);
+      const m = 7850 * (e / 1000);
+      return { enonce: `Une plaque d’acier de L = ${d(L)} m, l = ${d(l)} cm et e = ${d(e)} mm sert de plancher de passerelle. ρ acier = 7 850 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse surfacique de la plaque, puis son poids surfacique.`,
+        schema: K.prisme({ lx: 200, ly: 14, lz: 160, tx: 'L = ' + d(L) + ' m', ty: 'e = ' + d(e) + ' mm', tz: 'l = ' + d(l) + ' cm', titre: 'Plaque acier', fill: '#9fb0bd' }),
+        fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Pour 1 m² : volume = 1 × 1 × ${d(e / 1000)} m³.`, `Masse surfacique = 7 850 × ${d(e / 1000)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        inutiles: `L et l` };
+    }),
+    V('C3-mur', (r) => {
+      const e = r.pick([20, 25, 30]), rho = r.pick([450, 500, 600]), H = r.pick([2.5, 2.7]), L = r.pick([6, 8]);
+      const m = rho * (e / 100);
+      return { enonce: `Un mur en béton cellulaire de ${d(L)} m de long, ${d(H)} m de haut et ${d(e)} cm d’épaisseur. ρ = ${d(rho)} kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse surfacique du mur (par m² de mur), puis son poids surfacique.`,
+        schema: K.prisme({ lx: 40, ly: 130, lz: 230, tx: d(e) + ' cm', ty: d(H) + ' m', tz: d(L) + ' m', titre: 'Mur en béton cellulaire', fill: '#e6e1d3' }),
+        fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Pour 1 m² de mur : volume = 1 × 1 × ${d(e / 100)} m³.`, `Masse surfacique = ${d(rho)} × ${d(e / 100)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        inutiles: `la longueur et la hauteur du mur` };
+    }),
+    V('C3-carrelage', (r) => {
+      const e = r.pick([8, 10, 12, 15]), L = r.pick([4, 5]), l = r.pick([3, 3.5]);
+      const m = 2300 * (e / 1000);
+      return { enonce: `Une cuisine de ${d(L)} m × ${d(l)} m est carrelée avec des carreaux de ${d(e)} mm d’épaisseur (ρ = 2 300 kg·m⁻³). g = 10 m·s⁻².<br>Calcule la masse surfacique du carrelage, puis son poids surfacique.`,
+        schema: K.prisme({ lx: 190, ly: 10, lz: 160, tx: d(L) + ' m', ty: d(e) + ' mm', tz: d(l) + ' m', titre: 'Carrelage', fill: '#e2d6c2' }),
+        fields: [num('Masse surfacique', m, 'kg·m⁻²', { pieges: [[m * L * l, 'masse totale au lieu de la masse surfacique']] }), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Pour 1 m² : volume = 1 × 1 × ${d(e / 1000)} m³.`, `Masse surfacique = 2 300 × ${d(e / 1000)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        inutiles: `les dimensions de la cuisine` };
+    }),
+    V('C3-platre', (r) => {
+      const e = r.pick([12.5, 15, 18]), rho = r.pick([700, 750, 800]);
+      const m = rho * (e / 1000);
+      return { enonce: `Une plaque de plâtre de 1,20 m × 2,50 m a une épaisseur de ${d(e)} mm et une masse volumique ρ = ${d(rho)} kg·m⁻³. g = 10 m·s⁻².<br>Calcule sa masse surfacique, puis son poids surfacique.`,
+        schema: K.prisme({ lx: 110, ly: 10, lz: 220, tx: '1,20 m', ty: d(e) + ' mm', tz: '2,50 m', titre: 'Plaque de plâtre', fill: '#eeeae0' }),
+        fields: [num('Masse surfacique', m, 'kg·m⁻²', { pieges: [[m * 3, 'masse d’une plaque entière (1,20 × 2,50 m²)']] }), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Masse surfacique = ρ × e = ${d(rho)} × ${d(e / 1000, 4)} = <b>${f(m)} kg·m⁻²</b>.`, `Poids surfacique = ${f(m)} × 10 = <b>${f(m * 10)} N·m⁻²</b>.`],
+        inutiles: `les dimensions de la plaque` };
+    }),
+    V('C3-isolant', (r) => {
+      const e = r.pick([10, 14, 16, 20]), rho = r.pick([45, 50, 55]);
+      const m = rho * (e / 100);
+      return { enonce: `Des combles sont isolés avec ${d(e)} cm de laine de bois (ρ = ${d(rho)} kg·m⁻³ ; λ = 0,038 W·m⁻¹·K⁻¹). g = 10 m·s⁻².<br>Calcule la masse surfacique de l’isolant, puis son poids surfacique.`,
+        schema: K.prisme({ lx: 190, ly: 26, lz: 160, tx: '1 m', ty: d(e) + ' cm', tz: '1 m', titre: 'Isolant (1 m²)', fill: '#e8cf8f' }),
+        fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
+        corr: [`Masse surfacique = ρ × e = ${d(rho)} × ${d(e / 100)} = <b>${f(m)} kg·m⁻²</b>.`, `Poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        inutiles: `la conductivité thermique λ` };
+    }),
+  ],
+  C4: [
+    V('C4-poutre-total', (r) => {
+      const b = r.pick([20, 25, 30]), h = r.pick([40, 50, 60]), L = r.pick([4, 5, 6, 7]);
+      const pl = 25 * (b / 100) * (h / 100), P = pl * L;
+      return { enonce: `Une poutre en béton armé (béton C25/30) de section ${d(b)} cm × ${d(h)} cm a une portée de ${d(L)} m. Poids volumique du béton armé : 25 kN·m⁻³.<br>Calcule le poids linéique de la poutre, puis son poids total.`,
+        schema: K.prisme({ lx: 70, ly: 110, lz: 230, tx: d(b) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Poutre béton armé' }),
+        fields: [num('Poids linéique', pl, 'kN·m⁻¹'), num('Poids total', P, 'kN', { pieges: [[pl, 'poids d’un mètre seulement (× longueur oubliée)']] })],
+        corr: [`Poids linéique = poids volumique × section = 25 × ${d(b / 100)} × ${d(h / 100)} = <b>${f(pl)} kN·m⁻¹</b>.`, `Poids total = poids linéique × longueur = ${f(pl)} × ${d(L)} = <b>${f(P)} kN</b>.`],
+        inutiles: `la classe du béton C25/30` };
+    }),
+    V('C4-dalle-poutre', (r) => {
+      const e = r.pick([16, 18, 20, 22]), ent = r.pick([3, 3.5, 4, 4.5]), L = r.pick([6, 7]);
+      const G = 25 * (e / 100), q = G * ent;
+      return { enonce: `Une dalle en béton armé de ${d(e)} cm (25 kN·m⁻³) porte sur des poutres parallèles espacées de ${d(ent)} m (entraxe). Portée des poutres : ${d(L)} m.<br>Calcule le poids surfacique de la dalle, puis la charge linéique qu’elle apporte à une poutre intermédiaire.`,
+        schema: K.plan([L], [ent, ent], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre B' }),
+        fields: [num('Poids surfacique G', G, 'kN·m⁻²'), num('Charge linéique sur la poutre', q, 'kN·m⁻¹', { pieges: [[G * ent / 2, 'demi-entraxe d’un seul côté'], [G * L, 'portée utilisée au lieu de l’entraxe']] })],
+        corr: [`G = 25 × ${d(e / 100)} = <b>${f(G)} kN·m⁻²</b>.`, `La poutre B reprend ${d(ent)}/2 de chaque côté, soit une bande de ${d(ent)} m : charge linéique = ${f(G)} × ${d(ent)} = <b>${f(q)} kN·m⁻¹</b>.`],
+        inutiles: `la portée des poutres (pour une charge par mètre)` };
+    }),
+    V('C4-mur-semelle', (r) => {
+      const e = r.pick([16, 18, 20]), H = r.pick([2.5, 2.7, 3]), L = r.pick([8, 10, 12]);
+      const ps = 25 * (e / 100), q = ps * H;
+      return { enonce: `Un mur en béton banché de ${d(e)} cm d’épaisseur, ${d(H)} m de haut et ${d(L)} m de long repose sur une semelle filante. Poids volumique : 25 kN·m⁻³.<br>Calcule le poids surfacique du mur (par m² de mur), puis la charge linéique qu’il apporte à la semelle.`,
+        schema: K.prisme({ lx: 34, ly: 130, lz: 230, tx: d(e) + ' cm', ty: d(H) + ' m', tz: d(L) + ' m', titre: 'Mur en béton banché' }),
+        fields: [num('Poids surfacique', ps, 'kN·m⁻²'), num('Charge linéique sur la semelle', q, 'kN·m⁻¹', { pieges: [[ps * L, 'longueur utilisée au lieu de la hauteur']] })],
+        corr: [`Poids surfacique = 25 × ${d(e / 100)} = <b>${f(ps)} kN·m⁻²</b>.`, `Sur 1 m de longueur, le mur a ${d(H)} m² de surface : charge linéique = ${f(ps)} × ${d(H)} = <b>${f(q)} kN·m⁻¹</b>.`],
+        inutiles: `la longueur du mur` };
+    }),
+    V('C4-plancher', (r) => {
+      const e = r.pick([16, 18, 20]), rev = r.pick([1, 1.2, 1.5]), Sinf = r.pick([12, 15, 18, 20]);
+      const G = 25 * (e / 100) + rev, F = G * Sinf;
+      return { enonce: `Un plancher est fait d’une dalle béton armé de ${d(e)} cm (25 kN·m⁻³) recouverte d’une chape et d’un carrelage pesant ${d(rev)} kN·m⁻². Un poteau a une surface d’influence de ${d(Sinf)} m². Charge d’exploitation : 1,5 kN·m⁻².<br>Calcule la charge permanente surfacique G du plancher, puis la charge permanente reprise par le poteau.`,
+        fields: [num('G surfacique', G, 'kN·m⁻²', { pieges: [[25 * (e / 100), 'revêtement oublié'], [G + 1.5, 'charge d’exploitation ajoutée à G']] }), num('Charge permanente sur le poteau', F, 'kN')],
+        corr: [`G = 25 × ${d(e / 100)} + ${d(rev)} = ${f(25 * e / 100)} + ${d(rev)} = <b>${f(G)} kN·m⁻²</b>.`, `Charge sur le poteau = G × surface d’influence = ${f(G)} × ${d(Sinf)} = <b>${f(F)} kN</b>.`],
+        inutiles: `la charge d’exploitation (on ne demande que les charges permanentes)` };
+    }),
+    V('C4-ipe', (r) => {
+      const [nom, ml, h] = r.pick([['IPE 200', 22.4, 200], ['IPE 240', 30.7, 240], ['IPE 300', 42.2, 300], ['IPE 160', 15.8, 160]]), L = r.pick([5, 6, 8]);
+      const pl = ml * 10, P = (pl * L) / 1000;
+      return { enonce: `Une poutre métallique ${nom} (hauteur ${h} mm) a une masse linéique de ${d(ml)} kg·m⁻¹ et une portée de ${d(L)} m. g = 10 m·s⁻².<br>Calcule son poids linéique, puis son poids total.`,
+        fields: [num('Poids linéique', pl, 'N·m⁻¹', { pieges: [[ml, 'masse donnée au lieu du poids (× g oublié)']] }), num('Poids total', P, 'kN')],
+        corr: [`Poids linéique = masse linéique × g = ${d(ml)} × 10 = <b>${f(pl)} N·m⁻¹</b>.`, `Poids total = ${f(pl)} × ${d(L)} = ${f(pl * L)} N = <b>${f(P)} kN</b>.`],
+        inutiles: `la hauteur du profilé` };
+    }),
+    V('C4-toiture', (r) => {
+      const ms = r.pick([40, 45, 50]), L = r.pick([8, 10, 12]), l = r.pick([4, 5, 6]), pente = r.pick([30, 35, 40]);
+      const ps = ms * 10, P = (ps * L * l) / 1000;
+      return { enonce: `Un pan de toiture de ${d(L)} m × ${d(l)} m (mesurés dans la pente, inclinée à ${pente}°) est couvert de tuiles de masse surfacique ${d(ms)} kg·m⁻². g = 10 m·s⁻².<br>Calcule le poids surfacique des tuiles, puis le poids total de la couverture.`,
+        fields: [num('Poids surfacique', ps, 'N·m⁻²'), num('Poids total', P, 'kN', { pieges: [[(ms * L * l) / 1000, 'masse prise pour le poids (× g oublié)']] })],
+        corr: [`Poids surfacique = ${d(ms)} × 10 = <b>${f(ps)} N·m⁻²</b>.`, `Poids total = ${f(ps)} × ${d(L)} × ${d(l)} = ${f(ps * L * l)} N = <b>${f(P)} kN</b>.`],
+        inutiles: `l’angle de la pente (les longueurs sont déjà mesurées dans la pente)` };
+    }),
+  ],
+  C5: [
+    V('C5-semelle-surface', (r) => {
+      const Gpl = r.int(40, 90, 1), Gpo = r.pick([3.9, 4.7, 5.6]), Gse = r.pick([4, 5.4, 6]), Q = r.int(10, 30, 1), q = r.pick([0.15, 0.2, 0.25, 0.3]), prof = r.pick([0.6, 0.8]);
+      const G = Gpl + Gpo + Gse, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
+      return { enonce: `Une semelle isolée reçoit : plancher G = ${d(Gpl)} kN ; poids du poteau G = ${d(Gpo)} kN ; poids de la semelle G = ${d(Gse)} kN ; charges d’exploitation Q = ${d(Q)} kN. Pas de neige ni de vent (S = W = 0). Contrainte admissible du sol : q = ${d(q)} MPa ; profondeur de fondation : ${d(prof)} m.<br>Calcule Nu, puis la surface minimale de la semelle.`,
+        schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
+        corr: [`ΣG = ${d(Gpl)} + ${d(Gpo)} + ${d(Gse)} = ${d(G)} kN ; ΣQ = ${d(Q)} kN.`, `Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} N / ${d(q)} MPa = ${f(Nu * 1000 / q)} mm² = <b>${f(S)} m²</b>.`],
+        inutiles: `la profondeur de fondation` };
+    }),
+    V('C5-semelle-masse', (r) => {
+      const Gs = r.int(30, 70, 1), ms = r.pick([300, 400, 500]), Q = r.int(8, 20, 0.5), q = r.pick([0.2, 0.3, 0.5]);
+      const G = Gs + ms * 10 / 1000, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
+      return { enonce: `Un poteau apporte à sa semelle G = ${d(Gs)} kN de charges permanentes et Q = ${d(Q)} kN de charges d’exploitation. La semelle elle-même a une masse de ${d(ms)} kg (g = 10 m·s⁻²). S = W = 0. Sol argileux : q = ${d(q)} MPa.<br>Calcule Nu, puis la surface minimale de la semelle.`,
+        schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
+        corr: [`Poids de la semelle : ${d(ms)} × 10 = ${d(ms * 10)} N = ${d(ms / 100)} kN (charge permanente).`, `ΣG = ${d(Gs)} + ${d(ms / 100)} = ${d(G)} kN ; Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Nu * 1000 / q)} mm² = <b>${f(S)} m²</b>.`],
+        inutiles: `aucune` };
+    }),
+    V('C5-verif', (r) => {
+      let G, Q, q, a, Nu, Smin;
+      do { G = r.int(40, 120, 2); Q = r.int(10, 40, 2); q = r.pick([0.2, 0.25, 0.3, 0.5]); a = r.pick([50, 60, 70, 80, 90]); Nu = 1.35 * G + 1.5 * Q; Smin = (Nu * 1000) / q; } while (Math.abs(a * 10 * a * 10 - Smin) / Smin < 0.15);
+      const ok = a * 10 * a * 10 >= Smin;
+      return { enonce: `Une semelle carrée de ${d(a)} cm × ${d(a)} cm reçoit ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN (S = W = 0). Contrainte admissible du sol : q = ${d(q)} MPa. Hauteur de la semelle : 40 cm.<br>Calcule Nu, puis dis si la semelle est correctement dimensionnée.`,
+        schema: K.semelle({ charge: 'Nu', cote: d(a) + ' cm', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), qcm('La semelle est-elle bien dimensionnée ?', oui(ok, 'Oui : sa surface est supérieure à Nu / q', 'Non : sa surface est inférieure à Nu / q').concat(['Oui, car Nu est inférieur à q', 'On ne peut pas savoir sans la hauteur']))],
+        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `Surface nécessaire : Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Smin)} mm² ; surface réelle : ${d(a * 10)} × ${d(a * 10)} = ${d(a * a * 100)} mm².`, `<b>${ok ? 'Oui' : 'Non'}</b> : ${d(a * a * 100)} mm² ${ok ? '≥' : '<'} ${f(Smin)} mm².`],
+        inutiles: `la hauteur de la semelle` };
+    }),
+    V('C5-cote', (r) => {
+      const G = r.int(60, 160, 2), Q = r.int(15, 45, 1), q = r.pick([0.2, 0.25, 0.3, 0.4]), ep = r.pick([30, 40]);
+      const Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q, a = Math.sqrt(S) / 10;
+      return { enonce: `Un poteau transmet ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN à une semelle carrée (S = W = 0). Sol : q = ${d(q)} MPa. Épaisseur prévue de la semelle : ${d(ep)} cm.<br>Calcule Nu, puis le côté minimal a de la semelle carrée.`,
+        schema: K.semelle({ charge: 'Nu', cote: 'a = ?', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Côté minimal a', a, 'cm', { menuKey: 'cote' })],
+        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(S)} mm².`, `Semelle carrée : S = a², donc a = √S = ${f(Math.sqrt(S))} mm = <b>${f(a)} cm</b> (on arrondit au-dessus).`],
+        inutiles: `l’épaisseur de la semelle` };
+    }),
+    V('C5-filante', (r) => {
+      const G = r.int(20, 50, 1), Q = r.int(5, 15, 0.5), q = r.pick([0.15, 0.2, 0.25]), H = r.pick([2.5, 2.7]);
+      const Nu = 1.35 * G + 1.5 * Q, B = (Nu * 1000) / (q * 1000); // en mm pour 1 m de long
+      return { enonce: `Un mur porteur de ${d(H)} m de haut transmet à sa semelle filante, par mètre de longueur : G = ${d(G)} kN·m⁻¹ et Q = ${d(Q)} kN·m⁻¹ (S = W = 0). Sol : q = ${d(q)} MPa.<br>Calcule la charge Nu par mètre de semelle, puis la largeur minimale B de la semelle.`,
+        schema: K.semelle({ charge: 'Nu (par m)', cote: 'B = ?', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Nu par mètre', Nu, 'kN·m⁻¹', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Largeur minimale B', B, 'mm', { menuKey: 'cote' })],
+        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN·m⁻¹</b> (pour 1 m de semelle).`, `Pour 1 m (1 000 mm) de semelle : S = B × 1 000 ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Nu * 1000 / q)} mm².`, `B ≥ ${f(Nu * 1000 / q)} / 1 000 = <b>${f(B)} mm</b>.`],
+        inutiles: `la hauteur du mur` };
+    }),
+    V('C5-pression', (r) => {
+      let G, Q, a, b, q, Nu, p;
+      do { G = r.int(40, 120, 2); Q = r.int(10, 30, 1); [a, b] = r.pick([[60, 80], [70, 70], [80, 100], [90, 90]]); q = r.pick([0.2, 0.3, 0.4]); Nu = 1.35 * G + 1.5 * Q; p = (Nu * 1000) / (a * 10 * b * 10); } while (Math.abs(p - q) / q < 0.15);
+      return { enonce: `Une semelle de ${d(a)} cm × ${d(b)} cm reçoit ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN (S = W = 0). Sol : q = ${d(q)} MPa.<br>Calcule la pression exercée par la semelle sur le sol (Nu / S), puis compare-la à q.`,
+        schema: K.semelle({ charge: 'Nu', cote: d(a) + ' × ' + d(b) + ' cm', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Pression Nu / S', p, 'MPa'), qcm('Le sol tient-il ?', oui(p <= q, 'Oui : Nu / S ≤ q', 'Non : Nu / S > q').concat(['Oui, car Nu ≤ G + Q', 'Il faut connaître ρ du sol']))],
+        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = ${f(Nu)} kN = ${f(Nu * 1000)} N ; S = ${d(a * 10)} × ${d(b * 10)} = ${d(a * b * 100)} mm².`, `Nu / S = ${f(Nu * 1000)} / ${d(a * b * 100)} = <b>${f(p)} MPa</b>.`, `<b>${p <= q ? 'Oui' : 'Non'}</b> : ${f(p)} MPa ${p <= q ? '≤' : '>'} ${d(q)} MPa.`],
+        inutiles: `aucune` };
+    }),
+    V('C5-descente', (r) => {
+      const Sinf = r.pick([12, 16, 20]), g = r.pick([5, 5.5, 6]), qe = 1.5, Gpo = r.pick([4.7, 5.6]), q = r.pick([0.2, 0.25, 0.3]);
+      const G = g * Sinf + Gpo, Q = qe * Sinf, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
+      return { enonce: `Un poteau central a une surface d’influence de ${d(Sinf)} m². Le plancher a une charge permanente surfacique de ${d(g)} kN·m⁻² et reçoit 1,5 kN·m⁻² de charges d’exploitation. Le poteau pèse ${d(Gpo)} kN. S = W = 0. Sol : q = ${d(q)} MPa.<br>Calcule Nu en pied de poteau, puis la surface minimale de sa semelle.`,
+        schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
+        corr: [`ΣG = ${d(g)} × ${d(Sinf)} + ${d(Gpo)} = ${d(G)} kN ; ΣQ = 1,5 × ${d(Sinf)} = ${d(Q)} kN.`, `Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Nu * 1000 / q)} mm² = <b>${f(S)} m²</b>.`],
+        inutiles: `aucune` };
+    }),
+  ],
+  D1: [
+    V('D1-G', () => ({ fields: [qcm('Dans une descente de charges, G désigne :', ['les charges permanentes (poids propre des éléments)', 'les charges d’exploitation (occupants, mobilier)', 'l’action du vent', 'la charge de neige'])] })),
+    V('D1-Q', () => ({ fields: [qcm('Dans une descente de charges, Q désigne :', ['les charges d’exploitation (occupants, mobilier)', 'les charges permanentes (poids propre)', 'la contrainte admissible du sol', 'la charge de neige'])] })),
+    V('D1-ELU', () => ({ fields: [qcm('ELU signifie :', ['état limite ultime', 'état limite d’usage', 'effort longitudinal unitaire', 'état limite d’utilisation'])] })),
+    V('D1-coefG', () => ({ fields: [qcm('À l’ELU, les charges permanentes ΣG sont multipliées par :', ['1,35', '1,5', '1', '2'])] })),
+    V('D1-coefQ', () => ({ fields: [qcm('À l’ELU, les charges d’exploitation ΣQ sont multipliées par :', ['1,5', '1,35', '1', '2'])] })),
+    V('D1-ELS', () => ({ fields: [qcm('À l’ELS, les charges G et Q sont :', ['prises sans majoration (coefficient 1)', 'majorées par 1,35 et 1,5', 'divisées par 1,35 et 1,5', 'multipliées par le coefficient de sécurité Cs'])] })),
+    V('D1-usage', () => ({ fields: [qcm('On vérifie une structure à l’ELU pour s’assurer :', ['qu’elle ne casse pas (résistance)', 'qu’elle reste confortable et peu déformée en service', 'qu’elle est bien isolée', 'qu’elle est esthétique'])] })),
+    V('D1-classer', () => ({ fields: [qcm('Le carrelage, les cloisons fixes et la charpente sont des charges :', ['permanentes (G)', 'd’exploitation (Q)', 'de neige (S)', 'de vent (W)'])] })),
+  ],
+  D2: [
+    V('D2-homogene', () => ({ fields: [qcm('Un matériau homogène :', ['a la même composition en tout point', 'a les mêmes propriétés dans toutes les directions', 'est composé de plusieurs matériaux', 'garde une déformation permanente'])] })),
+    V('D2-isotrope', () => ({ fields: [qcm('Un matériau isotrope :', ['a les mêmes propriétés mécaniques dans toutes les directions', 'a la même composition en tout point', 'ne se déforme jamais', 'résiste mieux en traction qu’en compression'])] })),
+    V('D2-ex-aniso', () => ({ fields: [qcm('Lequel de ces matériaux est anisotrope ?', ['le bois (propriétés différentes selon le sens des fibres)', 'l’acier', 'l’aluminium', 'le verre'])] })),
+    V('D2-ex-hetero', () => ({ fields: [qcm('Lequel de ces matériaux est hétérogène ?', ['le béton armé (béton + armatures en acier)', 'l’acier S235', 'l’aluminium', 'le cuivre'])] })),
+    V('D2-aniso', () => ({ fields: [qcm('Un matériau anisotrope :', ['n’a pas les mêmes propriétés mécaniques dans toutes les directions', 'n’a pas la même composition en tout point', 'ne suit jamais la loi de Hooke', 'ne travaille qu’en compression'])] })),
+    V('D2-acier', () => ({ fields: [qcm('L’acier de construction est considéré comme :', ['homogène et isotrope', 'hétérogène et anisotrope', 'homogène et anisotrope', 'hétérogène et isotrope'])] })),
+    V('D2-ba', () => ({ fields: [qcm('Le béton armé est :', ['hétérogène et anisotrope', 'homogène et isotrope', 'homogène et anisotrope', 'hétérogène et isotrope'])] })),
+  ],
+  D3: [
+    V('D3-poutre', () => ({ fields: [qcm('En RDM, une poutre est un solide :', ['dont la longueur est grande devant les dimensions de sa section', 'dont la section est grande devant sa longueur', 'obligatoirement horizontal', 'obligatoirement en acier'])] })),
+    V('D3-ligne', () => ({ fields: [qcm('La ligne moyenne d’une poutre est :', ['la ligne qui relie les centres de gravité des sections', 'le contour de la face supérieure', 'la fibre la plus tendue', 'la moitié de sa longueur'])] })),
+    V('D3-elastique', () => ({ fields: [qcm('Dans le domaine élastique, quand on supprime la charge :', ['la pièce reprend sa forme et ses dimensions initiales', 'il reste une déformation permanente', 'la pièce casse', 'la pièce continue à s’allonger'])] })),
+    V('D3-plastique', () => ({ fields: [qcm('Dans le domaine plastique :', ['il reste une déformation permanente quand on supprime la charge', 'l’allongement est proportionnel à l’effort', 'la pièce reprend sa longueur initiale', 'la contrainte est nulle'])] })),
+    V('D3-hooke', () => ({ fields: [qcm('La loi de Hooke σ = E × ε n’est valable que :', ['dans le domaine élastique', 'dans le domaine plastique', 'dans la zone de striction', 'après la rupture'])] })),
+    V('D3-Re', () => ({ fields: [qcm('La résistance élastique Re correspond à :', ['la contrainte au-delà de laquelle la déformation devient permanente', 'la contrainte de rupture', 'l’allongement maximal', 'la rigidité du matériau'])] })),
+    V('D3-tirant', () => ({ fields: [qcm('Un tirant (barre qui retient deux points en s’opposant à leur écartement) est sollicité en :', ['traction', 'compression', 'flexion', 'torsion'])] })),
+    V('D3-poteau', () => ({ fields: [qcm('Un poteau qui porte un plancher est surtout sollicité en :', ['compression', 'traction', 'torsion', 'cisaillement'])] })),
+  ],
+};
+
+})(K);
+
+/* ========================================================================= */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const RELIEE = SHEET_WEBAPP_URL.indexOf('COLLE_ICI') === -1;
+  const FICHIER_LOCAL = location.protocol === 'file:';
+  const r = K.rng(null);
+  const S = { jeton: null, eleve: null, mode: null, ticket: null, questions: [], debut: 0, envoye: false, apercu: false, ens: null };
+  const v2 = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+
+  /* ---------- dissuasion anti-copie / sorties de page ---------- */
+  document.addEventListener('copy', (e) => e.preventDefault());
+  document.addEventListener('paste', (e) => { if (S.mode === 'evaluation' && !S.envoye) e.preventDefault(); });
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  let sorties = 0, horsMs = 0, horsDebut = null;
+  const sortir = () => { if (S.questions.length && !S.envoye && !horsDebut) { horsDebut = Date.now(); sorties++; } };
+  const revenir = () => { if (horsDebut) { horsMs += Date.now() - horsDebut; horsDebut = null; } };
+  document.addEventListener('visibilitychange', () => (document.hidden ? sortir() : revenir()));
+  window.addEventListener('blur', sortir); window.addEventListener('focus', revenir);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && S.questions.length) e.preventDefault(); });
+
+  /* ---------- stockage léger (confort seulement) ---------- */
+  const lire = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* indisponible */ } };
+  const lireL = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrireL = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* indisponible */ } };
+
+  /* ---------- échanges avec le script Google ---------- */
+  function appel(corps) {
+    return fetch(SHEET_WEBAPP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) }).then((res) => res.json());
+  }
+  /** Journal de consultation (sans attendre la réponse) */
+  function journal(evenement, detail) {
+    if (!RELIEE || S.apercu || !S.jeton) return;
+    appel({ action: 'journal', jeton: S.jeton, evenement: evenement, detail: detail || '', appareil: navigator.userAgent.slice(0, 120) }).catch(() => {});
+  }
+
+  /* ---------- nombres ---------- */
+  function lireNombre(raw) {
+    if (raw == null) return NaN;
+    let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/−/g, '-');
+    if (!s) return NaN;
+    const sci = s.match(/^([+-]?[0-9]*[.,]?[0-9]+)(?:[x×*]10\^?|e)([+-]?[0-9]+)$/i);
+    if (sci) return parseFloat(sci[1].replace(',', '.')) * Math.pow(10, parseInt(sci[2], 10));
+    if (!/^[+-]?[0-9]*[.,]?[0-9]+$/.test(s)) return NaN;
+    return parseFloat(s.replace(',', '.'));
+  }
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- tirage d'un sujet ---------- */
+  function tirer(banque, mode) {
+    return SLOTS.map((slot) => {
+      const pot = banque[slot.id];
+      let idx = Math.floor(r.rnd() * pot.length);
+      if (mode === 'entrainement' && pot.length > 1) {
+        const cle = 'seq3.dernier.' + slot.id, prec = lireL(cle);
+        let essais = 0;
+        while (pot[idx].id === prec && essais++ < 20) idx = Math.floor(r.rnd() * pot.length);
+        ecrireL(cle, pot[idx].id);
+      }
+      const v = pot[idx];
+      const q = v.fn(r);
+      q.fields.forEach((f) => {
+        if (f.kind === 'qcm') { f.bonne = f.options[0]; f.ordre = r.shuffle(f.options); }
+        if (f.kind === 'num') f.menuOrdre = r.shuffle(f.menu);
+      });
+      return { slot: slot, variante: v.id, q: q };
+    });
+  }
+
+  /* ---------- affichage du sujet ---------- */
+  function optionsHtml(liste, vide) { return `<option value="">${vide}</option>` + liste.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join(''); }
+  function rendreFormule(f, qi, fi) {
+    return f.lignes.map((l, li) => {
+      const toks = l.t.map((j, ti) => {
+        const base = `q${qi}f${fi}l${li}t${ti}`;
+        const menuU = j.sansUnite ? '' : `<select class="u" id="${base}u" aria-label="unité">${optionsHtml(K.MENU_UNITES_FORMULE, 'unité')}</select>`;
+        if (j.fixe != null) return `<span class="tok"><span class="sym-fixe">${esc(j.fixe)}</span>${menuU}</span>`;
+        if (j.sym != null) return `<span class="tok"><select id="${base}v" aria-label="symbole">${optionsHtml(K.SYMBOLES, '…')}</select>${menuU}</span>`;
+        if (j.op != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="opération">${optionsHtml(K.OPS, '?')}</select></span>`;
+        if (j.rel != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="relation">${optionsHtml(K.RELS, '?')}</select></span>`;
+        if (j.coef != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="coefficient">${optionsHtml(K.COEFS, '?')}</select></span>`;
+        return `<span class="tok txt">${esc(j.txt)}</span>`;
+      }).join('');
+      return `<div class="formule"><div class="titre">${esc(l.titre)}</div><div class="toks">${toks}</div></div>`;
+    }).join('');
+  }
+  function rendre() {
+    let html = '', partie = null;
+    S.questions.forEach((it, qi) => {
+      const sl = it.slot, q = it.q;
+      if (sl.partie !== partie) { partie = sl.partie; html += `<h2><span class="lettre">${partie}</span>${esc(PARTIES[partie])}</h2>`; }
+      let corps = '';
+      if (q.enonce) corps += `<p class="q-enonce">${q.enonce}</p>`;
+      else if (q.fields[0].kind === 'formule') corps += `<p class="q-enonce">Complète chaque formule avec les menus (symboles, opération, coefficient ou signe), puis choisis l’<b>unité</b> sous chaque grandeur.</p>`;
+      if (q.schema) corps += `<figure class="fig">${q.schema}</figure>`;
+      q.fields.forEach((f, fi) => {
+        const id = `q${qi}f${fi}`;
+        if (f.kind === 'num') corps += `<div class="champ"><span class="lbl">${esc(f.label)} =</span><div class="ligne-rep"><input type="text" id="${id}v" inputmode="decimal" autocomplete="off" aria-label="valeur de ${esc(f.label)}"><select id="${id}u" aria-label="unité de ${esc(f.label)}">${optionsHtml(f.menuOrdre, 'unité ?')}</select></div></div>`;
+        if (f.kind === 'qcm') corps += `<div class="champ">${q.enonce ? `<span class="lbl">${esc(f.label)}</span>` : `<p class="q-enonce" style="margin:0"><b>${esc(f.label)}</b></p>`}<div class="qcm">${f.ordre.map((o, oi) => `<label><input type="radio" name="${id}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}</div></div>`;
+        if (f.kind === 'formule') corps += rendreFormule(f, qi, fi);
+      });
+      html += `<div class="card q" id="q${qi}"><div class="q-head"><span class="q-num">Question ${qi + 1} · ${esc(sl.titre)}</span><span class="q-pts">${v2(sl.pts)} pt${sl.pts > 1 ? 's' : ''}</span></div>${corps}<div class="fb" id="q${qi}fb"></div><div id="q${qi}voir"></div><div class="corr" id="q${qi}corr"></div></div>`;
+    });
+    $('quiz').innerHTML = html;
+    $('quiz').hidden = false; $('zone-envoi').hidden = false; $('pb').hidden = false;
+    majProgression();
+  }
+
+  /* ---------- lecture des réponses ---------- */
+  function reponses(qi) {
+    const q = S.questions[qi].q;
+    return q.fields.map((f, fi) => {
+      const id = `q${qi}f${fi}`;
+      if (f.kind === 'num') return { v: $(id + 'v').value, u: $(id + 'u').value };
+      if (f.kind === 'qcm') { const c = document.querySelector(`input[name="${id}"]:checked`); return { v: c ? f.ordre[+c.value] : '' }; }
+      return f.lignes.map((l, li) => l.t.map((j, ti) => {
+        const base = `${id}l${li}t${ti}`, ev = $(base + 'v'), eu = $(base + 'u');
+        return { v: ev ? ev.value : null, u: eu ? eu.value : null };
+      }));
+    });
+  }
+  function repondu(qi) {
+    return reponses(qi).every((rep, fi) => {
+      const f = S.questions[qi].q.fields[fi];
+      if (f.kind === 'num') return rep.v.trim() !== '' && rep.u !== '';
+      if (f.kind === 'qcm') return rep.v !== '';
+      return rep.every((ligne) => ligne.every((t) => (t.v === null || t.v !== '') && (t.u === null || t.u !== '')));
+    });
+  }
+  function majProgression() {
+    if (!S.questions.length) return;
+    const n = S.questions.filter((_, i) => repondu(i)).length;
+    $('pb-txt').textContent = `${n} / ${S.questions.length}`;
+    $('pb-fill').style.width = (100 * n / S.questions.length) + '%';
+  }
+
+  /* ---------- correction + nature des erreurs ---------- */
+  function corrigerChamp(f, rep) {
+    if (f.kind === 'num') {
+      const v = lireNombre(rep.v), u = K.U[rep.u];
+      const ok = !isNaN(v) && !!u && u[0] === f.dim && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si);
+      const nature = ok ? '' : K.natureNum(f, v, rep.u);
+      return { score: ok ? 1 : 0, nature: nature, reponse: `${rep.v || '—'} ${rep.u || ''}`.trim(), attendu: `${K.f(f.attendu)} ${f.unite}` };
+    }
+    if (f.kind === 'qcm') {
+      const ok = rep.v === f.bonne;
+      return { score: ok ? 1 : 0, nature: ok ? '' : (rep.v ? 'notion de cours' : 'sans réponse'), reponse: rep.v || '—', attendu: f.bonne };
+    }
+    let lignesOk = 0, uOk = 0, uTot = 0;
+    const saisies = [], attendus = [];
+    f.lignes.forEach((l, li) => {
+      const c = K.corrigerLigne(l, rep[li]); if (c.formuleOk) lignesOk++; uOk += c.uOk; uTot += c.uTot;
+      saisies.push(l.t.map((j, ti) => (j.fixe != null ? j.fixe : j.txt != null ? j.txt : (rep[li][ti].v || '…')) + (rep[li][ti].u ? ' [' + rep[li][ti].u + ']' : '')).join(' '));
+      attendus.push(K.texteLigne(l));
+    });
+    const score = 0.5 * lignesOk / f.lignes.length + 0.5 * (uTot ? uOk / uTot : 1);
+    const natures = [];
+    if (lignesOk < f.lignes.length) natures.push('formule');
+    if (uOk < uTot) natures.push('unités des grandeurs');
+    return { score: score, nature: natures.join(' + '), reponse: saisies.join(' | '), attendu: attendus.join(' | '), lignesOk: lignesOk, uOk: uOk, uTot: uTot };
+  }
+  function corrigerTout() {
+    return S.questions.map((it, qi) => {
+      const reps = reponses(qi), q = it.q;
+      const totW = q.fields.reduce((a, f) => a + f.w, 0);
+      const champs = q.fields.map((f, fi) => corrigerChamp(f, reps[fi]));
+      const pts = Math.round(4 * it.slot.pts * champs.reduce((a, c, i) => a + c.score * q.fields[i].w, 0) / totW) / 4;
+      return { it: it, champs: champs, pts: pts, max: it.slot.pts };
+    });
+  }
+
+  /* ---------- correction affichée après l'envoi ---------- */
+  function htmlCorrection(c) {
+    const q = c.it.q;
+    let h = '';
+    q.fields.forEach((f, fi) => {
+      const ch = c.champs[fi], m = ch.score >= 1 ? '<span class="ok-mark">✓</span>' : '<span class="ko-mark">✗</span>';
+      const tienne = ch.score >= 1 ? '' : `<br><span class="err">Ta réponse : ${esc(ch.reponse)}${ch.nature ? ' — ' + esc(ch.nature) : ''}</span>`;
+      if (f.kind === 'num') h += `<p>${m} ${esc(f.label)} = <b>${K.f(f.attendu)} ${f.unite}</b>${tienne}</p>`;
+      if (f.kind === 'qcm') h += `<p>${m} ${esc(f.label)} → <b>${esc(f.bonne)}</b>${tienne}</p>`;
+      if (f.kind === 'formule') {
+        f.lignes.forEach((l) => { h += `<p>${esc(l.titre)} : <b>${esc(K.texteLigne(l))}</b><br><span class="inut">Unités : ${esc(K.unitesLigne(l))}</span></p>`; });
+        if (ch.score < 1) h += `<p class="err">${ch.lignesOk < f.lignes.length ? 'Au moins une formule est fausse. ' : ''}${ch.uOk < ch.uTot ? `Unités justes : ${ch.uOk} sur ${ch.uTot}.` : ''}</p>`;
+      }
+    });
+    (q.corr || []).forEach((l) => { h += `<p>${l}</p>`; });
+    if (q.inutiles) h += `<p class="inut">Données inutiles : ${q.inutiles}.</p>`;
+    return h;
+  }
+  function afficherResultat(res, total, note, parties) {
+    const entr = S.mode === 'entrainement';
+    res.forEach((c, qi) => {
+      const fb = $(`q${qi}fb`);
+      const etat = c.pts >= c.max ? 'ok' : c.pts > 0 ? 'mid' : 'ko';
+      fb.className = 'fb ' + etat;
+      fb.textContent = `${etat === 'ok' ? '✓ Juste' : etat === 'mid' ? '◐ En partie juste' : '✗ Faux'} — ${v2(c.pts)} / ${v2(c.max)}`;
+      const co = $(`q${qi}corr`); co.innerHTML = htmlCorrection(c);
+      if (etat === 'ok') {
+        $(`q${qi}voir`).innerHTML = `<button type="button" class="lien">Voir la correction</button>`;
+        $(`q${qi}voir`).firstChild.addEventListener('click', (e) => { co.style.display = 'block'; e.target.remove(); journal('Correction consultée', c.it.slot.id + ' ' + c.it.variante); });
+      } else co.style.display = 'block';
+    });
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });
+    const lignes = res.map((c, i) => `<tr><td>Q${i + 1}</td><td>${esc(c.it.slot.titre)}</td><td style="text-align:right;white-space:nowrap">${c.pts >= c.max ? '✓' : c.pts > 0 ? '◐' : '✗'} ${v2(c.pts)} / ${v2(c.max)}</td></tr>`).join('');
+    const nbErr = res.filter((c) => c.pts < c.max).length;
+    $('resultat').innerHTML = `<div class="score"><div class="label" style="justify-content:center">${entr ? 'Entraînement' : 'Évaluation intermédiaire'}${S.apercu ? ' · aperçu, non enregistré' : ''}</div>
+      <div class="big">${v2(note)}<small> / 20</small></div>
+      <p class="muted">${v2(total)} points sur ${v2(TOTAL_BAREME)}, ramenés sur 20</p>
+      <div class="parts">${Object.keys(PARTIES).map((p) => `<div><span>${p} · ${esc(PARTIES[p])}</span><b>${v2(parties[p].pts)} / ${v2(parties[p].max)}</b></div>`).join('')}</div>
+      <p>${nbErr ? `La correction est affichée sous les ${nbErr} question${nbErr > 1 ? 's' : ''} où il y a une erreur.` : 'Aucune erreur, bravo !'} ${entr ? '' : 'Ta copie est enregistrée.'}</p>
+      ${entr ? '<div class="actions"><button type="button" class="btn" id="b-refaire">Nouvel entraînement (autres situations)</button></div>' : ''}</div>
+      <div class="scroll"><table class="tb">${lignes}</table></div>`;
+    $('resultat').hidden = false; $('zone-envoi').hidden = true;
+    if (entr) $('b-refaire').addEventListener('click', () => { window.scrollTo(0, 0); demarrer('entrainement', BANQUE_ENTR); });
+    $('resultat').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---------- envoi ---------- */
+  function envoyer() {
+    const manque = S.questions.filter((_, i) => !repondu(i)).length;
+    if (manque && !confirm(`Il reste ${manque} question(s) sans réponse complète. Envoyer quand même ?`)) return;
+    revenir();
+    const res = corrigerTout();
+    const total = res.reduce((a, c) => a + c.pts, 0);
+    const note = Math.round(10 * 20 * total / TOTAL_BAREME) / 10;
+    const parties = {}; Object.keys(PARTIES).forEach((p) => { parties[p] = { pts: 0, max: 0 }; });
+    res.forEach((c) => { parties[c.it.slot.partie].pts += c.pts; parties[c.it.slot.partie].max += c.max; });
+    const payload = { action: 'envoyer', jeton: S.jeton, mode: S.mode, ticket: S.ticket, note: note, total: total, parties: parties,
+      questions: res.map((c) => ({ slot: c.it.slot.id, variante: c.it.variante, pts: c.pts, max: c.max,
+        detail: c.champs.map((x, i) => `${c.it.q.fields[i].label || 'formules'} : ${x.reponse} (attendu ${x.attendu})${x.nature ? ' [' + x.nature + ']' : ''}`).join(' || '),
+        erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: x.reponse, attendu: x.attendu })).filter((x) => x.nature) })),
+      dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
+    if (S.apercu) { S.envoye = true; afficherResultat(res, total, note, parties); return; }
+    $('b-envoi').disabled = true; $('st-envoi').className = 'status'; $('st-envoi').textContent = 'Envoi en cours…';
+    const tenter = (n) => appel(payload).then((d) => {
+      if (d && d.ok) { S.envoye = true; $('st-envoi').textContent = ''; afficherResultat(res, total, note, parties); }
+      else { $('b-envoi').disabled = false; $('st-envoi').className = 'status err'; $('st-envoi').textContent = (d && d.msg) || 'Envoi refusé. Réessaie.'; }
+    }).catch(() => {
+      if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => tenter(n + 1));
+      $('b-envoi').disabled = false; $('st-envoi').className = 'status err';
+      $('st-envoi').textContent = 'Connexion impossible : vérifie ton réseau puis appuie de nouveau sur « Envoyer » (tes réponses sont toujours là).';
+    });
+    tenter(0);
+  }
+
+  /* ---------- démarrage d'un sujet ---------- */
+  function demarrer(mode, banque) {
+    S.mode = mode; S.envoye = false; sorties = 0; horsMs = 0; horsDebut = null;
+    S.questions = tirer(banque, mode);
+    $('resultat').hidden = true; $('carte-mode').hidden = true; $('carte-connexion').hidden = true; $('rules').hidden = mode === 'entrainement';
+    $('carte-ens-lien').hidden = true; $('carte-ens').hidden = true;
+    $('b-envoi').disabled = false; $('st-envoi').textContent = '';
+    $('b-envoi').textContent = mode === 'entrainement' ? 'Corriger mon entraînement' : 'Envoyer ma copie';
+    $('pb-eleve').textContent = (S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu') + ' · ' + (mode === 'entrainement' ? 'entraînement' : 'évaluation');
+    rendre();
+    S.debut = Date.now();
+    journal(mode === 'entrainement' ? 'Début d’entraînement' : 'Début d’évaluation', S.questions.map((x) => x.variante).join(' '));
+  }
+
+  /* ---------- connexion élève ---------- */
+  function ouvrirSession(d) {
+    S.jeton = d.jeton; S.eleve = d.eleve; ecrire('seq3.jeton', d.jeton); ecrire('seq3.eleve', JSON.stringify(d.eleve));
+    $('carte-connexion').hidden = true; $('carte-mode').hidden = false;
+    $('m-nom').textContent = d.eleve.prenom + ' ' + d.eleve.nom + ' (' + d.eleve.classe + ')';
+  }
+  $('b-connexion').addEventListener('click', () => {
+    const classe = $('c-classe').value.trim(), nom = $('c-nom').value.trim(), code = $('c-code').value;
+    const st = $('st-connexion'); st.className = 'status';
+    if (!classe || !nom || !code) { st.className += ' err'; st.textContent = 'Remplis les trois cases : classe, nom et code.'; return; }
+    if (!RELIEE) { st.className += ' err'; st.textContent = 'Cette page n’est pas encore reliée au Google Sheet : préviens ton professeur.'; return; }
+    if (FICHIER_LOCAL) { st.className += ' err'; st.textContent = 'Tu as ouvert un fichier téléchargé : ouvre plutôt le LIEN de la page donné par ton professeur.'; return; }
+    ecrireL('seq3.classe', classe);
+    $('b-connexion').disabled = true; st.textContent = 'Vérification…';
+    appel({ action: 'connexion', classe: classe, nom: nom, code: code, appareil: navigator.userAgent.slice(0, 120) }).then((d) => {
+      $('b-connexion').disabled = false;
+      if (d && d.ok) { st.textContent = ''; $('c-code').value = ''; ouvrirSession(d); }
+      else { st.className += ' err'; st.textContent = (d && d.msg) || 'Classe, nom ou code incorrect.'; }
+    }).catch(() => { $('b-connexion').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Vérifie ta connexion et réessaie.'; });
+  });
+  $('b-deco').addEventListener('click', () => { S.jeton = null; S.eleve = null; ecrire('seq3.jeton', null); ecrire('seq3.eleve', null); $('carte-mode').hidden = true; $('carte-connexion').hidden = false; });
+  $('b-apercu').addEventListener('click', () => { S.apercu = true; S.eleve = null; demarrer('entrainement', BANQUE_ENTR); });
+  $('t-entr').addEventListener('click', () => { $('t-entr').classList.add('active'); $('t-eval').classList.remove('active'); $('p-entr').hidden = false; $('p-eval').hidden = true; $('st-mode').textContent = ''; });
+  $('t-eval').addEventListener('click', () => { $('t-eval').classList.add('active'); $('t-entr').classList.remove('active'); $('p-eval').hidden = false; $('p-entr').hidden = true; $('st-mode').textContent = ''; });
+  $('b-entr').addEventListener('click', () => { S.ticket = null; demarrer('entrainement', BANQUE_ENTR); });
+  $('b-eval').addEventListener('click', () => {
+    const code = $('c-jour').value.replace(/[\s-]/g, '').toUpperCase(), st = $('st-mode');
+    st.className = 'status';
+    if (!code) { st.className += ' err'; st.textContent = 'Tape le code du jour.'; return; }
+    $('b-eval').disabled = true; st.textContent = 'Ouverture…';
+    appel({ action: 'ouvrirEval', jeton: S.jeton, codeJour: code }).then((d) => {
+      $('b-eval').disabled = false;
+      if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg === 'SESSION') ? 'Session expirée : reconnecte-toi.' : ((d && d.msg) || 'Code du jour incorrect.'); if (d && d.msg === 'SESSION') $('b-deco').click(); return; }
+      let banque;
+      try { banque = new Function('K', d.banque)(K); } catch (e) { st.className += ' err'; st.textContent = 'Sujet illisible : préviens ton professeur.'; return; }
+      st.textContent = ''; S.ticket = d.ticket; demarrer('evaluation', banque);
+    }).catch(() => { $('b-eval').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Réessaie.'; });
+  });
+  $('b-envoi').addEventListener('click', envoyer);
+  $('quiz').addEventListener('input', majProgression); $('quiz').addEventListener('change', majProgression);
+  window.addEventListener('beforeunload', (e) => { if (S.questions.length && !S.envoye && S.mode === 'evaluation') { e.preventDefault(); e.returnValue = ''; } });
+
+  /* =======================================================================
+     ESPACE ENSEIGNANT : tableau de bord (consultations, entraînements, évaluations, erreurs)
+     ======================================================================= */
+  $('b-ens').addEventListener('click', () => { $('carte-ens').hidden = false; $('carte-ens-lien').hidden = true; $('c-mdp').focus(); });
+  $('b-ens-ok').addEventListener('click', () => {
+    const st = $('st-ens'); st.className = 'status';
+    if (!RELIEE) { st.className += ' err'; st.textContent = 'La page n’est pas encore reliée au Google Sheet.'; return; }
+    st.textContent = 'Vérification…';
+    appel({ action: 'ensConnexion', mdp: $('c-mdp').value }).then((d) => {
+      if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg) || 'Mot de passe incorrect.'; return; }
+      S.ens = d.jeton; $('c-mdp').value = ''; st.textContent = ''; $('ens-login').hidden = true; chargerTB();
+    }).catch(() => { st.className += ' err'; st.textContent = 'Le serveur ne répond pas.'; });
+  });
+  let TB = null, ongletTB = 'eleves';
+  function chargerTB() {
+    $('ens-tb').hidden = false; $('ens-tb').innerHTML = '<p class="status">Chargement du tableau de bord…</p>';
+    appel({ action: 'tableauBord', jeton: S.ens }).then((d) => {
+      if (!d || !d.ok) { $('ens-tb').innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; if (d && d.msg === 'SESSION') { $('ens-login').hidden = false; $('ens-tb').hidden = true; } return; }
+      TB = d; rendreTB();
+    }).catch(() => { $('ens-tb').innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
+  }
+  const barre = (pc) => `<div class="barre"><i style="width:${Math.max(0, Math.min(100, pc || 0))}%"></i></div>`;
+  const date = (t) => (t ? new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
+  const nb = (x) => (x == null || x === '' ? '—' : v2(x));
+  function rendreTB() {
+    const d = TB, k = d.synthese;
+    let h = `<div class="kpis"><div><b>${k.eleves}</b><span>élèves connectés</span></div><div><b>${k.entrainements}</b><span>entraînements corrigés</span></div>
+      <div><b>${nb(k.moyEntr)}</b><span>moyenne entraînement /20</span></div><div><b>${k.copies}</b><span>copies notées</span></div><div><b>${nb(k.moyEval)}</b><span>moyenne évaluation /20</span></div></div>
+      <div class="tabs" style="margin-top:14px">${[['eleves', 'Élèves'], ['questions', 'Questions'], ['erreurs', 'Erreurs'], ['activite', 'Consultations']].map(([c, t]) => `<button type="button" class="tab${ongletTB === c ? ' active' : ''}" data-tb="${c}">${t}</button>`).join('')}</div><div id="tb-contenu"></div>
+      <div class="actions"><button type="button" class="btn sec" id="b-tb-maj">Actualiser</button></div><p class="small muted" style="text-align:center">Mis à jour : ${date(d.genere)}. Les mêmes informations sont dans le Google Sheet (onglets « Tableau de bord », « Erreurs », « Consultations »).</p>`;
+    $('ens-tb').innerHTML = h;
+    $('ens-tb').querySelectorAll('[data-tb]').forEach((b) => b.addEventListener('click', () => { ongletTB = b.dataset.tb; rendreTB(); }));
+    $('b-tb-maj').addEventListener('click', chargerTB);
+    const c = $('tb-contenu');
+    if (ongletTB === 'eleves') {
+      c.innerHTML = `<p class="small muted">Clique sur un élève pour voir ses tentatives et ses erreurs.</p><div class="scroll"><table class="tb"><tr><th>Élève</th><th>Connexions</th><th>Entraînements</th><th>Moy. entr.</th><th>Meilleure</th><th>Temps entr.</th><th>Évaluation</th><th>Sorties</th><th>Erreur la plus fréquente</th></tr>
+        ${d.eleves.map((e, i) => `<tr class="clic" data-i="${i}"><td><b>${esc(e.prenom)} ${esc(e.nom)}</b><br><span class="small muted">${esc(e.classe)} · vu ${date(e.derniere)}</span></td><td>${e.connexions}</td><td>${e.nbEntr}</td><td>${nb(e.moyEntr)}</td><td>${nb(e.meilleure)}</td><td>${e.tempsEntrMin} min</td><td>${e.noteEval != null ? '<b>' + v2(e.noteEval) + '</b>' : '<span class="muted">—</span>'}</td><td>${e.sortiesEval != null ? e.sortiesEval : '—'}</td><td class="small">${esc(e.erreurFreq || '—')}</td></tr>`).join('')}</table></div><div id="tb-detail"></div>`;
+      c.querySelectorAll('tr.clic').forEach((tr) => tr.addEventListener('click', () => detailEleve(d.eleves[+tr.dataset.i])));
+    }
+    if (ongletTB === 'questions') {
+      c.innerHTML = `<div class="scroll"><table class="tb"><tr><th>Question</th><th>Entraînement</th><th></th><th>Évaluation</th><th></th><th>Variantes les plus ratées</th></tr>
+        ${d.questions.map((q) => `<tr><td><b>${q.slot}</b> ${esc(q.titre)}</td><td>${nb(q.pcEntr)} %<br><span class="small muted">${q.nEntr} rép.</span></td><td>${barre(q.pcEntr)}</td><td>${nb(q.pcEval)} %<br><span class="small muted">${q.nEval} rép.</span></td><td>${barre(q.pcEval)}</td><td class="small">${q.pires.map((p) => esc(p.v) + ' (' + p.pc + ' %)').join('<br>') || '—'}</td></tr>`).join('')}</table></div>`;
+    }
+    if (ongletTB === 'erreurs') {
+      const max = Math.max(1, ...d.natures.map((n) => n.n));
+      c.innerHTML = `<div class="label">Nature des erreurs (toutes tentatives)</div><div class="scroll"><table class="tb"><tr><th>Nature</th><th>Nombre</th><th></th><th>Questions les plus touchées</th></tr>
+        ${d.natures.map((n) => `<tr><td>${esc(n.nature)}</td><td>${n.n}</td><td style="width:30%">${barre(100 * n.n / max)}</td><td class="small">${esc(n.questions)}</td></tr>`).join('')}</table></div>
+        <div class="label" style="margin-top:16px">Dernières erreurs</div><div class="scroll"><table class="tb"><tr><th>Date</th><th>Élève</th><th>Question</th><th>Nature</th><th>Réponse → attendu</th></tr>
+        ${d.dernieresErreurs.map((e) => `<tr><td class="small">${date(e.date)}<br><span class="pastille">${esc(e.mode)}</span></td><td>${esc(e.eleve)}</td><td>${esc(e.question)}<br><span class="small muted">${esc(e.champ)}</span></td><td>${esc(e.nature)}</td><td class="small">${esc(e.reponse)} → <b>${esc(e.attendu)}</b></td></tr>`).join('')}</table></div>`;
+    }
+    if (ongletTB === 'activite') {
+      c.innerHTML = `<div class="scroll"><table class="tb"><tr><th>Date</th><th>Élève</th><th>Événement</th><th>Détail</th></tr>
+        ${d.activite.map((a) => `<tr><td class="small">${date(a.date)}</td><td>${esc(a.eleve)}</td><td>${esc(a.evenement)}</td><td class="small">${esc(a.detail)}</td></tr>`).join('')}</table></div>`;
+    }
+  }
+  function detailEleve(e) {
+    const z = $('tb-detail'); z.innerHTML = '<p class="status">Chargement…</p>';
+    appel({ action: 'detailEleve', jeton: S.ens, id: e.id }).then((d) => {
+      if (!d || !d.ok) { z.innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; return; }
+      z.innerHTML = `<div class="card"><div class="label">${esc(e.prenom)} ${esc(e.nom)} · ${esc(e.classe)}</div>
+        <div class="scroll"><table class="tb"><tr><th>Date</th><th>Mode</th><th>Note /20</th><th>Durée</th><th>Sorties</th><th>Erreurs</th></tr>
+        ${d.tentatives.map((t) => `<tr><td class="small">${date(t.date)}</td><td>${esc(t.mode)}</td><td><b>${v2(t.note)}</b></td><td>${nb(t.duree)} min</td><td>${t.sorties}</td><td>${t.nbErreurs}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Aucune tentative</td></tr>'}</table></div>
+        <div class="label" style="margin-top:12px">Erreurs</div><div class="scroll"><table class="tb"><tr><th>Date</th><th>Question</th><th>Nature</th><th>Réponse → attendu</th></tr>
+        ${d.erreurs.map((x) => `<tr><td class="small">${date(x.date)}<br><span class="pastille">${esc(x.mode)}</span></td><td>${esc(x.question)}<br><span class="small muted">${esc(x.champ)}</span></td><td>${esc(x.nature)}</td><td class="small">${esc(x.reponse)} → <b>${esc(x.attendu)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="muted">Aucune erreur enregistrée</td></tr>'}</table></div></div>`;
+      z.scrollIntoView({ behavior: 'smooth' });
+    }).catch(() => { z.innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
+  }
+
+  /* ---------- au chargement ---------- */
+  const cl = lireL('seq3.classe'); if (cl) $('c-classe').value = cl;
+  if (!RELIEE) $('zone-apercu').hidden = false;
+  const j = lire('seq3.jeton'), el = lire('seq3.eleve');
+  if (RELIEE && j && el) { try { ouvrirSession({ jeton: j, eleve: JSON.parse(el) }); } catch (e) { /* on redemande */ } }
+  if (FICHIER_LOCAL && RELIEE) { $('st-connexion').className = 'status err'; $('st-connexion').textContent = 'Page ouverte comme fichier téléchargé : certains navigateurs (iPhone, Brave) bloquent alors la connexion. Ouvre le LIEN donné par ton professeur.'; }
+
+  window.__seq3 = { S: S, corrigerTout: corrigerTout, demarrer: demarrer, BANQUE_ENTR: BANQUE_ENTR };
+})();
+</script>
+</body>
+</html>
