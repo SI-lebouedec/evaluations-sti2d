@@ -5,33 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Évaluation Séquence 3 – Structure</title>
 <style>
-/* Même construction que le carnet de chantier et le jeu (bandeau de plan quadrillé, cartes à cartouche),
-   mais en brique et vert-de-gris pour ne pas les confondre. */
+/* Même construction que le carnet de chantier et le jeu (bandeau de plan quadrillé, cartes à cartouche).
+   Couleurs : celles de la séquence 3 du carnet (bleu « mécanique », #4DB6FF / #1B4664), demande du 04/12/2026. */
 :root{
   color-scheme: light;
-  --fond:#f7f2ee; --quadrillage:rgba(143,58,36,.06); --carte:#ffffff; --champ:#ffffff; --trait:#e3d2c7;
-  --encre:#2a1a14; --encre-2:#6b564b;
-  --brique:#8f3a24; --brique-fonce:#6b2817; --brique-clair:#f7e5dc; --sur-brique:#ffffff;
-  --entete:#4a1d14; --entete-fin:#8f3a24; --entete-2:#f3d6c8;
-  --accent:#3f8f7b; --accent-clair:#dcefe8; --accent-texte:#245b4d;
+  --fond:#f1f6fa; --quadrillage:rgba(27,70,100,.07); --carte:#ffffff; --champ:#ffffff; --trait:#cfdde8;
+  --encre:#13202b; --encre-2:#4b5d6b;
+  --brique:#1b4664; --brique-fonce:#12334a; --brique-clair:#dbf0ff; --sur-brique:#ffffff;
+  --entete:#0f2a3d; --entete-fin:#1b4664; --entete-2:#d4ebfb;
+  --accent:#2a8ccf; --accent-clair:#e3f2fd; --accent-texte:#165079;
   --good:#24683f; --good-bg:#e2f2e8; --bad:#b3261e; --bad-bg:#fbe6e4; --warn:#8a5000; --warn-bg:#fdefd6;
+  --repondu:#eef7ee; --repondu-trait:#2f7d4a;
   --r:12px; --font:Arial, Calibri, "Helvetica Neue", Helvetica, sans-serif; --mono:Consolas,"Courier New",monospace;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --fond:#1a1310; --quadrillage:rgba(208,105,75,.06); --carte:#241a16; --champ:#1d1512; --trait:#433128;
-    --encre:#f3e9e3; --encre-2:#c4aea3; --brique:#c95e40; --brique-fonce:#e08263; --brique-clair:#3a231b; --sur-brique:#fff;
-    --entete:#2b120c; --entete-fin:#5a2416; --entete-2:#f0c9b8; --accent:#5cb59c; --accent-clair:#1e3530; --accent-texte:#8fd3c0;
+    --fond:#0f171e; --quadrillage:rgba(77,182,255,.06); --carte:#16222c; --champ:#111b23; --trait:#2b3e4d;
+    --encre:#e8f1f8; --encre-2:#a9bccb; --brique:#7cc6ff; --brique-fonce:#a9d9ff; --brique-clair:#173246; --sur-brique:#0b1a26;
+    --entete:#0a1620; --entete-fin:#1b4664; --entete-2:#cfe8fb; --accent:#4db6ff; --accent-clair:#132a3a; --accent-texte:#9fd6ff;
     --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+    --repondu:#16291f; --repondu-trait:#7fd39a;
   }
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --fond:#1a1310; --quadrillage:rgba(208,105,75,.06); --carte:#241a16; --champ:#1d1512; --trait:#433128;
-  --encre:#f3e9e3; --encre-2:#c4aea3; --brique:#c95e40; --brique-fonce:#e08263; --brique-clair:#3a231b; --sur-brique:#fff;
-  --entete:#2b120c; --entete-fin:#5a2416; --entete-2:#f0c9b8; --accent:#5cb59c; --accent-clair:#1e3530; --accent-texte:#8fd3c0;
+    --fond:#0f171e; --quadrillage:rgba(77,182,255,.06); --carte:#16222c; --champ:#111b23; --trait:#2b3e4d;
+  --encre:#e8f1f8; --encre-2:#a9bccb; --brique:#7cc6ff; --brique-fonce:#a9d9ff; --brique-clair:#173246; --sur-brique:#0b1a26;
+  --entete:#0a1620; --entete-fin:#1b4664; --entete-2:#cfe8fb; --accent:#4db6ff; --accent-clair:#132a3a; --accent-texte:#9fd6ff;
   --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+  --repondu:#16291f; --repondu-trait:#7fd39a;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
@@ -115,6 +118,15 @@ svg.schema{max-width:100%;height:auto;display:block;border:1px solid var(--trait
 .corr p{margin:4px 0;}
 .corr .inut{color:var(--encre-2);font-style:italic;}
 .corr .err{color:var(--bad);}
+/* 04/12/2026 : fractions à barre horizontale et rédaction en étapes dans les corrections */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.2;}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px;}
+.frac>span:last-child{padding:1px 3px 0;}
+.etape{display:inline-block;min-width:7.5em;font-weight:700;color:var(--accent-texte);}
+.corr p.idee{border-top:1px dashed var(--trait);padding-top:6px;}
+/* question entièrement remplie : légère teinte verte et mention « répondu », pour repérer d'un coup d'œil un oubli */
+.card.q.repondue{background:var(--repondu);border-left:4px solid var(--repondu-trait);}
+.card.q.repondue .q-num::after{content:" · répondu ✓";color:var(--good);font-weight:700;}
 .ok-mark{color:var(--good);font-weight:700;} .ko-mark{color:var(--bad);font-weight:700;}
 .score{text-align:center;}
 .score .big{font-size:56px;font-weight:700;color:var(--brique);line-height:1.1;margin:6px 0;}
@@ -231,7 +243,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v2.1 - 2026-12-01";
+const PAGE_VERSION = "v3 - 2026-12-04";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -353,7 +365,7 @@ const K = (function () {
     'S': ['mm²', 'm²'], 'ΔL': ['mm', 'm'], 'L0': ['mm', 'm'], 'ε': ['sans unité'], 'Cs': ['sans unité'],
     'm': ['kg'], 'g': ['m·s⁻²'],
   };
-  const MENU_UNITES_FORMULE = ['sans unité', 'N', 'kN', 'MPa', 'N·mm⁻²', 'mm', 'm', 'mm²', 'm²', 'kg', 'm·s⁻²', 'kg·m⁻³', 'N·m⁻¹'];
+  const MENU_UNITES_FORMULE = ['sans unité', 'N', 'kN', 'MPa', 'N·mm⁻²', 'Pa', 'mm', 'm', 'mm²', 'm²', 'kg', 'm·s⁻²', 'kg·m⁻³', 'N·m⁻¹'];
   const COEFS = ['1', '1,35', '1,5', '2'];
   const OPS = ['×', '÷', '+', '−'];
   const RELS = ['=', '≤', '≥'];
@@ -404,18 +416,42 @@ const K = (function () {
       if (!best || score > best.score) best = { score: score, ok: ok, symOk: symOk, att: att };
     });
     // unités : symbole imposé, ou symbole choisi juste
-    let uTot = 0, uOk = 0;
+    let uTot = 0;
+    const bons = [];   // jetons dont l'unité convient à la grandeur
     t.forEach((j, i) => {
-      if (j.fixe != null && !j.sansUnite) { uTot++; if (rep[i] && (SYM_UNITES[j.fixe] || []).indexOf(rep[i].u) >= 0) uOk++; }
-      if (j.sym != null) { uTot++; if (best.symOk[i] && rep[i] && (SYM_UNITES[rep[i].v] || []).indexOf(rep[i].u) >= 0) uOk++; }
+      if (j.fixe != null && !j.sansUnite) { uTot++; if (rep[i] && (SYM_UNITES[j.fixe] || []).indexOf(rep[i].u) >= 0) bons.push({ i: i, u: rep[i].u }); }
+      if (j.sym != null) { uTot++; if (best.symOk[i] && rep[i] && (SYM_UNITES[rep[i].v] || []).indexOf(rep[i].u) >= 0) bons.push({ i: i, u: rep[i].u }); }
     });
-    return { formuleOk: best.ok, uOk: uOk, uTot: uTot };
+    return { formuleOk: best.ok, uOk: coherents(bons).length, uTot: uTot };
+  }
+  /* Cohérence des unités dans une même formule (04/12/2026, demande de l'enseignant) :
+     MPa (= N·mm⁻²) va avec N, mm et mm² ; Pa va avec N, m et m². Le système majoritaire l'emporte
+     (à égalité, celui de la première grandeur) ; un effort en kN ou MN n'est accepté que si la formule
+     ne contient que des efforts (ex. Nu = 1,35 × ΣG + …). */
+  const SYSTEME = { 'MPa': 'mm', 'N·mm⁻²': 'mm', 'mm': 'mm', 'mm²': 'mm', 'Pa': 'm', 'm': 'm', 'm²': 'm' };
+  const FORCES = ['N', 'kN', 'MN'];
+  function coherents(bons) {
+    const nb = { mm: 0, m: 0 };
+    bons.forEach((b) => { if (SYSTEME[b.u]) nb[SYSTEME[b.u]]++; });
+    const premier = bons.find((b) => SYSTEME[b.u]);
+    const sys = nb.mm > nb.m ? 'mm' : nb.m > nb.mm ? 'm' : premier ? SYSTEME[premier.u] : null;
+    const autres = bons.some((b) => FORCES.indexOf(b.u) < 0 && b.u !== 'sans unité');
+    return bons.filter((b) => (!SYSTEME[b.u] || SYSTEME[b.u] === sys) && !(autres && (b.u === 'kN' || b.u === 'MN')));
   }
   function texteLigne(ligne) {
     return ligne.t.map((j) => (j.fixe != null ? j.fixe : j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : j.txt)).join(' ');
   }
+  /* Unités attendues, présentées en jeux cohérents : « σ en MPa, N en N, S en mm² (ou : σ en Pa, N en N, S en m²) » */
   function unitesLigne(ligne) {
-    return ligne.t.filter((j) => (j.fixe != null && !j.sansUnite) || j.sym != null).map((j) => { const s = j.fixe != null ? j.fixe : j.sym; return s + ' en ' + SYM_UNITES[s].slice(0, 2).join(' ou '); }).join(' ; ');
+    const syms = ligne.t.filter((j) => (j.fixe != null && !j.sansUnite) || j.sym != null).map((j) => (j.fixe != null ? j.fixe : j.sym));
+    const aSysteme = syms.some((s) => (SYM_UNITES[s] || []).some((u) => SYSTEME[u]));
+    const autres = syms.some((s) => (SYM_UNITES[s] || []).every((u) => FORCES.indexOf(u) < 0));
+    const jeu = (sys) => syms.map((s) => {
+      const l = SYM_UNITES[s] || [];
+      const u = FORCES.indexOf(l[0]) >= 0 ? (autres ? 'N' : l.slice(0, 2).join(' ou ')) : (l.find((x) => SYSTEME[x] === sys) || l[0]);
+      return u === 'sans unité' ? s + ' sans unité' : s + ' en ' + u;
+    }).join(', ');
+    return aSysteme ? jeu('mm') + ' (ou : ' + jeu('m') + ')' : jeu(null);
   }
 
   /* ---------- Schémas SVG (fond clair intégré : lisibles en mode sombre) ---------- */
@@ -432,7 +468,8 @@ const K = (function () {
     o = o || {};
     const W = 360, H = 270, m = 44;
     const Lx = xs.reduce((a, b) => a + b, 0), Ly = ys.reduce((a, b) => a + b, 0);
-    const k = Math.min((W - 2 * m) / Lx, (H - 2 * m - 10) / Ly);
+    const k = Math.min((W - 2 * m - 18) / Lx,   // 04/12 : place pour la cote de droite sur téléphone
+      (H - 2 * m - 10) / Ly);
     const X = [m]; xs.forEach((a) => X.push(X[X.length - 1] + a * k));
     const Y = [m]; ys.forEach((b) => Y.push(Y[Y.length - 1] + b * k));
     let s = `<rect x="${X[0]}" y="${Y[0]}" width="${X[X.length - 1] - X[0]}" height="${Y[Y.length - 1] - Y[0]}" fill="${C.beton}" opacity=".45" stroke="${C.trait}" stroke-width="1"/>`;
@@ -529,7 +566,25 @@ const K = (function () {
     return svg(W, H, s, 'semelle sous poteau');
   }
 
-  return { rng, d, f, sci, PI, aireRond, aireTube, U, MENUS, num, natureNum, qcm, formules, corrigerLigne, texteLigne, unitesLigne,
+  /* ---------- Rédaction des corrections (04/12/2026, demande de l'enseignant) ----------
+     frac(a, b) : fraction à barre horizontale. redac({...}) : lignes de correction dans l'ordre de la méthode :
+     ce qu'on cherche, formule initiale, terme isolé (explicitement), application numérique, résultat avec unité.
+     idee : « idée à déconstruire » (raccourci fréquent des élèves), facultative. */
+  function frac(a, b) { return `<span class="frac"><span>${a}</span><span>${b}</span></span>`; }
+  function redac(o) {
+    const l = [];
+    if (o.cherche) l.push(`<span class="etape">On cherche</span> ${o.cherche}`);
+    if (o.formule) l.push(`<span class="etape">Formule</span> ${o.formule}`);
+    if (o.isole) l.push(`<span class="etape">On isole ${o.terme || ''}</span> ${o.isole}`);
+    if (o.unites) l.push(`<span class="etape">Unités</span> ${o.unites}`);
+    if (o.an) l.push(`<span class="etape">Calcul</span> ${o.an}`);
+    if (o.resultat) l.push(`<span class="etape">Résultat</span> <b>${o.resultat}</b>`);
+    (o.suite || []).forEach((x) => l.push(x));
+    if (o.idee) l.push(`<span class="idee-txt"><b>Idée à déconstruire :</b> ${o.idee}</span>`);
+    return l;
+  }
+
+  return { rng, d, f, sci, PI, aireRond, aireTube, U, MENUS, num, natureNum, qcm, formules, corrigerLigne, texteLigne, unitesLigne, frac, redac,
     SYMBOLES, SYM_UNITES, MENU_UNITES_FORMULE, COEFS, OPS, RELS, plan, prisme, section, sectionRonde, sectionRect, semelle };
 })();
 
@@ -569,6 +624,92 @@ const { d, f, sci, PI, aireRond, aireTube, num, qcm, formules } = K;
 const V = (id, fn) => ({ id: id, fn: fn });
 const oui = (cond, txtOui, txtNon) => (cond ? [txtOui, txtNon] : [txtNon, txtOui]);
 
+/* ---------- Rédaction des corrections (04/12/2026, à relire) ----------
+   Méthode de l'enseignant : on cherche, formule initiale, terme isolé, unités, calcul, résultat (K.redac),
+   fractions à barre horizontale (K.frac), « idée à déconstruire » quand un raccourci d'élève existe. */
+const { frac, redac } = K;
+const ET = (nom, txt) => `<span class="etape">${nom}</span> ${txt}`;
+const AIRE_D = `S = ${frac('π × d²', '4')}`;
+const AIRE_T = `S = ${frac('π × (D² − d²)', '4')}`;
+const anDisque = (D) => `S = ${frac('π × ' + d(D) + '²', '4')} = ${f(aireRond(D))} mm²`;
+const anTube = (D, di) => `S = ${frac('π × (' + d(D) + '² − ' + d(di) + '²)', '4')} = ${f(aireTube(D, di))} mm²`;
+const U_SIG = 'N en N et S en mm² → σ en N·mm⁻², c’est-à-dire en MPa (1 MPa = 1 N·mm⁻²)';
+const kN = (N) => `N = ${d(N)} kN = ${d(N * 1000)} N`;
+const daN = (N) => `N = ${d(N)} daN = ${d(N * 10)} N`;
+const IDEE_DISQUE = `« L’aire d’un rond, c’est π × d². » Non : S = ${frac('π × d²', '4')} (ou π × r², avec r = ${frac('d', '2')}).`;
+const IDEE_G = '« Masse et poids, c’est pareil. » Non : le poids est une force, en N : poids = masse × g (g = 10 m·s⁻²).';
+const IDEE_L0 = '« L0 en m, ΔL en mm, ça ira. » Non : ΔL a l’unité de L0. On convertit L0 en mm avant de calculer.';
+const ELU = 'Nu = 1,35 × ΣG + 1,5 × ΣQ + S + W (ici S = W = 0 : ni neige ni vent)';
+const IDEE_ELU = '« Nu = ΣG + ΣQ. » Non : ça, c’est la charge à l’ELS. À l’ELU on majore : 1,35 pour G et 1,5 pour Q (sans les inverser).';
+const IDEE_MOITIE = '« Le poteau reprend toute la travée. » Non : chaque travée est partagée entre ses deux appuis : on prend la moitié de chaque côté.';
+const ligneF = (p, S) => ET('Charge', `F = p × S = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b> (kN·m⁻² × m² = kN)`);
+/* Étape « semelle » : Nu en N, q en MPa (= N·mm⁻²) → S en mm², puis en m² si demandé */
+const corrSemelle = (Nu, q, enM2, idee) => redac({ cherche: 'la surface minimale S de la semelle',
+  formule: `${frac('Nu', 'S')} ≤ q`, terme: 'S', isole: `S ≥ ${frac('Nu', 'q')}`,
+  unites: `Nu = ${d(Nu)} kN = ${d(Nu * 1000)} N ; q = ${d(q)} MPa = ${d(q)} N·mm⁻² → S en mm²${enM2 ? ' (1 m² = 1 000 000 mm²)' : ''}`,
+  an: `S ≥ ${frac(d(Nu * 1000), d(q))} = ${f((Nu * 1000) / q)} mm²`,
+  resultat: enM2 ? `S ≥ ${f((Nu * 1000) / q / 1e6)} m²` : `S ≥ ${f((Nu * 1000) / q)} mm²`, idee: idee });
+const corrNu = (detailG, G, Q, Nu, idee) => redac({ cherche: 'la charge à l’ELU Nu', formule: ELU,
+  an: `${detailG}Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)}`, resultat: `Nu = ${f(Nu)} kN`, idee: idee });
+/* Masse et poids linéiques (C2) / surfaciques (C3) : o = { m, unites, an, poids, idee } */
+const corrLin = (o) => redac({ cherche: 'la masse linéique (masse d’UN mètre), puis le poids linéique',
+  formule: 'masse linéique = ρ × S (S : aire de la section) ; poids linéique = masse linéique × g',
+  unites: o.unites, an: o.an, resultat: `masse linéique = ${f(o.m)} kg·m⁻¹`,
+  suite: [ET('Poids', `poids linéique = ${f(o.m)} × 10 = <b>${o.poids}</b>`)], idee: o.idee });
+const corrSurf = (o) => redac({ cherche: 'la masse surfacique (masse d’UN m²), puis le poids surfacique',
+  formule: 'masse surfacique = ρ × e (e : épaisseur) ; poids surfacique = masse surfacique × g',
+  unites: o.unites, an: o.an, resultat: `masse surfacique = ${f(o.m)} kg·m⁻²`,
+  suite: [ET('Poids', `poids surfacique = ${f(o.m)} × 10 = <b>${o.poids}</b>`)], idee: o.idee });
+
+/* ---------- Schémas locaux (04/12/2026, à relire) : fond clair, Arial 14, traits sombres (≥ 12 px sur un téléphone de 390 px) ---------- */
+const SC = { trait: '#1c2620', cote: '#2e4d5e', accent: '#b3401f', fond: '#fbf9f3', acier: '#9fb0bd', beton: '#d9d4c7', alu: '#c9d1d6', sol: '#b89f7a' };
+const sT = (x, y, s, o) => `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${(o && o.fs) || 14}" fill="${(o && o.c) || SC.cote}" text-anchor="${(o && o.a) || 'middle'}"${o && o.rot != null ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''}${o && o.b ? ' font-weight="700"' : ''}>${s}</text>`;
+const sDefs = `<defs><marker id="flE" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${SC.cote}"/></marker><marker id="flEa" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${SC.accent}"/></marker></defs>`;
+const sSvg = (w, h, inner, label) => `<svg class="schema" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label}"><rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${SC.fond}"/>${sDefs}${inner}</svg>`;
+const sCoteH = (x1, x2, y, s) => `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${SC.cote}" marker-start="url(#flE)" marker-end="url(#flE)"/>` + sT((x1 + x2) / 2, y - 6, s);
+const sCoteV = (x, y1, y2, s, gauche) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${SC.cote}" marker-start="url(#flE)" marker-end="url(#flE)"/>` + sT(gauche ? x - 7 : x + 7, (y1 + y2) / 2 + 5, s, { a: gauche ? 'end' : 'start' });
+const sFleche = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${SC.accent}" stroke-width="3" marker-end="url(#flEa)"/>`;
+/** Barre tendue vue de côté : o = { titre, L0, dL, N, section, fill, appui } (appui : fixée à gauche ; sinon éprouvette tirée des deux côtés) */
+function barreSchema(o) {
+  const W = 340, H = 178, y = 84, ep = 18, x1 = o.appui ? 40 : 66, x2 = 236;
+  let s = sT(12, 24, o.titre, { a: 'start', c: SC.trait, b: 1 });
+  if (o.appui) s += `<rect x="22" y="${y - 40}" width="18" height="80" fill="${SC.sol}" stroke="${SC.trait}"/>` + [0, 1, 2, 3, 4, 5].map((i) => `<line x1="22" y1="${y - 30 + i * 13}" x2="40" y2="${y - 40 + i * 13}" stroke="${SC.trait}"/>`).join('');
+  else s += sFleche(x1 - 4, y, x1 - 50, y) + sT(16, y + 28, 'N', { a: 'start', c: SC.accent, b: 1 });
+  s += `<rect x="${x1}" y="${y - ep / 2}" width="${x2 - x1}" height="${ep}" fill="${o.fill || SC.acier}" stroke="${SC.trait}"/>`;
+  if (o.dL) s += `<rect x="${x2}" y="${y - ep / 2}" width="22" height="${ep}" fill="none" stroke="${SC.trait}" stroke-dasharray="4 3"/>`
+    + sCoteH(x2, x2 + 22, y - 22, '') + sT(x2 + 11, y - 34, o.dL);
+  s += sFleche(x2 + 26, y, x2 + 78, y) + sT(332, y + 28, o.N, { a: 'end', c: SC.accent, b: 1 });
+  s += sCoteH(x1, x2, y + 44, o.L0);
+  if (o.section) s += sT((x1 + x2) / 2, y + 76, o.section, { c: SC.trait });
+  return sSvg(W, H, s, o.titre);
+}
+/** Poteau comprimé (élévation) : o = { titre, L0, dL, N, section } */
+function poteauSchema(o) {
+  const W = 320, H = 240, x = 130, w = 40, yh = 56, yb = 200;
+  let s = sT(12, 24, o.titre, { a: 'start', c: SC.trait, b: 1 });
+  s += `<rect x="0" y="${yb}" width="${W}" height="${H - yb}" fill="${SC.sol}" opacity=".6"/><line x1="0" y1="${yb}" x2="${W}" y2="${yb}" stroke="${SC.trait}" stroke-width="2"/>`;
+  s += `<rect x="${x}" y="${yh}" width="${w}" height="${yb - yh}" fill="${SC.beton}" stroke="${SC.trait}"/>`;
+  s += `<line x1="${x - 8}" y1="${yh + 12}" x2="${x + w + 8}" y2="${yh + 12}" stroke="${SC.trait}" stroke-dasharray="4 3"/>`;
+  s += sFleche(x + w / 2, 30, x + w / 2, yh - 2) + sT(x + w / 2 + 12, 46, o.N, { a: 'start', c: SC.accent, b: 1 });
+  s += sCoteV(x - 16, yh, yh + 12, o.dL, true);
+  s += sCoteV(x + w + 18, yh, yb, o.L0);
+  if (o.section) s += sT(12, yb - 32, 'section', { a: 'start', c: SC.trait }) + sT(12, yb - 12, o.section, { a: 'start', c: SC.trait });
+  return sSvg(W, H, s, o.titre);
+}
+/** Pan de toiture (coupe) : longueur l mesurée dans la pente, angle, longueur du pan L perpendiculaire au dessin */
+function toitureSchema(o) {
+  const W = 340, H = 220, ax = 40, ay = 160, run = 150, a = (o.pente * PI) / 180, bx = ax + run, by = ay - run * Math.tan(a);
+  let s = sT(12, 24, o.titre, { a: 'start', c: SC.trait, b: 1 });
+  s += `<rect x="${ax - 8}" y="${ay}" width="16" height="${H - ay - 30}" fill="${SC.beton}" stroke="${SC.trait}"/>`;
+  s += `<line x1="${ax}" y1="${ay}" x2="${bx + 20}" y2="${ay}" stroke="${SC.cote}" stroke-dasharray="4 3"/>`;
+  s += `<line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#9c4a2f" stroke-width="7"/>`;
+  s += `<path d="M ${ax + 46} ${ay} A 46 46 0 0 0 ${ax + 46 * Math.cos(a)} ${ay - 46 * Math.sin(a)}" fill="none" stroke="${SC.cote}"/>` + sT(ax + 56, ay - 8, d(o.pente) + '°', { a: 'start' });
+  const mx = (ax + bx) / 2 - 14 * Math.sin(a), my = (ay + by) / 2 - 14 * Math.cos(a);
+  s += sT(mx, my, o.l + ' (dans la pente)', { rot: -o.pente });
+  s += sT(W / 2, H - 12, o.L, { c: SC.trait });
+  return sSvg(W, H, s, o.titre);
+}
+
 return {
   A1: [
     V('A1-e1', () => ({ fields: [formules(['sig', 'Rpe'])] })),
@@ -596,107 +737,159 @@ return {
     V('A3-e6', () => ({ fields: [formules(['els', 'sol'])] })),
   ],
   B1: [
-    V('B1-tirant', (r) => {
+    V('B1-tirant', (r) => { // à relire (04/12/2026) : correction rédigée
       const D = r.pick([12, 14, 16, 20]), N = r.int(8, 25, 0.5), L = r.int(2.5, 6, 0.1);
       const S = aireRond(D), s = (N * 1000) / S;
       return { enonce: `Un tirant de charpente métallique est un rond plein en acier de diamètre ${d(D)} mm et de longueur ${d(L)} m. Il est tendu par un effort N = ${d(N)} kN. Module d’Young de l’acier : E = 210 000 MPa.<br>Calcule la contrainte normale σ dans le tirant.`,
         schema: K.sectionRonde(D, 0, { titre: 'Section du tirant' }),
         fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
-        corr: [`On cherche σ. Formule : σ = N / S, avec S = π × d² / 4.`, `S = π × ${d(D)}² / 4 = ${f(S)} mm² ; N = ${d(N)} kN = ${d(N * 1000)} N.`, `σ = ${d(N * 1000)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte normale σ dans le tirant', formule: `σ = ${frac('N', 'S')} avec ${AIRE_D}`,
+          unites: `${kN(N)} ; ${U_SIG}`, an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(S))}`, resultat: `σ = ${f(s)} MPa`, idee: IDEE_DISQUE }),
         inutiles: `la longueur ${d(L)} m et le module d’Young E` };
     }),
-    V('B1-suspente', (r) => {
+    V('B1-suspente', (r) => { // à relire (04/12/2026) : correction rédigée
       const D = r.pick([10, 12, 14]), N = r.int(600, 1500, 50), n = r.pick([10, 12, 16]), P = r.pick([16, 18, 22]);
       const S = aireRond(D), s = (N * 10) / S;
       return { enonce: `Une passerelle piétonne de ${d(P)} m de portée est suspendue par ${n} suspentes. Chaque suspente est une barre ronde pleine de diamètre ${d(D)} mm et reprend un effort de traction N = ${d(N)} daN.<br>Calcule la contrainte normale σ dans une suspente.`,
         schema: K.sectionRonde(D, 0, { titre: 'Section d’une suspente' }),
         fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
-        corr: [`On cherche σ dans UNE suspente : σ = N / S.`, `N = ${d(N)} daN = ${d(N * 10)} N ; S = π × ${d(D)}² / 4 = ${f(S)} mm².`, `σ = ${d(N * 10)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte normale σ dans UNE suspente', formule: `σ = ${frac('N', 'S')} avec ${AIRE_D}`,
+          unites: `${daN(N)} ; ${U_SIG}`, an: `${anDisque(D)} ; σ = ${frac(d(N * 10), f(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: `« Il y a ${n} suspentes, je divise l’effort par ${n}. » Non : l’effort donné est déjà celui d’UNE suspente.` }),
         inutiles: `la portée ${d(P)} m et le nombre de suspentes (l’effort donné est déjà celui d’une suspente)` };
     }),
-    V('B1-poteau-bois', (r) => {
+    V('B1-poteau-bois', (r) => { // à relire (04/12/2026) : correction rédigée
       const a = r.pick([100, 120, 140, 150]), N = r.int(20, 60, 1), H = r.int(2.4, 3, 0.1), rho = r.pick([450, 500, 550]);
       const S = a * a, s = (N * 1000) / S;
       return { enonce: `Un poteau en bois de section carrée ${d(a)} mm × ${d(a)} mm et de hauteur ${d(H)} m supporte un effort de compression N = ${d(N)} kN. Masse volumique du bois : ${d(rho)} kg·m⁻³.<br>Calcule la contrainte de compression σ dans le poteau.`,
         schema: K.sectionRect(a, a, 'mm', { titre: 'Section du poteau' }),
         fields: [num('σ', s, 'MPa')],
-        corr: [`On cherche σ : σ = N / S.`, `S = ${d(a)} × ${d(a)} = ${d(S)} mm² ; N = ${d(N * 1000)} N.`, `σ = ${d(N * 1000)} / ${d(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte de compression σ', formule: `σ = ${frac('N', 'S')} avec S = a × a`,
+          unites: `${kN(N)} ; ${U_SIG}`, an: `S = ${d(a)} × ${d(a)} = ${d(S)} mm² ; σ = ${frac(d(N * 1000), d(S))}`, resultat: `σ = ${f(s)} MPa` }),
         inutiles: `la hauteur ${d(H)} m et la masse volumique` };
     }),
-    V('B1-gousset', (r) => {
+    V('B1-gousset', (r) => { // à relire (04/12/2026) : correction rédigée
       const b = r.pick([40, 50, 60, 80]), e = r.pick([5, 6, 8, 10]), N = r.int(1500, 6000, 100);
       const S = b * e, s = (N * 10) / S;
       return { enonce: `Un plat en acier (gousset) de largeur ${d(b)} mm et d’épaisseur ${d(e)} mm est tendu par un effort N = ${d(N)} daN. Acier S235 : Re = 235 MPa ; coefficient de sécurité Cs = 1,5.<br>Calcule la contrainte normale σ dans le plat.`,
         schema: K.sectionRect(b, e, 'mm', { titre: 'Section du plat', fill: '#9fb0bd' }),
         fields: [num('σ', s, 'MPa')],
-        corr: [`On cherche σ : σ = N / S.`, `S = ${d(b)} × ${d(e)} = ${d(S)} mm² ; N = ${d(N)} daN = ${d(N * 10)} N.`, `σ = ${d(N * 10)} / ${d(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte normale σ dans le plat', formule: `σ = ${frac('N', 'S')} avec S = b × e`,
+          unites: `${daN(N)} ; ${U_SIG}`, an: `S = ${d(b)} × ${d(e)} = ${d(S)} mm² ; σ = ${frac(d(N * 10), d(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: '« Re est donné, donc σ = Re. » Non : Re est une caractéristique du matériau ; σ dépend de l’effort et de la section.' }),
         inutiles: `Re et Cs (ils servent à vérifier la résistance, pas à calculer σ)` };
     }),
-    V('B1-tube', (r) => {
+    V('B1-tube', (r) => { // à relire (04/12/2026) : correction rédigée
       const D = r.pick([40, 50, 60]), t = r.pick([3, 4, 5]), N = r.int(10, 40, 1), L = r.pick([2.5, 3, 3.5]);
       const di = D - 2 * t, S = aireTube(D, di), s = (N * 1000) / S;
       return { enonce: `Un tube rond en acier de diamètre extérieur D = ${d(D)} mm et de diamètre intérieur d = ${d(di)} mm, long de ${d(L)} m, est tendu par un effort N = ${d(N)} kN.<br>Calcule la contrainte normale σ dans le tube.`,
         schema: K.sectionRonde(D, di, { titre: 'Section du tube' }),
         fields: [num('σ', s, 'MPa')],
-        corr: [`On cherche σ : σ = N / S, avec S = π × (D² − d²) / 4 (on retire le vide intérieur).`, `S = π × (${d(D)}² − ${d(di)}²) / 4 = ${f(S)} mm².`, `σ = ${d(N * 1000)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte normale σ dans le tube', formule: `σ = ${frac('N', 'S')} avec ${AIRE_T}`,
+          unites: `${kN(N)} ; ${U_SIG}`, an: `${anTube(D, di)} ; σ = ${frac(d(N * 1000), f(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: `« Un tube, c’est un rond : S = ${frac('π × D²', '4')}. » Non : il faut retirer le vide intérieur.` }),
         inutiles: `la longueur ${d(L)} m` };
     }),
-    V('B1-poteau-beton', (r) => {
+    V('B1-poteau-beton', (r) => { // à relire (04/12/2026) : correction rédigée
       const [b, h] = r.pick([[20, 25], [20, 30], [25, 25], [25, 30]]), N = r.int(200, 600, 10), H = r.pick([2.7, 3, 3.2]);
       const S = b * 10 * h * 10, s = (N * 1000) / S;
       return { enonce: `Un poteau en béton armé de section ${d(b)} cm × ${d(h)} cm et de ${d(H)} m de haut reçoit un effort de compression N = ${d(N)} kN. Poids volumique du béton armé : 25 kN·m⁻³.<br>Calcule la contrainte de compression σ dans le poteau.`,
         schema: K.sectionRect(b, h, 'cm', { titre: 'Section du poteau', fill: '#d9d4c7' }),
         fields: [num('σ', s, 'MPa')],
-        corr: [`On cherche σ : σ = N / S ; on travaille en N et en mm² pour obtenir des MPa.`, `S = ${d(b * 10)} × ${d(h * 10)} = ${d(S)} mm² ; N = ${d(N * 1000)} N.`, `σ = ${d(N * 1000)} / ${d(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte de compression σ', formule: `σ = ${frac('N', 'S')} avec S = b × h`,
+          unites: `${kN(N)} ; ${d(b)} cm = ${d(b * 10)} mm et ${d(h)} cm = ${d(h * 10)} mm ; ${U_SIG}`,
+          an: `S = ${d(b * 10)} × ${d(h * 10)} = ${d(S)} mm² ; σ = ${frac(d(N * 1000), d(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: '« Je garde S en cm². » Non : 1 MPa = 1 N·mm⁻², donc S en mm² (1 cm² = 100 mm²).' }),
         inutiles: `la hauteur ${d(H)} m et le poids volumique` };
     }),
-    V('B1-tige-filetee', (r) => {
+    V('B1-tige-filetee', (r) => { // à relire (04/12/2026) : correction rédigée
       const m = r.int(80, 300, 10), D = r.pick([8, 10, 12]), L = r.pick([0.8, 1, 1.2]);
       const N = m * 10, S = aireRond(D), s = N / S;
       return { enonce: `Une tige filetée de ${d(L)} m suspend un élément de faux plafond de masse ${d(m)} kg. On assimile sa section à un disque de diamètre ${d(D)} mm. On prend g = 10 m·s⁻².<br>Calcule la contrainte normale σ dans la tige.`,
         schema: K.sectionRonde(D, 0, { titre: 'Section de la tige' }),
         fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
-        corr: [`On cherche σ = N / S. L’effort est le poids : N = m × g = ${d(m)} × 10 = ${d(N)} N.`, `S = π × ${d(D)}² / 4 = ${f(S)} mm².`, `σ = ${d(N)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte normale σ dans la tige', formule: `σ = ${frac('N', 'S')} avec N = P = m × g et ${AIRE_D}`,
+          unites: `m en kg et g en m·s⁻² → N en N ; ${U_SIG}`, an: `N = ${d(m)} × 10 = ${d(N)} N ; ${anDisque(D)} ; σ = ${frac(d(N), f(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: `« La masse vaut ${d(m)} kg, donc N = ${d(m)} N. » Non : l’effort est le poids, P = m × g = ${d(N)} N.` }),
         inutiles: `la longueur de la tige` };
     }),
-    V('B1-contreventement', (r) => {
+    V('B1-contreventement', (r) => { // à relire (04/12/2026) : correction rédigée
       const D = r.pick([16, 18, 20, 22]), F = r.int(1500, 3500, 100), L = r.pick([6, 8, 10]), a = r.pick([40, 45, 50]);
       const S = aireRond(D), s = (F * 10) / S;
       return { enonce: `Une barre de contreventement ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m, inclinée à ${d(a)}°, est tendue par un effort F = ${d(F)} daN (dans l’axe de la barre).<br>Calcule la contrainte normale σ dans la barre.`,
         schema: K.sectionRonde(D, 0, { titre: 'Section de la barre' }),
         fields: [num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
-        corr: [`σ = N / S avec N = F = ${d(F * 10)} N (l’effort est dans l’axe de la barre).`, `S = π × ${d(D)}² / 4 = ${f(S)} mm².`, `σ = ${d(F * 10)} / ${f(S)} = <b>${f(s)} MPa</b>.`],
+        corr: redac({ cherche: 'la contrainte normale σ dans la barre', formule: `σ = ${frac('N', 'S')} avec N = F (effort dans l’axe) et ${AIRE_D}`,
+          unites: `N = ${d(F)} daN = ${d(F * 10)} N ; ${U_SIG}`, an: `${anDisque(D)} ; σ = ${frac(d(F * 10), f(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: '« La barre est inclinée, il faut se servir de l’angle. » Non : l’effort est donné dans l’axe de la barre, σ = N ÷ S directement.' }),
         inutiles: `la longueur et l’angle d’inclinaison` };
+    }),
+    V('B1-voile-ombrage-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const D = r.pick([8, 10, 12]), N = r.int(3, 12, 0.5), Lt = r.pick([4, 5, 6]);
+      const S = aireRond(D), s = (N * 1000) / S;
+      return { enonce: `Dans la cour d’une école, une voile d’ombrage de ${d(Lt)} m de côté est tendue entre des mâts. Chaque coin est tenu par un tendeur en rond plein d’acier inoxydable de diamètre d = ${d(D)} mm, qui reprend un effort de traction N = ${d(N)} kN. Acier : Re = 235 MPa.<br>Choisis d’abord la bonne formule, puis calcule la contrainte normale σ dans la tige.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section du tendeur' }),
+        fields: [qcm('Quelle formule permet de calculer σ ?', ['σ = N ÷ S, avec S = π × d² ÷ 4', 'σ = N ÷ S, avec S = π × d²', 'σ = N × S, avec S = π × d² ÷ 4', 'σ = S ÷ N, avec S = π × d² ÷ 4']),
+          num('σ', s, 'MPa', { pieges: [[s / 4, 'aire π × d² (le « / 4 » oublié, ou d pris pour le rayon)']] })],
+        corr: redac({ cherche: 'la contrainte normale σ dans le tendeur', formule: `σ = ${frac('N', 'S')} avec ${AIRE_D}`,
+          unites: `${kN(N)} ; ${U_SIG}`, an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(S))}`, resultat: `σ = ${f(s)} MPa`, idee: IDEE_DISQUE }),
+        inutiles: `la taille de la voile et Re` };
+    }),
+    V('B1-etai-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const D = r.pick([40, 50, 60]), t = r.pick([3, 4]), N = r.int(10, 30, 1), H = r.pick([2.6, 2.8, 3]);
+      const di = D - 2 * t, S = aireTube(D, di), s = (N * 1000) / S;
+      return { enonce: `Un étai de chantier tient un coffrage de dalle. Son fût est un tube rond en acier de diamètre extérieur D = ${d(D)} mm et de diamètre intérieur d = ${d(di)} mm, réglé à ${d(H)} m de haut. Il est comprimé par N = ${d(N)} kN.<br>Choisis d’abord la bonne formule, puis calcule la contrainte de compression σ dans le tube.`,
+        schema: K.sectionRonde(D, di, { titre: 'Section du fût de l’étai' }),
+        fields: [qcm('Quelle formule permet de calculer σ ?', ['σ = N ÷ S, avec S = π × (D² − d²) ÷ 4', 'σ = N ÷ S, avec S = π × D² ÷ 4', 'σ = N ÷ S, avec S = π × (D − d)² ÷ 4', 'σ = N × S, avec S = π × (D² − d²) ÷ 4']),
+          num('σ', s, 'MPa', { pieges: [[(N * 1000) / aireRond(D), 'aire du disque plein (vide intérieur oublié)']] })],
+        corr: redac({ cherche: 'la contrainte de compression σ dans le tube', formule: `σ = ${frac('N', 'S')} avec ${AIRE_T}`,
+          unites: `${kN(N)} ; ${U_SIG}`, an: `${anTube(D, di)} ; σ = ${frac(d(N * 1000), f(S))}`, resultat: `σ = ${f(s)} MPa`,
+          idee: `« Un tube, c’est un rond : S = ${frac('π × D²', '4')}. » Non : il faut retirer le vide intérieur.` }),
+        inutiles: `la hauteur de l’étai` };
     }),
   ],
   B2: [
-    V('B2-verif-rond', (r) => {
+    V('B2-verif-rond', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       let D, N, Re, Cs, s, Rpe;
       do { D = r.pick([10, 12, 14, 16]); N = r.int(5, 30, 0.5); Re = r.pick([235, 275, 355]); Cs = r.pick([2, 3, 4]); s = (N * 1000) / aireRond(D); Rpe = Re / Cs; } while (Math.abs(s - Rpe) / Rpe < 0.15);
       const L = r.pick([1.5, 2, 3]);
       return { enonce: `Une barre ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m est tendue par N = ${d(N)} kN. Acier : Re = ${d(Re)} MPa ; coefficient de sécurité imposé Cs = ${d(Cs)} ; E = 210 000 MPa.<br>Calcule la résistance pratique Rpe, puis indique si la condition de résistance est vérifiée.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section de la barre' }),
         fields: [num('Rpe', Rpe, 'MPa'), qcm('La condition de résistance est-elle vérifiée ?', oui(s <= Rpe, 'Oui : σ ≤ Rpe', 'Non : σ > Rpe').concat(['On ne peut pas conclure sans la longueur', 'Oui, car σ ≤ Re']))],
-        corr: [`Rpe = Re / Cs = ${d(Re)} / ${d(Cs)} = <b>${f(Rpe)} MPa</b>.`, `σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `${f(s)} MPa ${s <= Rpe ? '≤' : '>'} ${f(Rpe)} MPa : <b>${s <= Rpe ? 'la condition est vérifiée' : 'la condition n’est pas vérifiée'}</b>.`],
+        corr: [...redac({ cherche: 'la résistance pratique Rpe', formule: `Rpe = ${frac('Re', 'Cs')}`, an: `Rpe = ${frac(d(Re), d(Cs))}`, resultat: `Rpe = ${f(Rpe)} MPa` }),
+          ...redac({ cherche: 'σ, puis on la compare à Rpe', formule: `condition σ ≤ Rpe, avec σ = ${frac('N', 'S')} et ${AIRE_D}`, unites: `${kN(N)} ; ${U_SIG}`,
+            an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(aireRond(D)))} = ${f(s)} MPa`,
+            resultat: `${f(s)} MPa ${s <= Rpe ? '≤' : '>'} ${f(Rpe)} MPa : ${s <= Rpe ? 'la condition est vérifiée' : 'la condition n’est pas vérifiée'}`,
+            idee: `« σ ≤ Re, donc ça tient. » Non : on compare σ à Rpe = ${frac('Re', 'Cs')}, pour garder la marge de sécurité.` })],
         inutiles: `la longueur et le module d’Young E` };
     }),
-    V('B2-nmax-verin', (r) => {
+    V('B2-nmax-verin', (r) => { // à relire (04/12/2026) : correction rédigée
       const D = r.pick([10, 12, 16, 20]), Re = r.pick([235, 355, 380]), Cs = r.pick([2, 3, 4, 5]), c = r.pick([200, 300, 400]);
       const Rpe = Re / Cs, Nmax = Rpe * aireRond(D);
       return { enonce: `La tige d’un vérin, de diamètre ${d(D)} mm et de course ${d(c)} mm, est en acier tel que Re = ${d(Re)} MPa. On souhaite un coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule Rpe, puis l’effort normal maximal Nmax que peut admettre la tige.`,
         schema: K.sectionRonde(D, 0, { titre: 'Section de la tige' }),
         fields: [num('Rpe', Rpe, 'MPa'), num('Nmax', Nmax / 1000, 'kN')],
-        corr: [`Rpe = Re / Cs = ${d(Re)} / ${d(Cs)} = <b>${f(Rpe)} MPa</b>.`, `Condition : N / S ≤ Rpe, donc Nmax = Rpe × S.`, `S = π × ${d(D)}² / 4 = ${f(aireRond(D))} mm² ; Nmax = ${f(Rpe)} × ${f(aireRond(D))} = <b>${f(Nmax)} N</b> (${f(Nmax / 1000)} kN).`],
+        corr: [...redac({ cherche: 'la résistance pratique Rpe', formule: `Rpe = ${frac('Re', 'Cs')}`, an: `Rpe = ${frac(d(Re), d(Cs))}`, resultat: `Rpe = ${f(Rpe)} MPa` }),
+          ...redac({ cherche: 'l’effort maximal Nmax', formule: `${frac('N', 'S')} ≤ Rpe`, terme: 'Nmax', isole: 'Nmax = Rpe × S',
+            unites: 'Rpe en MPa = N·mm⁻² et S en mm² → Nmax en N (1 kN = 1 000 N)',
+            an: `${anDisque(D)} ; Nmax = ${f(Rpe)} × ${f(aireRond(D))} = ${f(Nmax)} N`, resultat: `Nmax = ${f(Nmax / 1000)} kN`,
+            idee: `« Nmax = Re × S. » Non : on utilise Rpe = ${frac('Re', 'Cs')}, sinon on supprime la marge de sécurité.` })],
         inutiles: `la course du vérin` };
     }),
-    V('B2-cs-reel', (r) => {
+    V('B2-cs-reel', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const D = r.pick([12, 14, 16]), N = r.int(6, 20, 0.5), Re = r.pick([235, 355]), L = r.pick([1, 2, 2.5]);
       const s = (N * 1000) / aireRond(D), Cs = Re / s;
       return { enonce: `Une barre ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m est tendue par N = ${d(N)} kN. L’acier a une résistance élastique Re = ${d(Re)} MPa.<br>Calcule la contrainte σ, puis le coefficient de sécurité réel Cs de cette barre.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section de la barre' }),
         fields: [num('σ', s, 'MPa'), num('Cs', Cs, 'sans unité')],
-        corr: [`σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = <b>${f(s)} MPa</b>.`, `À la limite, σ = Re / Cs, donc Cs = Re / σ.`, `Cs = ${d(Re)} / ${f(s)} = <b>${f(Cs)}</b> (sans unité).`],
+        corr: [...redac({ cherche: 'la contrainte σ', formule: `σ = ${frac('N', 'S')} avec ${AIRE_D}`, unites: `${kN(N)} ; ${U_SIG}`,
+          an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(aireRond(D)))}`, resultat: `σ = ${f(s)} MPa` }),
+          ...redac({ cherche: 'le coefficient de sécurité réel Cs', formule: `à la limite, σ = ${frac('Re', 'Cs')}`, terme: 'Cs', isole: `Cs = ${frac('Re', 'σ')}`,
+            an: `Cs = ${frac(d(Re), f(s))}`, resultat: `Cs = ${f(Cs)} (sans unité)`,
+            idee: '« Cs s’exprime en MPa. » Non : c’est le rapport de deux contraintes (MPa ÷ MPa), il est sans unité.' })],
         inutiles: `la longueur de la barre` };
     }),
-    V('B2-choix-acier', (r) => {
+    V('B2-choix-acier', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const ACIERS = [['S185', 185], ['S235', 235], ['E295', 295], ['S355', 355], ['E360', 360], ['C55', 420]];
       let D, F, Cs, s, Remin, choix;
       do {
@@ -708,199 +901,342 @@ return {
       const pieges = [autres.filter((a) => a[1] < Remin).pop(), autres.find((a) => a[1] > choix[1]), autres[0]].filter((x, i, t) => x && t.indexOf(x) === i);
       while (pieges.length < 3) { const x = autres.find((a) => pieges.indexOf(a) < 0); pieges.push(x); }
       return { enonce: `Une barre ronde de diamètre ${d(D)} mm et de longueur ${d(L)} m supporte un effort de traction F = ${d(F)} daN. On impose un coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule la résistance élastique minimale Re nécessaire, puis choisis l’acier le moins résistant qui convient.<br><span class="tab-aciers">S185 : 185 MPa · S235 : 235 MPa · E295 : 295 MPa · S355 : 355 MPa · C55 : 420 MPa</span>`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section de la barre' }),
         fields: [num('Re minimale', Remin, 'MPa'), qcm('Acier choisi', [choix[0]].concat(pieges.slice(0, 3).map((a) => a[0])))],
-        corr: [`σ = N / S = ${d(F * 10)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `Condition : σ ≤ Re / Cs, donc Re ≥ σ × Cs = ${f(s)} × ${d(Cs)} = <b>${f(Remin)} MPa</b>.`, `On prend l’acier dont Re est juste au-dessus : <b>${choix[0]}</b> (Re = ${choix[1]} MPa).`],
+        corr: [...redac({ cherche: 'la contrainte σ dans la barre', formule: `σ = ${frac('N', 'S')} avec N = F et ${AIRE_D}`, unites: `N = ${d(F)} daN = ${d(F * 10)} N ; ${U_SIG}`,
+          an: `${anDisque(D)} ; σ = ${frac(d(F * 10), f(aireRond(D)))}`, resultat: `σ = ${f(s)} MPa` }),
+          ...redac({ cherche: 'la résistance élastique minimale Re', formule: `σ ≤ ${frac('Re', 'Cs')}`, terme: 'Re', isole: 'Re ≥ σ × Cs',
+            an: `Re ≥ ${f(s)} × ${d(Cs)}`, resultat: `Re ≥ ${f(Remin)} MPa`,
+            suite: [ET('Choix', `l’acier dont Re est juste au-dessus : <b>${choix[0]}</b> (Re = ${choix[1]} MPa).`)],
+            idee: '« Je prends l’acier le plus résistant, pour être tranquille. » Non : on choisit le moins résistant qui convient (le plus économique).' })],
         inutiles: `la longueur de la barre` };
     }),
-    V('B2-section-mini', (r) => {
+    V('B2-section-mini', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const N = r.int(20, 80, 2), Re = r.pick([235, 355]), Cs = r.pick([1.5, 2, 3]), L = r.pick([3, 4, 5]);
       const S = (N * 1000 * Cs) / Re, D = Math.sqrt((4 * S) / PI);
       return { enonce: `Un tirant de ${d(L)} m doit reprendre un effort N = ${d(N)} kN. Acier : Re = ${d(Re)} MPa ; coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule la section minimale S du tirant, puis le diamètre minimal d d’un rond plein.`,
+        schema: barreSchema({ titre: 'Tirant (rond plein)', appui: true, L0: d(L) + ' m', dL: '', N: 'N = ' + d(N) + ' kN', section: 'diamètre d = ?' }),
         fields: [num('S minimale', S, 'mm²'), num('d minimal', D, 'mm')],
-        corr: [`Condition : N / S ≤ Re / Cs, donc S ≥ N × Cs / Re.`, `S ≥ ${d(N * 1000)} × ${d(Cs)} / ${d(Re)} = <b>${f(S)} mm²</b>.`, `S = π × d² / 4, donc d = √(4 × S / π) = <b>${f(D)} mm</b> (on choisira le diamètre du commerce juste au-dessus).`],
+        corr: [...redac({ cherche: 'la section minimale S', formule: `${frac('N', 'S')} ≤ ${frac('Re', 'Cs')}`, terme: 'S', isole: `S ≥ ${frac('N × Cs', 'Re')}`,
+          unites: `${kN(N)} ; Re en MPa = N·mm⁻² → S en mm²`, an: `S ≥ ${frac(d(N * 1000) + ' × ' + d(Cs), d(Re))}`, resultat: `S ≥ ${f(S)} mm²` }),
+          ...redac({ cherche: 'le diamètre minimal d', formule: AIRE_D, terme: 'd', isole: `d = √(${frac('4 × S', 'π')})`,
+            an: `d = √(${frac('4 × ' + f(S), 'π')})`, resultat: `d = ${f(D)} mm (on prend le diamètre du commerce juste au-dessus)`,
+            idee: `« S = ${frac('N', 'Re')}. » Non : sans Cs, on supprime la marge de sécurité.` })],
         inutiles: `la longueur du tirant` };
     }),
-    V('B2-poteau-chene', (r) => {
+    V('B2-poteau-chene', (r) => { // à relire (04/12/2026) : correction rédigée
       const [b, h] = r.pick([[150, 150], [200, 200], [200, 300], [150, 200]]), Re = r.pick([7, 8, 9]), Cs = r.pick([1.5, 2]), H = r.pick([2.5, 3]);
       const Rpe = Re / Cs, N = Rpe * b * h;
       return { enonce: `Un poteau en chêne de section ${d(b)} mm × ${d(h)} mm et de ${d(H)} m de haut travaille en compression. Contrainte limite élastique du bois : Re = ${d(Re)} MPa ; coefficient de sécurité Cs = ${d(Cs)}.<br>Calcule Rpe, puis l’effort de compression maximal Nmax que le poteau peut reprendre.`,
         schema: K.sectionRect(b, h, 'mm', { titre: 'Section du poteau' }),
         fields: [num('Rpe', Rpe, 'MPa'), num('Nmax', N / 1000, 'kN')],
-        corr: [`Rpe = Re / Cs = ${d(Re)} / ${d(Cs)} = <b>${f(Rpe)} MPa</b>.`, `Nmax = Rpe × S = ${f(Rpe)} × ${d(b * h)} = <b>${f(N)} N</b> (${f(N / 1000)} kN).`],
+        corr: [...redac({ cherche: 'la résistance pratique Rpe', formule: `Rpe = ${frac('Re', 'Cs')}`, an: `Rpe = ${frac(d(Re), d(Cs))}`, resultat: `Rpe = ${f(Rpe)} MPa` }),
+          ...redac({ cherche: 'l’effort maximal Nmax', formule: `${frac('N', 'S')} ≤ Rpe`, terme: 'Nmax', isole: 'Nmax = Rpe × S',
+            unites: 'Rpe en MPa = N·mm⁻² et S en mm² → Nmax en N (1 kN = 1 000 N)',
+            an: `S = ${d(b)} × ${d(h)} = ${d(b * h)} mm² ; Nmax = ${f(Rpe)} × ${d(b * h)} = ${f(N)} N`, resultat: `Nmax = ${f(N / 1000)} kN` })],
         inutiles: `la hauteur du poteau` };
     }),
-    V('B2-plat-cs', (r) => {
+    V('B2-plat-cs', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const b = r.pick([30, 40, 50]), e = r.pick([4, 5, 6]), N = r.int(1000, 4000, 100), Re = r.pick([235, 275]);
       const s = (N * 10) / (b * e), Cs = Re / s;
       return { enonce: `Un plat en acier de ${d(b)} mm × ${d(e)} mm (Re = ${d(Re)} MPa ; E = 210 000 MPa) est tendu par N = ${d(N)} daN.<br>Calcule la contrainte σ, puis le coefficient de sécurité réel Cs.`,
+        schema: K.sectionRect(b, e, 'mm', { titre: 'Section du plat', fill: '#9fb0bd' }),
         fields: [num('σ', s, 'MPa'), num('Cs', Cs, 'sans unité')],
-        corr: [`σ = N / S = ${d(N * 10)} / (${d(b)} × ${d(e)}) = <b>${f(s)} MPa</b>.`, `Cs = Re / σ = ${d(Re)} / ${f(s)} = <b>${f(Cs)}</b>.`],
+        corr: [...redac({ cherche: 'la contrainte σ', formule: `σ = ${frac('N', 'S')} avec S = b × e`, unites: `${daN(N)} ; ${U_SIG}`,
+          an: `S = ${d(b)} × ${d(e)} = ${d(b * e)} mm² ; σ = ${frac(d(N * 10), d(b * e))}`, resultat: `σ = ${f(s)} MPa` }),
+          ...redac({ cherche: 'le coefficient de sécurité réel Cs', formule: `à la limite, σ = ${frac('Re', 'Cs')}`, terme: 'Cs', isole: `Cs = ${frac('Re', 'σ')}`,
+            an: `Cs = ${frac(d(Re), f(s))}`, resultat: `Cs = ${f(Cs)} (sans unité)` })],
         inutiles: `le module d’Young E` };
+    }),
+    V('B2-ferme-velos-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const D = r.pick([10, 12, 16]), Re = r.pick([235, 355]), Cs = r.pick([1.5, 2, 3]), Lt = r.pick([3, 3.5, 4]);
+      const Rpe = Re / Cs, S = aireRond(D), Nmax = Rpe * S;
+      return { enonce: `Un abri à vélos est couvert par des fermes triangulées en bois. Le pied de chaque ferme est tenu par un tirant horizontal en rond plein d’acier de diamètre d = ${d(D)} mm et de ${d(Lt)} m de long, qui travaille en traction. Acier : Re = ${d(Re)} MPa ; coefficient de sécurité Cs = ${d(Cs)}.<br>Choisis d’abord la bonne relation, puis calcule l’effort de traction maximal Nmax que peut reprendre le tirant.`,
+        schema: K.sectionRonde(D, 0, { titre: 'Section du tirant de ferme' }),
+        fields: [qcm('Quelle relation donne Nmax ?', ['Nmax = Rpe × S, avec Rpe = Re ÷ Cs', 'Nmax = Re × Cs × S', 'Nmax = Rpe ÷ S, avec Rpe = Re ÷ Cs', 'Nmax = S ÷ Rpe, avec Rpe = Re ÷ Cs']),
+          num('Nmax', Nmax / 1000, 'kN', { pieges: [[(Re * S) / 1000, 'Re utilisé à la place de Rpe (Cs oublié)'], [(Re * Cs * S) / 1000, 'Re multiplié par Cs au lieu de divisé']] })],
+        corr: redac({ cherche: 'l’effort maximal Nmax', formule: `${frac('N', 'S')} ≤ Rpe avec Rpe = ${frac('Re', 'Cs')}`, terme: 'Nmax', isole: 'Nmax = Rpe × S',
+          unites: 'Rpe en MPa = N·mm⁻² et S en mm² → Nmax en N (1 kN = 1 000 N)',
+          an: `Rpe = ${frac(d(Re), d(Cs))} = ${f(Rpe)} MPa ; ${anDisque(D)} ; Nmax = ${f(Rpe)} × ${f(S)} = ${f(Nmax)} N`, resultat: `Nmax = ${f(Nmax / 1000)} kN`,
+          idee: `« Nmax = Re × S. » Non : on utilise Rpe = ${frac('Re', 'Cs')}, sinon on supprime la marge de sécurité.` }),
+        inutiles: `la longueur du tirant` };
+    }),
+    V('B2-hangar-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const N = r.int(30, 90, 2), Re = r.pick([235, 355]), Cs = r.pick([1.5, 2, 3]), L = r.pick([10, 12, 15]);
+      const S = (N * 1000 * Cs) / Re;
+      return { enonce: `Dans un hangar agricole de ${d(L)} m de portée, les pieds des arbalétriers de chaque portique sont reliés par un tirant horizontal en acier. Un tirant reprend un effort de traction N = ${d(N)} kN. Acier : Re = ${d(Re)} MPa ; coefficient de sécurité Cs = ${d(Cs)}.<br>Choisis d’abord la bonne relation, puis calcule la section minimale S d’un tirant.`,
+        schema: barreSchema({ titre: 'Tirant du hangar', appui: true, L0: d(L) + ' m', dL: '', N: 'N = ' + d(N) + ' kN', section: 'section S = ?' }),
+        fields: [qcm('Quelle relation donne la section minimale S ?', ['S ≥ N × Cs ÷ Re', 'S ≥ N ÷ (Re × Cs)', 'S ≥ Re ÷ (N × Cs)', 'S ≥ N × Re ÷ Cs']),
+          num('S minimale', S, 'mm²', { pieges: [[(N * 1000) / Re, 'Cs oublié'], [(N * 1000) / (Re * Cs), 'divisé par Cs au lieu de multiplié']] })],
+        corr: redac({ cherche: 'la section minimale S', formule: `${frac('N', 'S')} ≤ ${frac('Re', 'Cs')}`, terme: 'S', isole: `S ≥ ${frac('N × Cs', 'Re')}`,
+          unites: `${kN(N)} ; Re en MPa = N·mm⁻² → S en mm²`, an: `S ≥ ${frac(d(N * 1000) + ' × ' + d(Cs), d(Re))}`, resultat: `S ≥ ${f(S)} mm²`,
+          idee: `« S = ${frac('N', 'Re')}. » Non : sans Cs, on supprime la marge de sécurité.` }),
+        inutiles: `la portée du hangar` };
     }),
   ],
   B3: [
-    V('B3-barre-acier', (r) => {
+    V('B3-barre-acier', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const D = r.pick([10, 12, 14, 16]), L = r.pick([0.8, 1, 1.5, 2]), N = r.int(5, 25, 0.5), E = 210000, Re = r.pick([235, 355]);
       const s = (N * 1000) / aireRond(D), eps = s / E, dL = eps * L * 1000;
       return { enonce: `Une barre ronde en acier de diamètre ${d(D)} mm et de longueur L0 = ${d(L)} m est tendue par N = ${d(N)} kN. E = 210 000 MPa ; Re = ${d(Re)} MPa.<br>Calcule l’allongement relatif ε, puis l’allongement ΔL de la barre.`,
+        schema: barreSchema({ titre: 'Barre tendue', appui: true, L0: 'L0 = ' + d(L) + ' m', dL: 'ΔL', N: 'N = ' + d(N) + ' kN', section: 'rond plein d = ' + d(D) + ' mm' }),
         fields: [num('ε', eps, 'sans unité', { tol: 0.03 }), num('ΔL', dL, 'mm')],
-        corr: [`σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `Loi de Hooke : σ = E × ε, donc ε = σ / E = ${f(s)} / 210 000 = <b>${sci(eps)}</b>.`, `ε = ΔL / L0, donc ΔL = ε × L0 = ${sci(eps)} × ${d(L * 1000)} = <b>${f(dL)} mm</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'ε', isole: `ε = ${frac('σ', 'E')}`,
+          unites: `${kN(N)} et S en mm² → σ en MPa ; σ et E en MPa → ε sans unité`,
+          an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(aireRond(D)))} = ${f(s)} MPa ; ε = ${frac(f(s), '210 000')}`, resultat: `ε = ${sci(eps)}` }),
+          ...redac({ cherche: 'l’allongement ΔL', formule: `ε = ${frac('ΔL', 'L0')}`, terme: 'ΔL', isole: 'ΔL = ε × L0', unites: `L0 = ${d(L)} m = ${d(L * 1000)} mm → ΔL en mm`,
+            an: `ΔL = ${sci(eps)} × ${d(L * 1000)}`, resultat: `ΔL = ${f(dL)} mm`, idee: IDEE_L0 })],
         inutiles: `Re (il sert à vérifier la résistance, pas la déformation)` };
     }),
-    V('B3-cable', (r) => {
+    V('B3-cable', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const D = r.pick([8, 10, 12]), L = r.pick([5, 8, 10, 12]), N = r.int(400, 1500, 50), E = 190000, ml = r.pick([0.4, 0.6, 0.9]);
       const s = (N * 10) / aireRond(D), eps = s / E, dL = eps * L * 1000;
       return { enonce: `Un câble de hauban de longueur L0 = ${d(L)} m, de section assimilée à un disque de diamètre ${d(D)} mm, est tendu à ${d(N)} daN. Module d’Young du câble : E = 190 000 MPa ; masse linéique : ${d(ml)} kg·m⁻¹.<br>Calcule l’allongement relatif ε, puis l’allongement ΔL du câble.`,
+        schema: barreSchema({ titre: 'Câble de hauban tendu', appui: true, L0: 'L0 = ' + d(L) + ' m', dL: 'ΔL', N: 'N = ' + d(N) + ' daN', section: 'section : disque d = ' + d(D) + ' mm' }),
         fields: [num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
-        corr: [`σ = N / S = ${d(N * 10)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `ε = σ / E = ${f(s)} / 190 000 = <b>${sci(eps)}</b>.`, `ΔL = ε × L0 = ${sci(eps)} × ${d(L * 1000)} = <b>${f(dL)} mm</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'ε', isole: `ε = ${frac('σ', 'E')}`,
+          unites: `${daN(N)} et S en mm² → σ en MPa ; σ et E en MPa → ε sans unité`,
+          an: `${anDisque(D)} ; σ = ${frac(d(N * 10), f(aireRond(D)))} = ${f(s)} MPa ; ε = ${frac(f(s), '190 000')}`, resultat: `ε = ${sci(eps)}` }),
+          ...redac({ cherche: 'l’allongement ΔL', formule: `ε = ${frac('ΔL', 'L0')}`, terme: 'ΔL', isole: 'ΔL = ε × L0', unites: `L0 = ${d(L)} m = ${d(L * 1000)} mm → ΔL en mm`,
+            an: `ΔL = ${sci(eps)} × ${d(L * 1000)}`, resultat: `ΔL = ${f(dL)} mm`,
+            idee: `« ε a une unité, comme ΔL. » Non : ε = ${frac('ΔL', 'L0')} est un rapport de deux longueurs, il est sans unité.` })],
         inutiles: `la masse linéique du câble` };
     }),
-    V('B3-alu', (r) => {
+    V('B3-alu', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const b = r.pick([30, 40, 50]), e = r.pick([4, 5, 6]), L = r.pick([1, 1.5, 2]), N = r.int(4, 15, 0.5), E = 70000;
       const s = (N * 1000) / (b * e), eps = s / E, dL = eps * L * 1000;
       return { enonce: `Un plat en aluminium de ${d(b)} mm × ${d(e)} mm et de longueur L0 = ${d(L)} m est tendu par N = ${d(N)} kN. Module d’Young de l’aluminium : E = 70 000 MPa ; masse volumique : 2 700 kg·m⁻³.<br>Calcule l’allongement relatif ε, puis l’allongement ΔL.`,
+        schema: barreSchema({ titre: 'Plat en aluminium tendu', appui: true, L0: 'L0 = ' + d(L) + ' m', dL: 'ΔL', N: 'N = ' + d(N) + ' kN', section: 'section ' + d(b) + ' mm × ' + d(e) + ' mm', fill: SC.alu }),
         fields: [num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
-        corr: [`σ = N / S = ${d(N * 1000)} / (${d(b)} × ${d(e)}) = ${f(s)} MPa.`, `ε = σ / E = ${f(s)} / 70 000 = <b>${sci(eps)}</b>.`, `ΔL = ε × L0 = ${sci(eps)} × ${d(L * 1000)} = <b>${f(dL)} mm</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'ε', isole: `ε = ${frac('σ', 'E')}`,
+          unites: `${kN(N)} et S en mm² → σ en MPa ; σ et E en MPa → ε sans unité`,
+          an: `S = ${d(b)} × ${d(e)} = ${d(b * e)} mm² ; σ = ${frac(d(N * 1000), d(b * e))} = ${f(s)} MPa ; ε = ${frac(f(s), '70 000')}`, resultat: `ε = ${sci(eps)}` }),
+          ...redac({ cherche: 'l’allongement ΔL', formule: `ε = ${frac('ΔL', 'L0')}`, terme: 'ΔL', isole: 'ΔL = ε × L0', unites: `L0 = ${d(L)} m = ${d(L * 1000)} mm → ΔL en mm`,
+            an: `ΔL = ${sci(eps)} × ${d(L * 1000)}`, resultat: `ΔL = ${f(dL)} mm`, idee: IDEE_L0 })],
         inutiles: `la masse volumique` };
     }),
-    V('B3-essai-sigma', (r) => {
+    V('B3-essai-sigma', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const L0 = r.pick([50, 80, 100]), dL = r.int(0.05, 0.15, 0.01), E = r.pick([200000, 210000]), S0 = r.pick([78.5, 113, 150]);
       const eps = dL / L0, s = E * eps;
       return { enonce: `Lors d’un essai de traction (domaine élastique), une éprouvette en acier de longueur initiale L0 = ${d(L0)} mm et de section S0 = ${d(S0)} mm² s’allonge de ΔL = ${d(dL)} mm. Module d’Young : E = ${d(E)} MPa.<br>Calcule l’allongement relatif ε, puis la contrainte σ dans l’éprouvette.`,
+        schema: barreSchema({ titre: 'Éprouvette (essai de traction)', L0: 'L0 = ' + d(L0) + ' mm', dL: 'ΔL = ' + d(dL) + ' mm', N: 'N' }),
         fields: [num('ε', eps, 'sans unité'), num('σ', s, 'MPa')],
-        corr: [`ε = ΔL / L0 = ${d(dL)} / ${d(L0)} = <b>${sci(eps)}</b>.`, `Loi de Hooke : σ = E × ε = ${d(E)} × ${sci(eps)} = <b>${f(s)} MPa</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `ε = ${frac('ΔL', 'L0')}`, unites: 'ΔL et L0 en mm → ε sans unité',
+          an: `ε = ${frac(d(dL), d(L0))}`, resultat: `ε = ${sci(eps)}` }),
+          ...redac({ cherche: 'la contrainte σ', formule: 'σ = E × ε (loi de Hooke)', unites: 'E en MPa, ε sans unité → σ en MPa',
+            an: `σ = ${d(E)} × ${sci(eps)}`, resultat: `σ = ${f(s)} MPa`,
+            idee: `« Pour σ, il faut forcément ${frac('N', 'S')}. » Non : ici on n’a pas N ; la loi de Hooke σ = E × ε suffit.` })],
         inutiles: `la section S0 (avec Hooke, on n’en a pas besoin ici)` };
     }),
-    V('B3-essai-E', (r) => {
+    V('B3-essai-E', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const D = r.pick([8, 10]), L0 = r.pick([50, 100]), N = r.int(4, 10, 0.5), Rm = r.pick([360, 430, 510]);
       const E = r.pick([200000, 205000, 210000]);
       const s = (N * 1000) / aireRond(D), eps = s / E, dL = +(eps * L0).toFixed(3);
       const epsR = dL / L0, ER = s / epsR;
       return { enonce: `Une éprouvette de diamètre ${d(D)} mm et de longueur initiale L0 = ${d(L0)} mm est soumise à N = ${d(N)} kN ; elle s’allonge alors de ΔL = ${d(dL)} mm (domaine élastique). Résistance à la rupture du matériau : Rm = ${d(Rm)} MPa.<br>Calcule l’allongement relatif ε, puis le module d’Young E du matériau.`,
+        schema: barreSchema({ titre: 'Éprouvette (essai de traction)', L0: 'L0 = ' + d(L0) + ' mm', dL: 'ΔL = ' + d(dL) + ' mm', N: 'N = ' + d(N) + ' kN', section: 'rond plein d = ' + d(D) + ' mm' }),
         fields: [num('ε', epsR, 'sans unité'), num('E', ER, 'MPa', { tol: 0.04 })],
-        corr: [`ε = ΔL / L0 = ${d(dL)} / ${d(L0)} = <b>${sci(epsR)}</b>.`, `σ = N / S = ${d(N * 1000)} / (π × ${d(D)}² / 4) = ${f(s)} MPa.`, `σ = E × ε, donc E = σ / ε = ${f(s)} / ${sci(epsR)} = <b>${f(ER)} MPa</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `ε = ${frac('ΔL', 'L0')}`, unites: 'ΔL et L0 en mm → ε sans unité',
+          an: `ε = ${frac(d(dL), d(L0))}`, resultat: `ε = ${sci(epsR)}` }),
+          ...redac({ cherche: 'le module d’Young E', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'E', isole: `E = ${frac('σ', 'ε')}`,
+            unites: `${kN(N)} et S en mm² → σ en MPa ; ε sans unité → E en MPa`,
+            an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(aireRond(D)))} = ${f(s)} MPa ; E = ${frac(f(s), sci(epsR))}`, resultat: `E = ${f(ER)} MPa`,
+            idee: `« E = ${frac('Rm', 'ε')}. » Non : la loi de Hooke ne vaut que dans le domaine élastique ; Rm est la résistance à la rupture.` })],
         inutiles: `la résistance à la rupture Rm` };
     }),
-    V('B3-dL-max', (r) => {
+    V('B3-dL-max', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const L = r.pick([4, 6, 8]), dLmax = r.pick([4, 6, 8, 10]), E = 210000, D = r.pick([16, 20]), Re = 235;
       const eps = dLmax / (L * 1000), s = E * eps;
       return { enonce: `Une barre de contreventement de longueur L0 = ${d(L)} m (diamètre ${d(D)} mm, acier S235 : Re = ${d(Re)} MPa ; E = 210 000 MPa) ne doit pas s’allonger de plus de ΔLmax = ${d(dLmax)} mm.<br>Calcule l’allongement relatif maximal εmax, puis la contrainte maximale σmax correspondante.`,
+        schema: barreSchema({ titre: 'Barre de contreventement', appui: true, L0: 'L0 = ' + d(L) + ' m', dL: 'ΔLmax = ' + d(dLmax) + ' mm', N: 'N', section: 'rond plein d = ' + d(D) + ' mm' }),
         fields: [num('εmax', eps, 'sans unité'), num('σmax', s, 'MPa')],
-        corr: [`εmax = ΔLmax / L0 = ${d(dLmax)} / ${d(L * 1000)} = <b>${sci(eps)}</b> (L0 en mm).`, `σmax = E × εmax = 210 000 × ${sci(eps)} = <b>${f(s)} MPa</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif maximal εmax', formule: `εmax = ${frac('ΔLmax', 'L0')}`, unites: `L0 = ${d(L)} m = ${d(L * 1000)} mm (même unité que ΔL)`,
+          an: `εmax = ${frac(d(dLmax), d(L * 1000))}`, resultat: `εmax = ${sci(eps)}` }),
+          ...redac({ cherche: 'la contrainte maximale σmax', formule: 'σ = E × ε (loi de Hooke)', unites: 'E en MPa, ε sans unité → σ en MPa',
+            an: `σmax = 210 000 × ${sci(eps)}`, resultat: `σmax = ${f(s)} MPa`,
+            idee: `« ε = ${frac(d(dLmax), d(L))}. » Non : ΔL et L0 doivent être dans la même unité (${d(L)} m = ${d(L * 1000)} mm).` })],
         inutiles: `le diamètre et Re` };
     }),
-    V('B3-poteau-beton', (r) => {
+    V('B3-poteau-beton', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const a = r.pick([20, 25, 30]), H = r.pick([2.5, 2.8, 3]), N = r.int(300, 900, 10), E = 30000;
       const s = (N * 1000) / (a * 10 * a * 10), eps = s / E, dL = eps * H * 1000;
       return { enonce: `Un poteau en béton de section carrée ${d(a)} cm × ${d(a)} cm et de hauteur L0 = ${d(H)} m est comprimé par N = ${d(N)} kN. Module d’Young du béton : E = 30 000 MPa ; poids volumique : 25 kN·m⁻³.<br>Calcule l’allongement relatif ε (ici un raccourcissement), puis le raccourcissement ΔL du poteau.`,
+        schema: poteauSchema({ titre: 'Poteau comprimé', L0: 'L0 = ' + d(H) + ' m', dL: 'ΔL', N: 'N = ' + d(N) + ' kN', section: d(a) + ' × ' + d(a) + ' cm' }),
         fields: [num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
-        corr: [`σ = N / S = ${d(N * 1000)} / (${d(a * 10)} × ${d(a * 10)}) = ${f(s)} MPa.`, `ε = σ / E = ${f(s)} / 30 000 = <b>${sci(eps)}</b>.`, `ΔL = ε × L0 = ${sci(eps)} × ${d(H * 1000)} = <b>${f(dL)} mm</b>.`],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'ε', isole: `ε = ${frac('σ', 'E')}`,
+          unites: `${kN(N)} ; ${d(a)} cm = ${d(a * 10)} mm → S en mm², σ en MPa ; ε sans unité`,
+          an: `S = ${d(a * 10)} × ${d(a * 10)} = ${d(a * a * 100)} mm² ; σ = ${frac(d(N * 1000), d(a * a * 100))} = ${f(s)} MPa ; ε = ${frac(f(s), '30 000')}`, resultat: `ε = ${sci(eps)}` }),
+          ...redac({ cherche: 'le raccourcissement ΔL', formule: `ε = ${frac('ΔL', 'L0')}`, terme: 'ΔL', isole: 'ΔL = ε × L0', unites: `L0 = ${d(H)} m = ${d(H * 1000)} mm → ΔL en mm`,
+            an: `ΔL = ${sci(eps)} × ${d(H * 1000)}`, resultat: `ΔL = ${f(dL)} mm`,
+            idee: '« La loi de Hooke, c’est seulement pour la traction. » Non : elle vaut aussi en compression ; ΔL est alors un raccourcissement.' })],
         inutiles: `le poids volumique du béton` };
+    }),
+    V('B3-tirant-grange-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const D = r.pick([16, 20, 25]), L = r.pick([6, 7, 8, 9]), N = r.int(15, 45, 1), E = 210000, Re = r.pick([235, 355]);
+      const s = (N * 1000) / aireRond(D), eps = s / E, dL = eps * L * 1000;
+      return { enonce: `Lors de la rénovation d’une grange, on pose un tirant en acier (rond plein de diamètre ${d(D)} mm, longueur L0 = ${d(L)} m) entre les deux murs pour empêcher leur écartement. Il est tendu par N = ${d(N)} kN. Acier : E = 210 000 MPa ; Re = ${d(Re)} MPa.<br>Choisis d’abord la bonne relation, puis calcule l’allongement relatif ε et l’allongement ΔL du tirant.`,
+        schema: barreSchema({ titre: 'Tirant entre les murs de la grange', appui: true, L0: 'L0 = ' + d(L) + ' m', dL: 'ΔL', N: 'N = ' + d(N) + ' kN', section: 'rond plein d = ' + d(D) + ' mm' }),
+        fields: [qcm('Quelle relation donne ε à partir de σ ?', ['ε = σ ÷ E', 'ε = E ÷ σ', 'ε = σ × E', 'ε = E × L0']),
+          num('ε', eps, 'sans unité'), num('ΔL', dL, 'mm')],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'ε', isole: `ε = ${frac('σ', 'E')}`,
+          unites: `${kN(N)} et S en mm² → σ en MPa ; σ et E en MPa → ε sans unité`,
+          an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(aireRond(D)))} = ${f(s)} MPa ; ε = ${frac(f(s), '210 000')}`, resultat: `ε = ${sci(eps)}` }),
+          ...redac({ cherche: 'l’allongement ΔL', formule: `ε = ${frac('ΔL', 'L0')}`, terme: 'ΔL', isole: 'ΔL = ε × L0', unites: `L0 = ${d(L)} m = ${d(L * 1000)} mm → ΔL en mm`,
+            an: `ΔL = ${sci(eps)} × ${d(L * 1000)}`, resultat: `ΔL = ${f(dL)} mm`, idee: IDEE_L0 })],
+        inutiles: `Re (il sert à vérifier la résistance, pas la déformation)` };
+    }),
+    V('B3-essai-ha-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const D = r.pick([8, 10, 12]), L0 = r.pick([100, 200]), N = r.int(5, 15, 0.5);
+      const E = r.pick([200000, 205000, 210000]);
+      const s = (N * 1000) / aireRond(D), eps = s / E, dL = +(eps * L0).toFixed(3);
+      const epsR = dL / L0, ER = s / epsR;
+      return { enonce: `Une barre d’armature prélevée sur le chantier est essayée en traction au laboratoire. On assimile sa section à un disque de diamètre ${d(D)} mm. Sous N = ${d(N)} kN, la partie mesurée (L0 = ${d(L0)} mm) s’allonge de ΔL = ${d(dL)} mm (domaine élastique). Re garanti par le fabricant : 500 MPa.<br>Choisis d’abord la bonne relation, puis calcule ε et le module d’Young E.`,
+        schema: barreSchema({ titre: 'Barre d’armature en essai', L0: 'L0 = ' + d(L0) + ' mm', dL: 'ΔL = ' + d(dL) + ' mm', N: 'N = ' + d(N) + ' kN', section: 'section : disque d = ' + d(D) + ' mm' }),
+        fields: [qcm('Quelle relation donne le module d’Young E ?', ['E = σ ÷ ε', 'E = ε ÷ σ', 'E = σ × ε', 'E = N ÷ ΔL']),
+          num('ε', epsR, 'sans unité'), num('E', ER, 'MPa', { tol: 0.04 })],
+        corr: [...redac({ cherche: 'l’allongement relatif ε', formule: `ε = ${frac('ΔL', 'L0')}`, unites: 'ΔL et L0 en mm → ε sans unité',
+          an: `ε = ${frac(d(dL), d(L0))}`, resultat: `ε = ${sci(epsR)}` }),
+          ...redac({ cherche: 'le module d’Young E', formule: `σ = E × ε (loi de Hooke), avec σ = ${frac('N', 'S')}`, terme: 'E', isole: `E = ${frac('σ', 'ε')}`,
+            unites: `${kN(N)} et S en mm² → σ en MPa ; ε sans unité → E en MPa`,
+            an: `${anDisque(D)} ; σ = ${frac(d(N * 1000), f(aireRond(D)))} = ${f(s)} MPa ; E = ${frac(f(s), sci(epsR))}`, resultat: `E = ${f(ER)} MPa`,
+            idee: `« E = ${frac('N', 'ΔL')}. » Non : E relie une contrainte (MPa) à un allongement relatif sans unité : E = ${frac('σ', 'ε')}.` })],
+        inutiles: `Re (garanti par le fabricant)` };
     }),
   ],
   C1: [
-    V('C1-central', (r) => {
+    V('C1-central', (r) => { // à relire (04/12/2026) : correction rédigée
       const a = r.pick([4, 4.5, 5, 6]), b = r.pick([3.5, 4, 5]), p = r.int(6, 12, 0.5);
       const S = a * b;
       return { enonce: `Le plancher ci-dessous repose sur une trame régulière de poteaux. La charge du plancher, déjà pondérée à l’ELU, vaut p = ${d(p)} kN·m⁻². Poteaux 25 cm × 25 cm ; hauteur d’étage 2,8 m.<br>Détermine la surface d’influence du poteau P1, puis la charge qu’il reprend.`,
         schema: K.plan([a, a], [b, b], { type: 'poteau', i: 1, j: 1 }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`P1 reprend la moitié de chaque travée autour de lui : (${d(a)}/2 + ${d(a)}/2) × (${d(b)}/2 + ${d(b)}/2) = <b>${f(S)} m²</b>.`, `F = p × S = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S de P1, puis la charge F qu’il reprend', formule: 'S = largeur reprise × longueur reprise (la moitié de chaque travée autour de P1) ; F = p × S',
+          an: `S = (${frac(d(a), '2')} + ${frac(d(a), '2')}) × (${frac(d(b), '2')} + ${frac(d(b), '2')}) = ${d(a)} × ${d(b)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: IDEE_MOITIE }),
         inutiles: `la section des poteaux et la hauteur d’étage` };
     }),
-    V('C1-rive', (r) => {
+    V('C1-rive', (r) => { // à relire (04/12/2026) : correction rédigée
       const a = r.pick([4, 5, 6]), b = r.pick([3, 4, 5]), p = r.int(6, 12, 0.5);
       const S = a * (b / 2);
       return { enonce: `Plancher sur trame régulière de poteaux ; charge du plancher à l’ELU : p = ${d(p)} kN·m⁻² (dalle de 20 cm).<br>Détermine la surface d’influence du poteau de rive P1, puis la charge qu’il reprend.`,
         schema: K.plan([a, a], [b, b], { type: 'poteau', i: 1, j: 0 }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`P1 est en rive : il reprend la moitié des deux travées horizontales (${d(a)}/2 + ${d(a)}/2 = ${d(a)} m) mais seulement la moitié de la travée verticale d’un seul côté (${d(b)}/2 = ${d(b / 2)} m).`, `S = ${d(a)} × ${d(b / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S du poteau de rive P1, puis la charge F', formule: 'S = largeur reprise × longueur reprise ; F = p × S',
+          an: `horizontalement ${frac(d(a), '2')} + ${frac(d(a), '2')} = ${d(a)} m ; verticalement, d’un seul côté : ${frac(d(b), '2')} = ${d(b / 2)} m ; S = ${d(a)} × ${d(b / 2)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: '« Un poteau de rive reprend autant qu’un poteau central. » Non : du côté du bord, il n’y a pas de dalle à reprendre.' }),
         inutiles: `l’épaisseur de la dalle (déjà comptée dans p)` };
     }),
-    V('C1-angle', (r) => {
+    V('C1-angle', (r) => { // à relire (04/12/2026) : correction rédigée
       const a = r.pick([4, 5, 6]), b = r.pick([3.5, 4, 5]), p = r.int(6, 12, 0.5);
       const S = (a / 2) * (b / 2);
       return { enonce: `Plancher sur trame régulière de poteaux ; charge du plancher à l’ELU : p = ${d(p)} kN·m⁻². Poteaux 20 cm × 20 cm.<br>Détermine la surface d’influence du poteau d’angle P1, puis la charge qu’il reprend.`,
         schema: K.plan([a, a], [b, b], { type: 'poteau', i: 0, j: 2 }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`Un poteau d’angle ne reprend qu’un quart de travée : ${d(a)}/2 × ${d(b)}/2 = ${d(a / 2)} × ${d(b / 2)} = <b>${f(S)} m²</b>.`, `F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S du poteau d’angle P1, puis la charge F', formule: 'S = largeur reprise × longueur reprise ; F = p × S',
+          an: `un seul côté dans chaque sens : S = ${frac(d(a), '2')} × ${frac(d(b), '2')} = ${d(a / 2)} × ${d(b / 2)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: '« Le poteau d’angle reprend toute la travée. » Non : il ne reprend qu’un quart de travée (une moitié dans chaque sens).' }),
         inutiles: `la section des poteaux` };
     }),
-    V('C1-central-inegal', (r) => {
+    V('C1-central-inegal', (r) => { // à relire (04/12/2026) : correction rédigée
       const a1 = r.pick([4, 5]), a2 = r.pick([6, 3]), b1 = r.pick([4, 3.5]), b2 = r.pick([5, 6]), p = r.int(6, 12, 0.5);
       const S = ((a1 + a2) / 2) * ((b1 + b2) / 2);
       return { enonce: `Les travées de ce plancher n’ont pas toutes la même longueur. Charge du plancher à l’ELU : p = ${d(p)} kN·m⁻².<br>Détermine la surface d’influence du poteau P1, puis la charge qu’il reprend.`,
         schema: K.plan([a1, a2], [b1, b2], { type: 'poteau', i: 1, j: 1 }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`Dans chaque direction, P1 reprend la moitié de la travée de chaque côté : (${d(a1)} + ${d(a2)}) / 2 = ${d((a1 + a2) / 2)} m et (${d(b1)} + ${d(b2)}) / 2 = ${d((b1 + b2) / 2)} m.`, `S = ${d((a1 + a2) / 2)} × ${d((b1 + b2) / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S de P1, puis la charge F', formule: 'S = largeur reprise × longueur reprise (la moitié de la travée de chaque côté) ; F = p × S',
+          an: `S = ${frac(d(a1) + ' + ' + d(a2), '2')} × ${frac(d(b1) + ' + ' + d(b2), '2')} = ${d((a1 + a2) / 2)} × ${d((b1 + b2) / 2)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: '« Je prends la plus grande travée. » Non : P1 reprend la moitié de la travée de chaque côté, même si elles sont différentes.' }),
         inutiles: `aucune` };
     }),
-    V('C1-poutre-inter', (r) => {
+    V('C1-poutre-inter', (r) => { // à relire (04/12/2026) : correction rédigée
       const L = r.pick([5, 6, 7]), e = r.pick([3, 3.5, 4]), p = r.int(5, 10, 0.5);
       const S = L * e;
       return { enonce: `Une dalle porte entre des poutres parallèles espacées de ${d(e)} m (portée des poutres : ${d(L)} m, entre deux poteaux). Charge de la dalle à l’ELU : p = ${d(p)} kN·m⁻². Poutres de 25 cm × 40 cm.<br>Détermine la surface d’influence de la poutre B, puis la charge totale qu’elle reprend.`,
         schema: K.plan([L], [e, e], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre B' }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`La poutre B reprend la moitié de la dalle de chaque côté : ${d(e)}/2 + ${d(e)}/2 = ${d(e)} m de largeur, sur ${d(L)} m de long.`, `S = ${d(L)} × ${d(e)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S de la poutre B, puis la charge F', formule: 'S = longueur de la poutre × largeur de dalle reprise ; F = p × S',
+          an: `largeur reprise : ${frac(d(e), '2')} + ${frac(d(e), '2')} = ${d(e)} m ; S = ${d(L)} × ${d(e)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: '« La poutre reprend toute la dalle jusqu’à la poutre suivante, des deux côtés. » Non : elle reprend la moitié de chaque côté.' }),
         inutiles: `la section des poutres (leur poids propre n’est pas demandé ici)` };
     }),
-    V('C1-poutre-rive', (r) => {
+    V('C1-poutre-rive', (r) => { // à relire (04/12/2026) : correction rédigée
       const L = r.pick([5, 6, 7.5]), e = r.pick([3, 4, 4.5]), p = r.int(5, 10, 0.5);
       const S = L * (e / 2);
       return { enonce: `Une dalle porte entre des poutres parallèles espacées de ${d(e)} m ; portée des poutres : ${d(L)} m. Charge de la dalle à l’ELU : p = ${d(p)} kN·m⁻².<br>Détermine la surface d’influence de la poutre de rive A, puis la charge totale qu’elle reprend.`,
         schema: K.plan([L], [e, e], { type: 'poutre', j: 0 }, { poutres: 'x', nomCible: 'poutre A' }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`La poutre de rive ne reprend la dalle que d’un côté : ${d(e)}/2 = ${d(e / 2)} m de largeur, sur ${d(L)} m.`, `S = ${d(L)} × ${d(e / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S de la poutre de rive A, puis la charge F', formule: 'S = longueur de la poutre × largeur de dalle reprise ; F = p × S',
+          an: `d’un seul côté : ${frac(d(e), '2')} = ${d(e / 2)} m ; S = ${d(L)} × ${d(e / 2)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: '« La poutre de rive reprend tout l’entraxe. » Non : elle n’a de la dalle que d’un côté, elle n’en reprend que la moitié.' }),
         inutiles: `aucune` };
     }),
-    V('C1-abri', (r) => {
+    V('C1-abri', (r) => { // à relire (04/12/2026) : correction rédigée
       const l = r.pick([3, 3.5, 4]), L = r.pick([5, 5.75, 6]), pp = r.pick([5, 4.5]), Q = 1.5;
       const S = (l / 2) * L, p = 1.35 * pp + 1.5 * Q;
       return { enonce: `Un abri de jardin est couvert par une dalle de ${d(l)} m × ${d(L)} m qui repose sur deux poutres de ${d(L)} m (une de chaque côté). Charge de la dalle à l’ELU : p = 1,35 × G + 1,5 × Q = ${d(+p.toFixed(2))} kN·m⁻² (avec G = ${d(pp)} kN·m⁻² et Q = 1,5 kN·m⁻²).<br>Détermine la surface d’influence d’une poutre, puis la charge qu’elle reprend.`,
         schema: K.plan([L], [l], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre 2', titre: 'Dalle de l’abri (vue de dessus)' }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', +p.toFixed(2) * S, 'kN')],
-        corr: [`Chaque poutre reprend la moitié de la dalle : ${d(l)}/2 × ${d(L)} = <b>${f(S)} m²</b>.`, `F = ${d(+p.toFixed(2))} × ${f(S)} = <b>${f(+p.toFixed(2) * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S d’une poutre, puis la charge F', formule: 'S = longueur de la poutre × largeur de dalle reprise ; F = p × S',
+          an: `chaque poutre reprend la moitié de la dalle : S = ${frac(d(l), '2')} × ${d(L)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(+p.toFixed(2), S)], idee: '« Chaque poutre porte toute la dalle. » Non : les deux poutres se partagent la dalle, moitié chacune.' }),
         inutiles: `le détail de G et Q (p est déjà calculée à l’ELU)` };
     }),
-    V('C1-rive-inegal', (r) => {
+    V('C1-rive-inegal', (r) => { // à relire (04/12/2026) : correction rédigée
       const a1 = r.pick([4, 5]), a2 = r.pick([6, 3]), b = r.pick([4, 5]), p = r.int(6, 12, 0.5);
       const S = ((a1 + a2) / 2) * (b / 2);
       return { enonce: `Plancher à travées inégales ; charge à l’ELU : p = ${d(p)} kN·m⁻².<br>Détermine la surface d’influence du poteau de rive P1, puis la charge qu’il reprend.`,
         schema: K.plan([a1, a2], [b, b], { type: 'poteau', i: 1, j: 2 }),
         fields: [num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
-        corr: [`Horizontalement : (${d(a1)} + ${d(a2)}) / 2 = ${d((a1 + a2) / 2)} m ; verticalement, P1 est en rive : ${d(b)}/2 = ${d(b / 2)} m.`, `S = ${d((a1 + a2) / 2)} × ${d(b / 2)} = <b>${f(S)} m²</b> ; F = ${d(p)} × ${f(S)} = <b>${f(p * S)} kN</b>.`],
+        corr: redac({ cherche: 'la surface d’influence S du poteau de rive P1, puis la charge F', formule: 'S = largeur reprise × longueur reprise ; F = p × S',
+          an: `horizontalement ${frac(d(a1) + ' + ' + d(a2), '2')} = ${d((a1 + a2) / 2)} m ; verticalement, d’un seul côté : ${frac(d(b), '2')} = ${d(b / 2)} m ; S = ${d((a1 + a2) / 2)} × ${d(b / 2)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: IDEE_MOITIE }),
         inutiles: `aucune` };
+    }),
+    V('C1-rive-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const a1 = r.pick([3.5, 4, 4.5]), a2 = r.pick([5, 5.5, 6]), b = r.pick([4, 4.5, 5]), p = r.int(6, 12, 0.5);
+      const S = ((a1 + a2) / 2) * (b / 2);
+      return { enonce: `Plancher d’un immeuble de bureaux. Travées horizontales : a1 = ${d(a1)} m et a2 = ${d(a2)} m ; travées verticales : b = ${d(b)} m. Charge du plancher à l’ELU : p = ${d(p)} kN·m⁻² ; dalle de 20 cm.<br>Choisis d’abord la bonne relation, puis calcule la surface d’influence du poteau de rive P1 et la charge qu’il reprend.`,
+        schema: K.plan([a1, a2], [b, b], { type: 'poteau', i: 1, j: 0 }),
+        fields: [qcm('Quelle relation donne la surface d’influence S de P1 ?', ['S = (a1 + a2) ÷ 2 × b ÷ 2', 'S = (a1 + a2) ÷ 2 × b', 'S = (a1 + a2) × b', 'S = a1 × a2 ÷ 4']),
+          num('Surface d’influence', S, 'm²', { pieges: [[S * 2, 'travée entière au lieu de la moitié'], [S * 4, 'travées entières au lieu des moitiés']] }), num('Charge reprise', p * S, 'kN')],
+        corr: redac({ cherche: 'la surface d’influence S du poteau de rive P1, puis la charge F', formule: `S = ${frac('a1 + a2', '2')} × ${frac('b', '2')} ; F = p × S`,
+          an: `S = ${frac(d(a1) + ' + ' + d(a2), '2')} × ${frac(d(b), '2')} = ${d((a1 + a2) / 2)} × ${d(b / 2)}`, resultat: `S = ${f(S)} m²`,
+          suite: [ligneF(p, S)], idee: '« Un poteau de rive reprend autant qu’un poteau central. » Non : du côté du bord, il n’y a pas de dalle à reprendre.' }),
+        inutiles: `l’épaisseur de la dalle (déjà comptée dans p)` };
     }),
   ],
   C2: [
-    V('C2-poutre-beton', (r) => {
+    V('C2-poutre-beton', (r) => { // à relire (04/12/2026) : correction rédigée
       const b = r.pick([20, 25, 30]), h = r.pick([40, 45, 50]), L = r.pick([4, 5, 6]);
       const m = 2500 * (b / 100) * (h / 100);
       return { enonce: `Une poutre en béton armé a une section de ${d(b)} cm × ${d(h)} cm et une longueur de ${d(L)} m. Masse volumique du béton armé : ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique de la poutre, puis son poids linéique.`,
         schema: K.prisme({ lx: 70, ly: 110, lz: 230, tx: d(b) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Poutre béton armé' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`On cherche la masse d’UN mètre de poutre : volume de 1 m = ${d(b / 100)} × ${d(h / 100)} × 1 = ${d((b * h) / 10000)} m³.`, `Masse linéique = ρ × section = 2 500 × ${d((b * h) / 10000)} = <b>${f(m)} kg·m⁻¹</b>.`, `Poids linéique = ${f(m)} × 10 = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: `${d(b)} cm = ${d(b / 100)} m et ${d(h)} cm = ${d(h / 100)} m → S en m² ; kg·m⁻³ × m² = kg·m⁻¹`,
+          an: `S = ${d(b / 100)} × ${d(h / 100)} = ${d((b * h) / 10000)} m² ; masse linéique = 2 500 × ${d((b * h) / 10000)}`, poids: `${f(m * 10)} N·m⁻¹`, idee: IDEE_G }),
         inutiles: `la longueur de la poutre (on raisonne sur 1 m)` };
     }),
-    V('C2-semelle-filante', (r) => {
+    V('C2-semelle-filante', (r) => { // à relire (04/12/2026) : correction rédigée
       const l = r.pick([600, 800, 1000]), h = r.pick([25, 30, 35]), L = r.pick([3, 4, 8]);
       const m = 2300 * (l / 1000) * (h / 100);
       return { enonce: `Une semelle filante en béton mesure L = ${d(L)} m, l = ${d(l)} mm (largeur) et h = ${d(h)} cm (hauteur). ρ béton = 2 300 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique de la semelle, puis son poids linéique.`,
         schema: K.prisme({ lx: 130, ly: 50, lz: 230, tx: 'l = ' + d(l) + ' mm', ty: 'h = ' + d(h) + ' cm', tz: 'L = ' + d(L) + ' m', titre: 'Semelle filante' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Section en m : ${d(l / 1000)} × ${d(h / 100)} = ${d((l / 1000) * (h / 100))} m².`, `Masse linéique = 2 300 × ${d((l / 1000) * (h / 100))} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: `${d(l)} mm = ${d(l / 1000)} m et ${d(h)} cm = ${d(h / 100)} m → S en m² ; kg·m⁻³ × m² = kg·m⁻¹`,
+          an: `S = ${d(l / 1000)} × ${d(h / 100)} = ${d((l / 1000) * (h / 100))} m² ; masse linéique = 2 300 × ${d((l / 1000) * (h / 100))}`, poids: `${f(m * 10)} N·m⁻¹`, idee: IDEE_G }),
         inutiles: `la longueur L` };
     }),
-    V('C2-poutre-bois', (r) => {
+    V('C2-poutre-bois', (r) => { // à relire (04/12/2026) : correction rédigée
       const b = r.pick([75, 100, 120]), h = r.pick([200, 225, 250]), rho = r.pick([450, 500, 550]), L = r.pick([3, 4, 5]);
       const m = rho * (b / 1000) * (h / 1000);
       return { enonce: `Une solive en bois de section ${d(b)} mm × ${d(h)} mm et de ${d(L)} m de long a une masse volumique ρ = ${d(rho)} kg·m⁻³. g = 10 m·s⁻².<br>Calcule la masse linéique de la solive, puis son poids linéique.`,
         schema: K.prisme({ lx: 50, ly: 110, lz: 230, tx: d(b) + ' mm', ty: d(h) + ' mm', tz: d(L) + ' m', titre: 'Solive bois', fill: '#d8b47c' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Section en m² : ${d(b / 1000)} × ${d(h / 1000)} = ${d((b * h) / 1e6, 4)} m².`, `Masse linéique = ${d(rho)} × ${d((b * h) / 1e6, 4)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: `${d(b)} mm = ${d(b / 1000)} m et ${d(h)} mm = ${d(h / 1000)} m → S en m² ; kg·m⁻³ × m² = kg·m⁻¹`,
+          an: `S = ${d(b / 1000)} × ${d(h / 1000)} = ${d((b * h) / 1e6, 4)} m² ; masse linéique = ${d(rho)} × ${d((b * h) / 1e6, 4)}`, poids: `${f(m * 10)} N·m⁻¹`, idee: IDEE_G }),
         inutiles: `la longueur` };
     }),
-    V('C2-tablier-T', (r) => {
+    V('C2-tablier-T', (r) => { // à relire (04/12/2026) : correction rédigée
       const B = r.pick([2, 2.4, 3]), e1 = r.pick([20, 25]), b = r.pick([40, 50]), h = r.pick([60, 80]);
       const A = B * (e1 / 100) + (b / 100) * (h / 100), m = 2500 * A;
       return { enonce: `Le tablier d’une passerelle en béton armé a la section en T ci-dessous (dalle de ${d(B)} m × ${d(e1)} cm, nervure de ${d(b)} cm × ${d(h)} cm sous la dalle). ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du tablier, puis son poids linéique.`,
@@ -908,210 +1244,316 @@ return {
           [{ h: 1, x1: 0, x2: B * 1000, y: 0, dy: -8, s: d(B) + ' m' }, { x: B * 1000, y1: 0, y2: e1 * 10, dx: 8, s: d(e1) + ' cm' },
            { h: 1, x1: (B * 1000 - b * 10) / 2, x2: (B * 1000 + b * 10) / 2, y: (e1 + h) * 10, dy: 16, s: d(b) + ' cm' }, { x: (B * 1000 + b * 10) / 2, y1: e1 * 10, y2: (e1 + h) * 10, dx: 8, s: d(h) + ' cm' }], { titre: 'Section du tablier' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Aire de la section = dalle + nervure = ${d(B)} × ${d(e1 / 100)} + ${d(b / 100)} × ${d(h / 100)} = ${d(A, 4)} m².`, `Masse linéique = 2 500 × ${d(A, 4)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: 'toutes les dimensions en m → S en m² ; kg·m⁻³ × m² = kg·m⁻¹',
+          an: `S = dalle + nervure = ${d(B)} × ${d(e1 / 100)} + ${d(b / 100)} × ${d(h / 100)} = ${d(A, 4)} m² ; masse linéique = 2 500 × ${d(A, 4)}`, poids: `${f(m * 10)} N·m⁻¹`, idee: IDEE_G }),
         inutiles: `aucune` };
     }),
-    V('C2-muret', (r) => {
+    V('C2-muret', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([20, 25]), h = r.pick([60, 80, 100]), L = r.pick([5, 5.75, 6]);
       const m = 2500 * (e / 100) * (h / 100);
       return { enonce: `Un muret en béton armé de ${d(L)} m de long a une section de ${d(e)} cm × ${d(h)} cm. ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du muret, puis son poids linéique (en kN·m⁻¹ si tu veux).`,
         schema: K.prisme({ lx: 40, ly: 90, lz: 230, tx: d(e) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Muret béton armé' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹'), num('Poids linéique', (m * 10) / 1000, 'kN·m⁻¹', { pieges: [[((m * 10) / 1000) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Section : ${d(e / 100)} × ${d(h / 100)} = ${d((e * h) / 10000)} m².`, `Masse linéique = 2 500 × ${d((e * h) / 10000)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = ${f(m * 10)} N·m⁻¹ = <b>${f((m * 10) / 1000)} kN·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: `${d(e)} cm = ${d(e / 100)} m et ${d(h)} cm = ${d(h / 100)} m → S en m² ; kg·m⁻³ × m² = kg·m⁻¹`,
+          an: `S = ${d(e / 100)} × ${d(h / 100)} = ${d((e * h) / 10000)} m² ; masse linéique = 2 500 × ${d((e * h) / 10000)}`, poids: `${f(m * 10)} N·m⁻¹ = ${f((m * 10) / 1000)} kN·m⁻¹`, idee: IDEE_G }),
         inutiles: `la longueur` };
     }),
-    V('C2-plat-acier', (r) => {
+    V('C2-plat-acier', (r) => { // à relire (04/12/2026) : correction rédigée
       const b = r.pick([40, 50, 60, 80]), e = r.pick([5, 8, 10]), L = r.pick([2, 3, 6]);
       const m = 7850 * (b / 1000) * (e / 1000);
       return { enonce: `Un plat en acier de ${d(b)} mm × ${d(e)} mm, livré en barres de ${d(L)} m, sert de tirant. ρ acier = 7 850 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du plat, puis son poids linéique.`,
         schema: K.prisme({ lx: 120, ly: 24, lz: 230, tx: d(b) + ' mm', ty: d(e) + ' mm', tz: d(L) + ' m', titre: 'Plat en acier', fill: '#9fb0bd' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹', { pieges: [[m * L, 'longueur multipliée (donnée inutile)']] }), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Section en m² : ${d(b / 1000)} × ${d(e / 1000)} = ${d((b * e) / 1e6, 5)} m².`, `Masse linéique = 7 850 × ${d((b * e) / 1e6, 5)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: `${d(b)} mm = ${d(b / 1000)} m et ${d(e)} mm = ${d(e / 1000)} m → S en m² ; kg·m⁻³ × m² = kg·m⁻¹`,
+          an: `S = ${d(b / 1000)} × ${d(e / 1000)} = ${d((b * e) / 1e6, 5)} m² ; masse linéique = 7 850 × ${d((b * e) / 1e6, 5)}`, poids: `${f(m * 10)} N·m⁻¹`,
+          idee: `« Je multiplie par la longueur des barres. » Non : une masse linéique est la masse d’UN mètre ; la longueur ne sert pas.` }),
         inutiles: `la longueur des barres` };
     }),
-    V('C2-tube-acier', (r) => {
+    V('C2-tube-acier', (r) => { // à relire (04/12/2026) : correction rédigée
       const D = r.pick([60, 76, 89, 114]), t = r.pick([3, 4, 5]), L = r.pick([3, 4]);
       const di = D - 2 * t, A = aireTube(D, di) / 1e6, m = 7850 * A;
       return { enonce: `Un poteau en tube rond d’acier (D = ${d(D)} mm, d = ${d(di)} mm) mesure ${d(L)} m de haut. ρ acier = 7 850 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse linéique du tube, puis son poids linéique.`,
         schema: K.sectionRonde(D, di, { titre: 'Section du tube' }),
         fields: [num('Masse linéique', m, 'kg·m⁻¹', { pieges: [[7850 * K.aireRond(D) / 1e6, 'aire du disque plein (vide intérieur oublié)']] }), num('Poids linéique', m * 10, 'N·m⁻¹', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Aire de la section : π × (${d(D)}² − ${d(di)}²) / 4 = ${f(A * 1e6)} mm² = ${sci(A)} m².`, `Masse linéique = 7 850 × ${sci(A)} = <b>${f(m)} kg·m⁻¹</b> ; poids linéique = <b>${f(m * 10)} N·m⁻¹</b>.`],
+        corr: corrLin({ m, unites: 'S en mm² puis en m² (1 m² = 1 000 000 mm²) ; kg·m⁻³ × m² = kg·m⁻¹',
+          an: `${AIRE_T} = ${f(A * 1e6)} mm² = ${sci(A)} m² ; masse linéique = 7 850 × ${sci(A)}`, poids: `${f(m * 10)} N·m⁻¹`,
+          idee: `« Un tube, c’est un rond : S = ${frac('π × D²', '4')}. » Non : il faut retirer le vide intérieur.` }),
         inutiles: `la hauteur du poteau` };
+    }),
+    V('C2-linteau-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const b = r.pick([20, 25]), h = r.pick([20, 25, 30]), L = r.pick([2.8, 3, 3.4]);
+      const m = 2500 * (b / 100) * (h / 100), pl = m * 10;
+      return { enonce: `Au-dessus de la baie d’une porte de garage, on coule un linteau en béton armé de section ${d(b)} cm × ${d(h)} cm et de ${d(L)} m de long. ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Choisis d’abord la bonne relation, puis calcule le poids linéique du linteau.`,
+        schema: K.prisme({ lx: 70, ly: 80, lz: 230, tx: d(b) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Linteau béton armé' }),
+        fields: [qcm('Quelle relation donne le poids linéique ?', ['poids linéique = ρ × aire de la section × g', 'poids linéique = ρ × aire de la section', 'poids linéique = ρ × aire de la section × longueur × g', 'poids linéique = ρ ÷ aire de la section × g']),
+          num('Poids linéique', pl, 'N·m⁻¹', { pieges: [[m, 'masse donnée au lieu du poids (× g oublié)'], [pl * L, 'longueur multipliée (donnée inutile)']] })],
+        corr: redac({ cherche: 'le poids linéique (poids d’UN mètre de linteau)', formule: 'poids linéique = ρ × S × g (S : aire de la section)',
+          unites: `${d(b)} cm = ${d(b / 100)} m et ${d(h)} cm = ${d(h / 100)} m → S en m² ; kg·m⁻³ × m² × m·s⁻² = N·m⁻¹`,
+          an: `S = ${d(b / 100)} × ${d(h / 100)} = ${d((b * h) / 10000)} m² ; poids linéique = 2 500 × ${d((b * h) / 10000)} × 10`, resultat: `poids linéique = ${f(pl)} N·m⁻¹`, idee: IDEE_G }),
+        inutiles: `la longueur du linteau` };
     }),
   ],
   C3: [
-    V('C3-dalle', (r) => {
+    V('C3-dalle', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([16, 18, 20, 22]), L = r.pick([4, 5, 6]), l = r.pick([3, 3.5, 4]);
       const m = 2500 * (e / 100);
       return { enonce: `Une dalle en béton armé de ${d(L)} m × ${d(l)} m a une épaisseur de ${d(e)} cm. ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse surfacique de la dalle, puis son poids surfacique.`,
         schema: K.prisme({ lx: 190, ly: 22, lz: 170, tx: d(L) + ' m', ty: d(e) + ' cm', tz: d(l) + ' m', titre: 'Dalle béton armé' }),
         fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`On cherche la masse d’UN m² de dalle : 1 × 1 × ${d(e / 100)} = ${d(e / 100)} m³.`, `Masse surfacique = 2 500 × ${d(e / 100)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        corr: corrSurf({ m, unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kg·m⁻³ × m = kg·m⁻²`, an: `masse surfacique = 2 500 × ${d(e / 100)}`, poids: `${f(m * 10)} N·m⁻²`, idee: IDEE_G }),
         inutiles: `la longueur et la largeur de la dalle` };
     }),
-    V('C3-tole', (r) => {
+    V('C3-tole', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([8, 10, 12, 15, 18]), L = r.pick([6, 8]), l = r.pick([150, 200, 250]);
       const m = 7850 * (e / 1000);
       return { enonce: `Une plaque d’acier de L = ${d(L)} m, l = ${d(l)} cm et e = ${d(e)} mm sert de plancher de passerelle. ρ acier = 7 850 kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse surfacique de la plaque, puis son poids surfacique.`,
         schema: K.prisme({ lx: 200, ly: 14, lz: 160, tx: 'L = ' + d(L) + ' m', ty: 'e = ' + d(e) + ' mm', tz: 'l = ' + d(l) + ' cm', titre: 'Plaque acier', fill: '#9fb0bd' }),
         fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Pour 1 m² : volume = 1 × 1 × ${d(e / 1000)} m³.`, `Masse surfacique = 7 850 × ${d(e / 1000)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        corr: corrSurf({ m, unites: `e = ${d(e)} mm = ${d(e / 1000)} m ; kg·m⁻³ × m = kg·m⁻²`, an: `masse surfacique = 7 850 × ${d(e / 1000)}`, poids: `${f(m * 10)} N·m⁻²`,
+          idee: '« e = 10 mm, je calcule 7 850 × 10. » Non : l’épaisseur doit être en m (10 mm = 0,01 m) pour obtenir des kg·m⁻².' }),
         inutiles: `L et l` };
     }),
-    V('C3-mur', (r) => {
+    V('C3-mur', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([20, 25, 30]), rho = r.pick([450, 500, 600]), H = r.pick([2.5, 2.7]), L = r.pick([6, 8]);
       const m = rho * (e / 100);
       return { enonce: `Un mur en béton cellulaire de ${d(L)} m de long, ${d(H)} m de haut et ${d(e)} cm d’épaisseur. ρ = ${d(rho)} kg·m⁻³ ; g = 10 m·s⁻².<br>Calcule la masse surfacique du mur (par m² de mur), puis son poids surfacique.`,
         schema: K.prisme({ lx: 40, ly: 130, lz: 230, tx: d(e) + ' cm', ty: d(H) + ' m', tz: d(L) + ' m', titre: 'Mur en béton cellulaire', fill: '#e6e1d3' }),
         fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Pour 1 m² de mur : volume = 1 × 1 × ${d(e / 100)} m³.`, `Masse surfacique = ${d(rho)} × ${d(e / 100)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        corr: corrSurf({ m, unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kg·m⁻³ × m = kg·m⁻²`, an: `masse surfacique = ${d(rho)} × ${d(e / 100)}`, poids: `${f(m * 10)} N·m⁻²`, idee: IDEE_G }),
         inutiles: `la longueur et la hauteur du mur` };
     }),
-    V('C3-carrelage', (r) => {
+    V('C3-carrelage', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([8, 10, 12, 15]), L = r.pick([4, 5]), l = r.pick([3, 3.5]);
       const m = 2300 * (e / 1000);
       return { enonce: `Une cuisine de ${d(L)} m × ${d(l)} m est carrelée avec des carreaux de ${d(e)} mm d’épaisseur (ρ = 2 300 kg·m⁻³). g = 10 m·s⁻².<br>Calcule la masse surfacique du carrelage, puis son poids surfacique.`,
         schema: K.prisme({ lx: 190, ly: 10, lz: 160, tx: d(L) + ' m', ty: d(e) + ' mm', tz: d(l) + ' m', titre: 'Carrelage', fill: '#e2d6c2' }),
         fields: [num('Masse surfacique', m, 'kg·m⁻²', { pieges: [[m * L * l, 'masse totale au lieu de la masse surfacique']] }), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Pour 1 m² : volume = 1 × 1 × ${d(e / 1000)} m³.`, `Masse surfacique = 2 300 × ${d(e / 1000)} = <b>${f(m)} kg·m⁻²</b> ; poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        corr: corrSurf({ m, unites: `e = ${d(e)} mm = ${d(e / 1000)} m ; kg·m⁻³ × m = kg·m⁻²`, an: `masse surfacique = 2 300 × ${d(e / 1000)}`, poids: `${f(m * 10)} N·m⁻²`,
+          idee: '« Je multiplie par la surface de la cuisine. » Non : ça donne la masse totale ; la masse surfacique est celle d’UN m².' }),
         inutiles: `les dimensions de la cuisine` };
     }),
-    V('C3-platre', (r) => {
+    V('C3-platre', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([12.5, 15, 18]), rho = r.pick([700, 750, 800]);
       const m = rho * (e / 1000);
       return { enonce: `Une plaque de plâtre de 1,20 m × 2,50 m a une épaisseur de ${d(e)} mm et une masse volumique ρ = ${d(rho)} kg·m⁻³. g = 10 m·s⁻².<br>Calcule sa masse surfacique, puis son poids surfacique.`,
         schema: K.prisme({ lx: 110, ly: 10, lz: 220, tx: '1,20 m', ty: d(e) + ' mm', tz: '2,50 m', titre: 'Plaque de plâtre', fill: '#eeeae0' }),
         fields: [num('Masse surfacique', m, 'kg·m⁻²', { pieges: [[m * 3, 'masse d’une plaque entière (1,20 × 2,50 m²)']] }), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Masse surfacique = ρ × e = ${d(rho)} × ${d(e / 1000, 4)} = <b>${f(m)} kg·m⁻²</b>.`, `Poids surfacique = ${f(m)} × 10 = <b>${f(m * 10)} N·m⁻²</b>.`],
+        corr: corrSurf({ m, unites: `e = ${d(e)} mm = ${d(e / 1000, 4)} m ; kg·m⁻³ × m = kg·m⁻²`, an: `masse surfacique = ${d(rho)} × ${d(e / 1000, 4)}`, poids: `${f(m * 10)} N·m⁻²`,
+          idee: '« Je calcule la masse de la plaque entière. » Non : la masse surfacique est celle d’UN m², pas de la plaque de 3 m².' }),
         inutiles: `les dimensions de la plaque` };
     }),
-    V('C3-isolant', (r) => {
+    V('C3-isolant', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([10, 14, 16, 20]), rho = r.pick([45, 50, 55]);
       const m = rho * (e / 100);
       return { enonce: `Des combles sont isolés avec ${d(e)} cm de laine de bois (ρ = ${d(rho)} kg·m⁻³ ; λ = 0,038 W·m⁻¹·K⁻¹). g = 10 m·s⁻².<br>Calcule la masse surfacique de l’isolant, puis son poids surfacique.`,
         schema: K.prisme({ lx: 190, ly: 26, lz: 160, tx: '1 m', ty: d(e) + ' cm', tz: '1 m', titre: 'Isolant (1 m²)', fill: '#e8cf8f' }),
         fields: [num('Masse surfacique', m, 'kg·m⁻²'), num('Poids surfacique', m * 10, 'N·m⁻²', { pieges: [[(m * 10) / 10, 'masse donnée au lieu du poids (× g oublié)']] })],
-        corr: [`Masse surfacique = ρ × e = ${d(rho)} × ${d(e / 100)} = <b>${f(m)} kg·m⁻²</b>.`, `Poids surfacique = <b>${f(m * 10)} N·m⁻²</b>.`],
+        corr: corrSurf({ m, unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kg·m⁻³ × m = kg·m⁻²`, an: `masse surfacique = ${d(rho)} × ${d(e / 100)}`, poids: `${f(m * 10)} N·m⁻²`, idee: IDEE_G }),
         inutiles: `la conductivité thermique λ` };
+    }),
+    V('C3-dallage-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const e = r.pick([12, 13, 15]), L = r.pick([5, 6]), l = r.pick([3, 3.5]);
+      const m = 2500 * (e / 100), ps = m * 10;
+      return { enonce: `Le dallage d’un garage de ${d(L)} m × ${d(l)} m est coulé en béton armé sur ${d(e)} cm d’épaisseur. ρ = 2 500 kg·m⁻³ ; g = 10 m·s⁻².<br>Choisis d’abord la bonne relation, puis calcule le poids surfacique du dallage.`,
+        schema: K.prisme({ lx: 190, ly: 18, lz: 160, tx: d(L) + ' m', ty: 'e = ' + d(e) + ' cm', tz: d(l) + ' m', titre: 'Dallage du garage' }),
+        fields: [qcm('Quelle relation donne le poids surfacique ?', ['poids surfacique = ρ × e × g', 'poids surfacique = ρ × e', 'poids surfacique = ρ × e × L × l × g', 'poids surfacique = ρ ÷ e × g']),
+          num('Poids surfacique', ps, 'N·m⁻²', { pieges: [[m, 'masse donnée au lieu du poids (× g oublié)'], [ps * L * l, 'surface du garage multipliée (donnée inutile)']] })],
+        corr: redac({ cherche: 'le poids surfacique (poids d’UN m² de dallage)', formule: 'poids surfacique = ρ × e × g (e : épaisseur)',
+          unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kg·m⁻³ × m × m·s⁻² = N·m⁻²`, an: `poids surfacique = 2 500 × ${d(e / 100)} × 10`, resultat: `poids surfacique = ${f(ps)} N·m⁻²`, idee: IDEE_G }),
+        inutiles: `les dimensions du garage` };
     }),
   ],
   C4: [
-    V('C4-poutre-total', (r) => {
+    V('C4-poutre-total', (r) => { // à relire (04/12/2026) : correction rédigée
       const b = r.pick([20, 25, 30]), h = r.pick([40, 50, 60]), L = r.pick([4, 5, 6, 7]);
       const pl = 25 * (b / 100) * (h / 100), P = pl * L;
       return { enonce: `Une poutre en béton armé (béton C25/30) de section ${d(b)} cm × ${d(h)} cm a une portée de ${d(L)} m. Poids volumique du béton armé : 25 kN·m⁻³.<br>Calcule le poids linéique de la poutre, puis son poids total.`,
         schema: K.prisme({ lx: 70, ly: 110, lz: 230, tx: d(b) + ' cm', ty: d(h) + ' cm', tz: d(L) + ' m', titre: 'Poutre béton armé' }),
         fields: [num('Poids linéique', pl, 'kN·m⁻¹'), num('Poids total', P, 'kN', { pieges: [[pl, 'poids d’un mètre seulement (× longueur oubliée)']] })],
-        corr: [`Poids linéique = poids volumique × section = 25 × ${d(b / 100)} × ${d(h / 100)} = <b>${f(pl)} kN·m⁻¹</b>.`, `Poids total = poids linéique × longueur = ${f(pl)} × ${d(L)} = <b>${f(P)} kN</b>.`],
+        corr: redac({ cherche: 'le poids linéique, puis le poids total P', formule: 'poids linéique = poids volumique × S (S : aire de la section) ; P = poids linéique × longueur',
+          unites: `${d(b)} cm = ${d(b / 100)} m et ${d(h)} cm = ${d(h / 100)} m ; kN·m⁻³ × m² = kN·m⁻¹`,
+          an: `poids linéique = 25 × ${d(b / 100)} × ${d(h / 100)}`, resultat: `poids linéique = ${f(pl)} kN·m⁻¹`,
+          suite: [ET('Poids total', `P = ${f(pl)} × ${d(L)} = <b>${f(P)} kN</b> (kN·m⁻¹ × m = kN)`)],
+          idee: '« Le poids linéique, c’est le poids de la poutre. » Non : c’est le poids d’UN mètre ; on multiplie par la longueur.' }),
         inutiles: `la classe du béton C25/30` };
     }),
-    V('C4-dalle-poutre', (r) => {
+    V('C4-dalle-poutre', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([16, 18, 20, 22]), ent = r.pick([3, 3.5, 4, 4.5]), L = r.pick([6, 7]);
       const G = 25 * (e / 100), q = G * ent;
       return { enonce: `Une dalle en béton armé de ${d(e)} cm (25 kN·m⁻³) porte sur des poutres parallèles espacées de ${d(ent)} m (entraxe). Portée des poutres : ${d(L)} m.<br>Calcule le poids surfacique de la dalle, puis la charge linéique qu’elle apporte à une poutre intermédiaire.`,
         schema: K.plan([L], [ent, ent], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre B' }),
         fields: [num('Poids surfacique G', G, 'kN·m⁻²'), num('Charge linéique sur la poutre', q, 'kN·m⁻¹', { pieges: [[G * ent / 2, 'demi-entraxe d’un seul côté'], [G * L, 'portée utilisée au lieu de l’entraxe']] })],
-        corr: [`G = 25 × ${d(e / 100)} = <b>${f(G)} kN·m⁻²</b>.`, `La poutre B reprend ${d(ent)}/2 de chaque côté, soit une bande de ${d(ent)} m : charge linéique = ${f(G)} × ${d(ent)} = <b>${f(q)} kN·m⁻¹</b>.`],
+        corr: redac({ cherche: 'le poids surfacique G, puis la charge linéique sur la poutre B', formule: 'G = poids volumique × e ; charge linéique = G × largeur reprise',
+          unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kN·m⁻³ × m = kN·m⁻² ; kN·m⁻² × m = kN·m⁻¹`,
+          an: `G = 25 × ${d(e / 100)}`, resultat: `G = ${f(G)} kN·m⁻²`,
+          suite: [ET('Charge', `largeur reprise : ${frac(d(ent), '2')} + ${frac(d(ent), '2')} = ${d(ent)} m ; charge linéique = ${f(G)} × ${d(ent)} = <b>${f(q)} kN·m⁻¹</b>`)],
+          idee: `« La poutre reprend ${frac('entraxe', '2')}. » Non : elle reprend la moitié de chaque côté, soit un entraxe complet.` }),
         inutiles: `la portée des poutres (pour une charge par mètre)` };
     }),
-    V('C4-mur-semelle', (r) => {
+    V('C4-mur-semelle', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([16, 18, 20]), H = r.pick([2.5, 2.7, 3]), L = r.pick([8, 10, 12]);
       const ps = 25 * (e / 100), q = ps * H;
       return { enonce: `Un mur en béton banché de ${d(e)} cm d’épaisseur, ${d(H)} m de haut et ${d(L)} m de long repose sur une semelle filante. Poids volumique : 25 kN·m⁻³.<br>Calcule le poids surfacique du mur (par m² de mur), puis la charge linéique qu’il apporte à la semelle.`,
         schema: K.prisme({ lx: 34, ly: 130, lz: 230, tx: d(e) + ' cm', ty: d(H) + ' m', tz: d(L) + ' m', titre: 'Mur en béton banché' }),
         fields: [num('Poids surfacique', ps, 'kN·m⁻²'), num('Charge linéique sur la semelle', q, 'kN·m⁻¹', { pieges: [[ps * L, 'longueur utilisée au lieu de la hauteur']] })],
-        corr: [`Poids surfacique = 25 × ${d(e / 100)} = <b>${f(ps)} kN·m⁻²</b>.`, `Sur 1 m de longueur, le mur a ${d(H)} m² de surface : charge linéique = ${f(ps)} × ${d(H)} = <b>${f(q)} kN·m⁻¹</b>.`],
+        corr: redac({ cherche: 'le poids surfacique du mur, puis la charge linéique sur la semelle', formule: 'poids surfacique = poids volumique × e ; charge linéique = poids surfacique × hauteur du mur',
+          unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kN·m⁻³ × m = kN·m⁻² ; kN·m⁻² × m = kN·m⁻¹`,
+          an: `poids surfacique = 25 × ${d(e / 100)}`, resultat: `poids surfacique = ${f(ps)} kN·m⁻²`,
+          suite: [ET('Charge', `1 m de mur a ${d(H)} m² de surface : charge linéique = ${f(ps)} × ${d(H)} = <b>${f(q)} kN·m⁻¹</b>`)],
+          idee: '« Je multiplie par la longueur du mur. » Non : pour une charge par mètre de semelle, on multiplie par la hauteur.' }),
         inutiles: `la longueur du mur` };
     }),
-    V('C4-plancher', (r) => {
+    V('C4-plancher', (r) => { // à relire (04/12/2026) : correction rédigée
       const e = r.pick([16, 18, 20]), rev = r.pick([1, 1.2, 1.5]), Sinf = r.pick([12, 15, 18, 20]);
       const G = 25 * (e / 100) + rev, F = G * Sinf;
       return { enonce: `Un plancher est fait d’une dalle béton armé de ${d(e)} cm (25 kN·m⁻³) recouverte d’une chape et d’un carrelage pesant ${d(rev)} kN·m⁻². Un poteau a une surface d’influence de ${d(Sinf)} m². Charge d’exploitation : 1,5 kN·m⁻².<br>Calcule la charge permanente surfacique G du plancher, puis la charge permanente reprise par le poteau.`,
         fields: [num('G surfacique', G, 'kN·m⁻²', { pieges: [[25 * (e / 100), 'revêtement oublié'], [G + 1.5, 'charge d’exploitation ajoutée à G']] }), num('Charge permanente sur le poteau', F, 'kN')],
-        corr: [`G = 25 × ${d(e / 100)} + ${d(rev)} = ${f(25 * e / 100)} + ${d(rev)} = <b>${f(G)} kN·m⁻²</b>.`, `Charge sur le poteau = G × surface d’influence = ${f(G)} × ${d(Sinf)} = <b>${f(F)} kN</b>.`],
+        corr: redac({ cherche: 'G surfacique, puis la charge permanente F sur le poteau', formule: 'G = poids volumique × e + revêtement ; F = G × surface d’influence',
+          unites: `e = ${d(e)} cm = ${d(e / 100)} m ; kN·m⁻² × m² = kN`,
+          an: `G = 25 × ${d(e / 100)} + ${d(rev)} = ${f(25 * e / 100)} + ${d(rev)}`, resultat: `G = ${f(G)} kN·m⁻²`,
+          suite: [ET('Charge', `F = ${f(G)} × ${d(Sinf)} = <b>${f(F)} kN</b>`)],
+          idee: '« J’ajoute les 1,5 kN·m⁻² dans G. » Non : c’est une charge d’exploitation (Q), pas une charge permanente.' }),
         inutiles: `la charge d’exploitation (on ne demande que les charges permanentes)` };
     }),
-    V('C4-ipe', (r) => {
+    V('C4-ipe', (r) => { // à relire (04/12/2026) : correction rédigée
       const [nom, ml, h] = r.pick([['IPE 200', 22.4, 200], ['IPE 240', 30.7, 240], ['IPE 300', 42.2, 300], ['IPE 160', 15.8, 160]]), L = r.pick([5, 6, 8]);
       const pl = ml * 10, P = (pl * L) / 1000;
       return { enonce: `Une poutre métallique ${nom} (hauteur ${h} mm) a une masse linéique de ${d(ml)} kg·m⁻¹ et une portée de ${d(L)} m. g = 10 m·s⁻².<br>Calcule son poids linéique, puis son poids total.`,
         fields: [num('Poids linéique', pl, 'N·m⁻¹', { pieges: [[ml, 'masse donnée au lieu du poids (× g oublié)']] }), num('Poids total', P, 'kN')],
-        corr: [`Poids linéique = masse linéique × g = ${d(ml)} × 10 = <b>${f(pl)} N·m⁻¹</b>.`, `Poids total = ${f(pl)} × ${d(L)} = ${f(pl * L)} N = <b>${f(P)} kN</b>.`],
+        corr: redac({ cherche: 'le poids linéique, puis le poids total P', formule: 'poids linéique = masse linéique × g ; P = poids linéique × longueur',
+          unites: 'kg·m⁻¹ × m·s⁻² = N·m⁻¹ ; N·m⁻¹ × m = N (1 kN = 1 000 N)',
+          an: `poids linéique = ${d(ml)} × 10`, resultat: `poids linéique = ${f(pl)} N·m⁻¹`,
+          suite: [ET('Poids total', `P = ${f(pl)} × ${d(L)} = ${f(pl * L)} N = <b>${f(P)} kN</b>`)], idee: IDEE_G }),
         inutiles: `la hauteur du profilé` };
     }),
-    V('C4-toiture', (r) => {
+    V('C4-toiture', (r) => { // à relire (04/12/2026) : correction rédigée + schéma
       const ms = r.pick([40, 45, 50]), L = r.pick([8, 10, 12]), l = r.pick([4, 5, 6]), pente = r.pick([30, 35, 40]);
       const ps = ms * 10, P = (ps * L * l) / 1000;
       return { enonce: `Un pan de toiture de ${d(L)} m × ${d(l)} m (mesurés dans la pente, inclinée à ${pente}°) est couvert de tuiles de masse surfacique ${d(ms)} kg·m⁻². g = 10 m·s⁻².<br>Calcule le poids surfacique des tuiles, puis le poids total de la couverture.`,
+        schema: toitureSchema({ titre: 'Pan de toiture (coupe)', pente: pente, l: d(l) + ' m', L: 'Longueur du pan : ' + d(L) + ' m' }),
         fields: [num('Poids surfacique', ps, 'N·m⁻²'), num('Poids total', P, 'kN', { pieges: [[(ms * L * l) / 1000, 'masse prise pour le poids (× g oublié)']] })],
-        corr: [`Poids surfacique = ${d(ms)} × 10 = <b>${f(ps)} N·m⁻²</b>.`, `Poids total = ${f(ps)} × ${d(L)} × ${d(l)} = ${f(ps * L * l)} N = <b>${f(P)} kN</b>.`],
+        corr: redac({ cherche: 'le poids surfacique des tuiles, puis le poids total P', formule: 'poids surfacique = masse surfacique × g ; P = poids surfacique × surface du pan',
+          unites: 'kg·m⁻² × m·s⁻² = N·m⁻² ; N·m⁻² × m² = N (1 kN = 1 000 N)',
+          an: `poids surfacique = ${d(ms)} × 10`, resultat: `poids surfacique = ${f(ps)} N·m⁻²`,
+          suite: [ET('Poids total', `P = ${f(ps)} × ${d(L)} × ${d(l)} = ${f(ps * L * l)} N = <b>${f(P)} kN</b>`)], idee: IDEE_G }),
         inutiles: `l’angle de la pente (les longueurs sont déjà mesurées dans la pente)` };
+    }),
+    V('C4-plancher-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const G = r.pick([5, 5.5, 6, 6.5]), ent = r.pick([3, 3.5, 4, 4.5]), L = r.pick([5, 6, 7]);
+      const ql = G * ent;
+      return { enonce: `Le plancher d’un immeuble de logements a une charge permanente surfacique G = ${d(G)} kN·m⁻² (dalle et revêtements compris). Il porte sur des poutres parallèles d’entraxe ${d(ent)} m ; portée des poutres : ${d(L)} m.<br>Choisis d’abord la bonne relation, puis calcule la charge linéique permanente apportée à la poutre B.`,
+        schema: K.plan([L], [ent, ent], { type: 'poutre', j: 1 }, { poutres: 'x', nomCible: 'poutre B' }),
+        fields: [qcm('Quelle relation donne la charge linéique sur la poutre B ?', ['charge linéique = G × entraxe', 'charge linéique = G × entraxe ÷ 2', 'charge linéique = G × portée', 'charge linéique = G ÷ entraxe']),
+          num('Charge linéique sur la poutre', ql, 'kN·m⁻¹', { pieges: [[ql / 2, 'demi-entraxe d’un seul côté'], [G * L, 'portée utilisée au lieu de l’entraxe']] })],
+        corr: redac({ cherche: 'la charge linéique permanente sur la poutre B', formule: 'charge linéique = G × largeur reprise = G × entraxe',
+          unites: 'kN·m⁻² × m = kN·m⁻¹',
+          an: `largeur reprise : ${frac(d(ent), '2')} + ${frac(d(ent), '2')} = ${d(ent)} m ; charge linéique = ${d(G)} × ${d(ent)}`, resultat: `charge linéique = ${f(ql)} kN·m⁻¹`,
+          idee: `« La poutre reprend ${frac('entraxe', '2')}. » Non : elle reprend la moitié de chaque côté, soit un entraxe complet.` }),
+        inutiles: `la portée des poutres (pour une charge par mètre)` };
     }),
   ],
   C5: [
-    V('C5-semelle-surface', (r) => {
+    V('C5-semelle-surface', (r) => { // à relire (04/12/2026) : correction rédigée
       const Gpl = r.int(40, 90, 1), Gpo = r.pick([3.9, 4.7, 5.6]), Gse = r.pick([4, 5.4, 6]), Q = r.int(10, 30, 1), q = r.pick([0.15, 0.2, 0.25, 0.3]), prof = r.pick([0.6, 0.8]);
       const G = Gpl + Gpo + Gse, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
       return { enonce: `Une semelle isolée reçoit : plancher G = ${d(Gpl)} kN ; poids du poteau G = ${d(Gpo)} kN ; poids de la semelle G = ${d(Gse)} kN ; charges d’exploitation Q = ${d(Q)} kN. Pas de neige ni de vent (S = W = 0). Contrainte admissible du sol : q = ${d(q)} MPa ; profondeur de fondation : ${d(prof)} m.<br>Calcule Nu, puis la surface minimale de la semelle.`,
         schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
-        corr: [`ΣG = ${d(Gpl)} + ${d(Gpo)} + ${d(Gse)} = ${d(G)} kN ; ΣQ = ${d(Q)} kN.`, `Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} N / ${d(q)} MPa = ${f(Nu * 1000 / q)} mm² = <b>${f(S)} m²</b>.`],
+        corr: [...corrNu(`ΣG = ${d(Gpl)} + ${d(Gpo)} + ${d(Gse)} = ${d(G)} kN ; ΣQ = ${d(Q)} kN ; `, G, Q, Nu), ...corrSemelle(Nu, q, true, IDEE_ELU)],
         inutiles: `la profondeur de fondation` };
     }),
-    V('C5-semelle-masse', (r) => {
+    V('C5-semelle-masse', (r) => { // à relire (04/12/2026) : correction rédigée
       const Gs = r.int(30, 70, 1), ms = r.pick([300, 400, 500]), Q = r.int(8, 20, 0.5), q = r.pick([0.2, 0.3, 0.5]);
       const G = Gs + ms * 10 / 1000, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
       return { enonce: `Un poteau apporte à sa semelle G = ${d(Gs)} kN de charges permanentes et Q = ${d(Q)} kN de charges d’exploitation. La semelle elle-même a une masse de ${d(ms)} kg (g = 10 m·s⁻²). S = W = 0. Sol argileux : q = ${d(q)} MPa.<br>Calcule Nu, puis la surface minimale de la semelle.`,
         schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
-        corr: [`Poids de la semelle : ${d(ms)} × 10 = ${d(ms * 10)} N = ${d(ms / 100)} kN (charge permanente).`, `ΣG = ${d(Gs)} + ${d(ms / 100)} = ${d(G)} kN ; Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Nu * 1000 / q)} mm² = <b>${f(S)} m²</b>.`],
+        corr: [...corrNu(`poids de la semelle P = m × g = ${d(ms)} × 10 = ${d(ms * 10)} N = ${d(ms / 100)} kN (charge permanente) ; ΣG = ${d(Gs)} + ${d(ms / 100)} = ${d(G)} kN ; `, G, Q, Nu),
+          ...corrSemelle(Nu, q, true, `« La semelle pèse ${d(ms)} kg, j’ajoute ${d(ms)} à G. » Non : on ajoute son poids, P = m × g = ${d(ms / 100)} kN.`)],
         inutiles: `aucune` };
     }),
-    V('C5-verif', (r) => {
+    V('C5-verif', (r) => { // à relire (04/12/2026) : correction rédigée
       let G, Q, q, a, Nu, Smin;
       do { G = r.int(40, 120, 2); Q = r.int(10, 40, 2); q = r.pick([0.2, 0.25, 0.3, 0.5]); a = r.pick([50, 60, 70, 80, 90]); Nu = 1.35 * G + 1.5 * Q; Smin = (Nu * 1000) / q; } while (Math.abs(a * 10 * a * 10 - Smin) / Smin < 0.15);
       const ok = a * 10 * a * 10 >= Smin;
       return { enonce: `Une semelle carrée de ${d(a)} cm × ${d(a)} cm reçoit ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN (S = W = 0). Contrainte admissible du sol : q = ${d(q)} MPa. Hauteur de la semelle : 40 cm.<br>Calcule Nu, puis dis si la semelle est correctement dimensionnée.`,
         schema: K.semelle({ charge: 'Nu', cote: d(a) + ' cm', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), qcm('La semelle est-elle bien dimensionnée ?', oui(ok, 'Oui : sa surface est supérieure à Nu / q', 'Non : sa surface est inférieure à Nu / q').concat(['Oui, car Nu est inférieur à q', 'On ne peut pas savoir sans la hauteur']))],
-        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `Surface nécessaire : Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Smin)} mm² ; surface réelle : ${d(a * 10)} × ${d(a * 10)} = ${d(a * a * 100)} mm².`, `<b>${ok ? 'Oui' : 'Non'}</b> : ${d(a * a * 100)} mm² ${ok ? '≥' : '<'} ${f(Smin)} mm².`],
+        corr: [...corrNu('', G, Q, Nu),
+          ...redac({ cherche: 'la surface nécessaire, puis on la compare à la surface réelle', formule: `${frac('Nu', 'S')} ≤ q`, terme: 'S', isole: `S ≥ ${frac('Nu', 'q')}`,
+            unites: `Nu = ${d(Nu)} kN = ${d(Nu * 1000)} N ; q = ${d(q)} MPa = ${d(q)} N·mm⁻² → S en mm² ; ${d(a)} cm = ${d(a * 10)} mm`,
+            an: `S ≥ ${frac(d(Nu * 1000), d(q))} = ${f(Smin)} mm² ; surface réelle : ${d(a * 10)} × ${d(a * 10)} = ${d(a * a * 100)} mm²`,
+            resultat: `${ok ? 'Oui' : 'Non'} : ${d(a * a * 100)} mm² ${ok ? '≥' : '<'} ${f(Smin)} mm²`,
+            idee: '« Nu est plus petit que q, donc ça va. » Non : on ne compare pas une force (kN) à une pression (MPa) ; on compare des surfaces (ou des pressions).' })],
         inutiles: `la hauteur de la semelle` };
     }),
-    V('C5-cote', (r) => {
+    V('C5-cote', (r) => { // à relire (04/12/2026) : correction rédigée
       const G = r.int(60, 160, 2), Q = r.int(15, 45, 1), q = r.pick([0.2, 0.25, 0.3, 0.4]), ep = r.pick([30, 40]);
       const Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q, a = Math.sqrt(S) / 10;
       return { enonce: `Un poteau transmet ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN à une semelle carrée (S = W = 0). Sol : q = ${d(q)} MPa. Épaisseur prévue de la semelle : ${d(ep)} cm.<br>Calcule Nu, puis le côté minimal a de la semelle carrée.`,
         schema: K.semelle({ charge: 'Nu', cote: 'a = ?', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Côté minimal a', a, 'cm', { menuKey: 'cote' })],
-        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(S)} mm².`, `Semelle carrée : S = a², donc a = √S = ${f(Math.sqrt(S))} mm = <b>${f(a)} cm</b> (on arrondit au-dessus).`],
+        corr: [...corrNu('', G, Q, Nu),
+          ...redac({ cherche: 'le côté minimal a de la semelle carrée', formule: `${frac('Nu', 'S')} ≤ q avec S = a²`, terme: 'a', isole: `a = √S, avec S ≥ ${frac('Nu', 'q')}`,
+            unites: `Nu = ${d(Nu)} kN = ${d(Nu * 1000)} N ; q = ${d(q)} MPa = ${d(q)} N·mm⁻² → S en mm², a en mm`,
+            an: `S ≥ ${frac(d(Nu * 1000), d(q))} = ${f(S)} mm² ; a = √${f(S)} = ${f(Math.sqrt(S))} mm`,
+            resultat: `a = ${f(a)} cm (on arrondit au-dessus)`, idee: IDEE_ELU })],
         inutiles: `l’épaisseur de la semelle` };
     }),
-    V('C5-filante', (r) => {
+    V('C5-filante', (r) => { // à relire (04/12/2026) : correction rédigée
       const G = r.int(20, 50, 1), Q = r.int(5, 15, 0.5), q = r.pick([0.15, 0.2, 0.25]), H = r.pick([2.5, 2.7]);
       const Nu = 1.35 * G + 1.5 * Q, B = (Nu * 1000) / (q * 1000); // en mm pour 1 m de long
       return { enonce: `Un mur porteur de ${d(H)} m de haut transmet à sa semelle filante, par mètre de longueur : G = ${d(G)} kN·m⁻¹ et Q = ${d(Q)} kN·m⁻¹ (S = W = 0). Sol : q = ${d(q)} MPa.<br>Calcule la charge Nu par mètre de semelle, puis la largeur minimale B de la semelle.`,
         schema: K.semelle({ charge: 'Nu (par m)', cote: 'B = ?', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Nu par mètre', Nu, 'kN·m⁻¹', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Largeur minimale B', B, 'mm', { menuKey: 'cote' })],
-        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN·m⁻¹</b> (pour 1 m de semelle).`, `Pour 1 m (1 000 mm) de semelle : S = B × 1 000 ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Nu * 1000 / q)} mm².`, `B ≥ ${f(Nu * 1000 / q)} / 1 000 = <b>${f(B)} mm</b>.`],
+        corr: [...redac({ cherche: 'la charge Nu pour 1 m de semelle', formule: ELU, an: `Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)}`, resultat: `Nu = ${f(Nu)} kN·m⁻¹` }),
+          ...redac({ cherche: 'la largeur minimale B', formule: `${frac('Nu', 'S')} ≤ q avec S = B × 1 000 mm (1 m de semelle)`, terme: 'B', isole: `B ≥ ${frac('Nu', 'q × 1 000')}`,
+            unites: `Nu = ${d(Nu * 1000)} N pour 1 m ; q = ${d(q)} MPa = ${d(q)} N·mm⁻² → B en mm`,
+            an: `B ≥ ${frac(d(Nu * 1000), d(q) + ' × 1 000')}`, resultat: `B ≥ ${f(B)} mm`, idee: IDEE_ELU })],
         inutiles: `la hauteur du mur` };
     }),
-    V('C5-pression', (r) => {
+    V('C5-pression', (r) => { // à relire (04/12/2026) : correction rédigée
       let G, Q, a, b, q, Nu, p;
       do { G = r.int(40, 120, 2); Q = r.int(10, 30, 1); [a, b] = r.pick([[60, 80], [70, 70], [80, 100], [90, 90]]); q = r.pick([0.2, 0.3, 0.4]); Nu = 1.35 * G + 1.5 * Q; p = (Nu * 1000) / (a * 10 * b * 10); } while (Math.abs(p - q) / q < 0.15);
       return { enonce: `Une semelle de ${d(a)} cm × ${d(b)} cm reçoit ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN (S = W = 0). Sol : q = ${d(q)} MPa.<br>Calcule la pression exercée par la semelle sur le sol (Nu / S), puis compare-la à q.`,
         schema: K.semelle({ charge: 'Nu', cote: d(a) + ' × ' + d(b) + ' cm', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Pression Nu / S', p, 'MPa'), qcm('Le sol tient-il ?', oui(p <= q, 'Oui : Nu / S ≤ q', 'Non : Nu / S > q').concat(['Oui, car Nu ≤ G + Q', 'Il faut connaître ρ du sol']))],
-        corr: [`Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = ${f(Nu)} kN = ${f(Nu * 1000)} N ; S = ${d(a * 10)} × ${d(b * 10)} = ${d(a * b * 100)} mm².`, `Nu / S = ${f(Nu * 1000)} / ${d(a * b * 100)} = <b>${f(p)} MPa</b>.`, `<b>${p <= q ? 'Oui' : 'Non'}</b> : ${f(p)} MPa ${p <= q ? '≤' : '>'} ${d(q)} MPa.`],
+        corr: [...corrNu('', G, Q, Nu),
+          ...redac({ cherche: 'la pression sous la semelle, à comparer à q', formule: `${frac('Nu', 'S')} ≤ q`,
+            unites: `Nu = ${d(Nu * 1000)} N ; S = ${d(a * 10)} × ${d(b * 10)} = ${d(a * b * 100)} mm² → N·mm⁻² = MPa`,
+            an: `${frac('Nu', 'S')} = ${frac(d(Nu * 1000), d(a * b * 100))} = ${f(p)} MPa`,
+            resultat: `${p <= q ? 'Oui' : 'Non'} : ${f(p)} MPa ${p <= q ? '≤' : '>'} ${d(q)} MPa`,
+            idee: '« Je garde S en cm² (ou en m²). » Non : pour obtenir des MPa, Nu en N et S en mm² (1 MPa = 1 N·mm⁻²).' })],
         inutiles: `aucune` };
     }),
-    V('C5-descente', (r) => {
+    V('C5-descente', (r) => { // à relire (04/12/2026) : correction rédigée
       const Sinf = r.pick([12, 16, 20]), g = r.pick([5, 5.5, 6]), qe = 1.5, Gpo = r.pick([4.7, 5.6]), q = r.pick([0.2, 0.25, 0.3]);
       const G = g * Sinf + Gpo, Q = qe * Sinf, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
       return { enonce: `Un poteau central a une surface d’influence de ${d(Sinf)} m². Le plancher a une charge permanente surfacique de ${d(g)} kN·m⁻² et reçoit 1,5 kN·m⁻² de charges d’exploitation. Le poteau pèse ${d(Gpo)} kN. S = W = 0. Sol : q = ${d(q)} MPa.<br>Calcule Nu en pied de poteau, puis la surface minimale de sa semelle.`,
         schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
         fields: [num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
-        corr: [`ΣG = ${d(g)} × ${d(Sinf)} + ${d(Gpo)} = ${d(G)} kN ; ΣQ = 1,5 × ${d(Sinf)} = ${d(Q)} kN.`, `Nu = 1,35 × ${d(G)} + 1,5 × ${d(Q)} = <b>${f(Nu)} kN</b>.`, `S ≥ Nu / q = ${f(Nu * 1000)} / ${d(q)} = ${f(Nu * 1000 / q)} mm² = <b>${f(S)} m²</b>.`],
+        corr: [...corrNu(`ΣG = ${d(g)} × ${d(Sinf)} + ${d(Gpo)} = ${d(G)} kN ; ΣQ = 1,5 × ${d(Sinf)} = ${d(Q)} kN ; `, G, Q, Nu), ...corrSemelle(Nu, q, true, IDEE_ELU)],
         inutiles: `aucune` };
+    }),
+    V('C5-elu-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const Gpl = r.int(50, 100, 1), Gpo = r.pick([4.7, 5.6]), Q = r.int(15, 35, 1), q = r.pick([0.2, 0.25, 0.3]), He = r.pick([2.7, 2.8]);
+      const G = Gpl + Gpo, Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
+      return { enonce: `Dans un immeuble de logements, un poteau de hauteur d’étage ${d(He)} m apporte à sa semelle : plancher G = ${d(Gpl)} kN ; poids du poteau G = ${d(Gpo)} kN ; charges d’exploitation Q = ${d(Q)} kN. Pas de neige ni de vent (S = W = 0). Sol : q = ${d(q)} MPa.<br>Choisis d’abord la bonne relation, puis calcule Nu et la surface minimale de la semelle.`,
+        schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [qcm('Quelle relation donne la charge à l’ELU ?', ['Nu = 1,35 × ΣG + 1,5 × ΣQ + S + W', 'Nu = 1,5 × ΣG + 1,35 × ΣQ + S + W', 'Nu = ΣG + ΣQ + S + W', 'Nu = 1,35 × (ΣG + ΣQ) + S + W']),
+          num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²')],
+        corr: [...corrNu(`ΣG = ${d(Gpl)} + ${d(Gpo)} = ${d(G)} kN ; ΣQ = ${d(Q)} kN ; `, G, Q, Nu), ...corrSemelle(Nu, q, true, IDEE_ELU)],
+        inutiles: `la hauteur d’étage` };
+    }),
+    V('C5-sol-n', (r) => { // à relire (04/12/2026) : nouvelle variante « choisis la bonne formule »
+      const G = r.int(40, 110, 2), Q = r.int(10, 35, 1), q = r.pick([0.2, 0.25, 0.3, 0.4]), ep = r.pick([30, 35, 40]);
+      const Nu = 1.35 * G + 1.5 * Q, S = (Nu * 1000) / q / 1e6;
+      return { enonce: `Le poteau d’un garage transmet à sa semelle isolée ΣG = ${d(G)} kN et ΣQ = ${d(Q)} kN (S = W = 0). Contrainte admissible du sol : q = ${d(q)} MPa. Épaisseur prévue de la semelle : ${d(ep)} cm.<br>Choisis d’abord la relation qui donne la surface de la semelle, puis calcule Nu et la surface minimale de la semelle.`,
+        schema: K.semelle({ charge: 'Nu', cote: 'semelle', sol: 'sol : q = ' + d(q) + ' MPa' }),
+        fields: [qcm('Quelle relation donne la surface minimale S de la semelle ?', ['S ≥ Nu ÷ q', 'S ≥ q ÷ Nu', 'S ≥ Nu × q', 'S ≥ (ΣG + ΣQ) ÷ q']),
+          num('Nu', Nu, 'kN', { pieges: [[G + Q, 'charge à l’ELS (coefficients oubliés)'], [1.5 * G + 1.35 * Q, 'coefficients 1,35 et 1,5 inversés']] }), num('Surface minimale', S, 'm²', { pieges: [[((G + Q) * 1000) / q / 1e6, 'charge à l’ELS utilisée au lieu de Nu']] })],
+        corr: [...corrNu('', G, Q, Nu), ...corrSemelle(Nu, q, true, `« Nu en kN et q en MPa, je divise directement. » Non : avec q en MPa (N·mm⁻²), Nu en N donne S en mm², à convertir ensuite en m².`)],
+        inutiles: `l’épaisseur de la semelle` };
     }),
   ],
   D1: [
@@ -1279,7 +1721,8 @@ return {
   }
   function majProgression() {
     if (!S.questions.length) return;
-    const n = S.questions.filter((_, i) => repondu(i)).length;
+    let n = 0;
+    S.questions.forEach((_, i) => { const ok = repondu(i); if (ok) n++; const c = $('q' + i); if (c) c.classList.toggle('repondue', ok && !S.envoye); });
     $('pb-txt').textContent = `${n} / ${S.questions.length}`;
     $('pb-fill').style.width = (100 * n / S.questions.length) + '%';
   }
@@ -1333,12 +1776,13 @@ return {
         if (ch.score < 1) h += `<p class="err">${ch.lignesOk < f.lignes.length ? 'Au moins une formule est fausse. ' : ''}${ch.uOk < ch.uTot ? `Unités justes : ${ch.uOk} sur ${ch.uTot}.` : ''}</p>`;
       }
     });
-    (q.corr || []).forEach((l) => { h += `<p>${l}</p>`; });
+    (q.corr || []).forEach((l) => { h += /^<span class="idee-txt">/.test(l) ? `<p class="idee">${l}</p>` : `<p>${l}</p>`; });
     if (q.inutiles) h += `<p class="inut">Données inutiles : ${q.inutiles}.</p>`;
     return h;
   }
   function afficherResultat(res, total, note, parties) {
     const entr = S.mode === 'entrainement';
+    majProgression();   // 04/12 : retire la teinte « répondu ✓ » une fois la copie envoyée
     res.forEach((c, qi) => {
       const fb = $(`q${qi}fb`);
       const etat = c.pts >= c.max ? 'ok' : c.pts > 0 ? 'mid' : 'ko';
