@@ -73,6 +73,11 @@ button{font-family:inherit;font-size:inherit;color:inherit;}
 .btn.vert{background:var(--accent);border-color:var(--accent);color:#fff;}
 .lien{background:none;border:none;color:var(--brique);text-decoration:underline;cursor:pointer;font-size:15px;padding:6px 2px;}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+#attente{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;width:min(92vw,440px);box-sizing:border-box;padding:12px 18px;border-radius:12px;background:var(--brique);color:#fff;font-size:16px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.35);}
+#attente[hidden]{display:none;}
+.tourne{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:tourne .9s linear infinite;flex:none;}
+@keyframes tourne{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.tourne{animation:none;}}
 .status{font-size:15px;color:var(--encre-2);margin-top:8px;min-height:1.2em;text-align:center;}
 .status.err{color:var(--bad);}
 ul.regles{margin:0;padding-left:20px;font-size:15px;color:var(--encre-2);} ul.regles li{margin:3px 0;}
@@ -230,7 +235,8 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
 
 <div id="quiz" hidden></div>
 <div class="actions" id="zone-envoi" hidden><button type="button" class="btn" id="b-envoi">Envoyer ma copie</button></div>
-<p class="status" id="st-envoi"></p>
+<p class="status" id="st-envoi" role="status" aria-live="polite"></p>
+<div id="attente" role="status" aria-live="polite" hidden><span class="tourne" aria-hidden="true"></span><span id="attente-txt">Traitement en cours…</span></div>
 <div class="card cle" id="resultat" hidden></div>
 
 <!-- Espace enseignant -->
@@ -253,7 +259,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v4 - 2026-12-05";
+const PAGE_VERSION = "v4.1 - 2026-12-05";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -1905,7 +1911,13 @@ return {
       const v = lireNombre(rep.v), u = K.U[rep.u];
       const ok = !isNaN(v) && !!u && u[0] === f.dim && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si);
       const nature = ok ? '' : K.natureNum(f, v, rep.u);
-      return { score: ok ? 1 : 0, nature: nature, reponse: `${rep.v || '—'} ${rep.u || ''}`.trim(), attendu: `${K.f(f.attendu)} ${f.unite}` };
+      /* 05/12/2026 : valeur et unité sont jugées séparément pour les couleurs.
+         Valeur fausse mais unité de la bonne grandeur : 0,25 (un quart du champ) au lieu de 0. */
+      const valeurOk = ok || (!isNaN(v) && ((!!u && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si)) || Math.abs(v - f.attendu) <= f.tol * Math.abs(f.attendu)));
+      const uniteDim = !!u && u[0] === f.dim;
+      const partiel = !ok && !valeurOk && uniteDim && !isNaN(v);
+      return { score: ok ? 1 : partiel ? 0.25 : 0, partiel: partiel, vCl: valeurOk ? 'juste' : 'faux', uCl: ok ? 'juste' : valeurOk ? 'faux' : uniteDim ? 'juste' : 'faux',
+        nature: nature, reponse: `${rep.v || '—'} ${rep.u || ''}`.trim(), attendu: `${K.f(f.attendu)} ${f.unite}` };
     }
     if (f.kind === 'qcm') {
       const ok = rep.v === f.bonne;
@@ -1940,7 +1952,7 @@ return {
     let h = '';
     q.fields.forEach((f, fi) => {
       const ch = c.champs[fi], m = ch.score >= 1 ? '<span class="ok-mark">✓</span>' : '<span class="ko-mark">✗</span>';
-      const tienne = ch.score >= 1 ? '' : `<br><span class="err">Ta réponse : ${esc(ch.reponse)}${ch.nature ? ' — ' + esc(ch.nature) : ''}</span>`;
+      const tienne = ch.score >= 1 ? '' : `<br><span class="err">Ta réponse : ${esc(ch.reponse)}${ch.nature ? ' — ' + esc(ch.nature) : ''}${ch.partiel ? ' (unité juste : un quart du point)' : ''}</span>`;
       if (f.kind === 'num') h += `<p>${m} ${esc(f.label)} = <b>${K.f(f.attendu)} ${f.unite}</b>${tienne}</p>`;
       if (f.kind === 'qcm') h += `<p>${m} ${esc(f.label)} → <b>${esc(f.bonne)}</b>${tienne}</p>`;
       if (f.kind === 'formule') {
@@ -1957,7 +1969,7 @@ return {
     document.querySelectorAll('#quiz .rempli').forEach((el) => el.classList.remove('rempli'));
     res.forEach((c, qi) => c.it.q.fields.forEach((f, fi) => {
       const ch = c.champs[fi], id = `q${qi}f${fi}`, cl = ch.score >= 1 ? 'juste' : 'faux';
-      if (f.kind === 'num') [$(id + 'v'), $(id + 'u')].forEach((el) => el && el.classList.add(cl));
+      if (f.kind === 'num') { $(id + 'v').classList.add(ch.vCl); $(id + 'u').classList.add(ch.uCl); }
       if (f.kind === 'qcm') document.querySelectorAll(`input[name="${id}"]`).forEach((r) => {
         if (r.checked) r.closest('label').classList.add(cl);
         else if (r.value === f.bonne) r.closest('label').classList.add('attendu');   // bonne réponse montrée en vert pointillé
@@ -2021,13 +2033,33 @@ return {
         erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: x.reponse, attendu: x.attendu })).filter((x) => x.nature) })),
       dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
     if (S.apercu) { S.envoye = true; afficherResultat(res, total, note, parties); return; }
-    $('b-envoi').disabled = true; $('st-envoi').className = 'status'; $('st-envoi').textContent = 'Envoi en cours…';
+    const libelle = S.mode === 'entrainement' ? 'Corriger mon entraînement' : 'Envoyer ma copie';
+    const attente = (txt) => { $('attente-txt').textContent = txt; $('attente').hidden = !txt; };
+    $('b-envoi').disabled = true; $('b-envoi').textContent = S.mode === 'entrainement' ? 'Correction en cours…' : 'Envoi en cours…';
+    $('st-envoi').className = 'status';
+    if (S.mode === 'entrainement') {
+      /* 05/12/2026 : la correction s'affiche tout de suite ; l'enregistrement se fait ensuite, en arrière-plan */
+      S.envoye = true; afficherResultat(res, total, note, parties);
+      $('st-envoi').textContent = 'Enregistrement de ton entraînement…';
+      const enreg = (n) => appel(payload).then((d) => {
+        if (d && d.ok) $('st-envoi').textContent = 'Entraînement enregistré ✓';
+        else $('st-envoi').textContent = 'Ta correction est valable, mais cet entraînement n’a pas pu être enregistré.';
+      }).catch(() => {
+        if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => enreg(n + 1));
+        $('st-envoi').className = 'status err'; $('st-envoi').textContent = 'Ta correction est valable, mais cet entraînement n’a pas pu être enregistré (réseau).';
+      });
+      enreg(0); return;
+    }
+    attente('Envoi de ta copie en cours… ne ferme pas la page (jusqu’à 10 secondes).');
+    $('st-envoi').textContent = 'Envoi en cours…';
     const tenter = (n) => appel(payload).then((d) => {
+      attente('');
       if (d && d.ok) { S.envoye = true; $('st-envoi').textContent = ''; afficherResultat(res, total, note, parties); }
-      else { $('b-envoi').disabled = false; $('st-envoi').className = 'status err'; $('st-envoi').textContent = (d && d.msg) || 'Envoi refusé. Réessaie.'; }
+      else { $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err'; $('st-envoi').textContent = (d && d.msg) || 'Envoi refusé. Réessaie.'; }
     }).catch(() => {
       if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => tenter(n + 1));
-      $('b-envoi').disabled = false; $('st-envoi').className = 'status err';
+      attente('');
+      $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err';
       $('st-envoi').textContent = 'Connexion impossible : vérifie ton réseau puis appuie de nouveau sur « Envoyer » (tes réponses sont toujours là).';
     });
     tenter(0);
@@ -2164,7 +2196,7 @@ return {
   if (RELIEE && j && el) { try { ouvrirSession({ jeton: j, eleve: JSON.parse(el) }); } catch (e) { /* on redemande */ } }
   if (FICHIER_LOCAL && RELIEE) { $('st-connexion').className = 'status err'; $('st-connexion').textContent = 'Page ouverte comme fichier téléchargé : certains navigateurs (iPhone, Brave) bloquent alors la connexion. Ouvre le LIEN donné par ton professeur.'; }
 
-  window.__seq3 = { S: S, corrigerTout: corrigerTout, demarrer: demarrer, BANQUE_ENTR: BANQUE_ENTR };
+  window.__seq3 = { K: K, S: S, corrigerTout: corrigerTout, demarrer: demarrer, BANQUE_ENTR: BANQUE_ENTR };
 })();
 </script>
 </body>
