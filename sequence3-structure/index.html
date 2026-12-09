@@ -234,9 +234,9 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
     <div class="actions"><button type="button" class="btn" id="b-entr">Commencer un entraînement</button></div>
   </div>
   <div id="p-eval" hidden>
-    <p>Évaluation notée, une seule copie. Elle ne s’ouvre qu’avec le <b>code du jour</b> donné par ton professeur.</p>
+    <p>Évaluation notée, une seule copie. Elle ne s’ouvre qu’avec le <b>code du jour</b> donné par ton professeur : 4 chiffres et 2 lettres, le même que pour le jeu.</p>
     <label class="lab" for="c-jour">Code du jour</label>
-    <input type="text" id="c-jour" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;width:210px;">
+    <input type="text" id="c-jour" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. 4821KR" style="text-transform:uppercase;width:210px;">
     <div class="actions"><button type="button" class="btn" id="b-eval">Ouvrir l’évaluation</button></div>
   </div>
   <p class="status" id="st-mode"></p>
@@ -278,7 +278,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v5 - 2026-12-09";
+const PAGE_VERSION = "v6 - 2026-12-09";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
