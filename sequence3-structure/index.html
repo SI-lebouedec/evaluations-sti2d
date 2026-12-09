@@ -164,6 +164,16 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
 .card,.q-enonce,.corr,.formule .titre{user-select:none;-webkit-user-select:none;}
 [hidden]{display:none !important;}
 @media (max-width:520px){ .ligne-rep input[type=text]{width:140px;} .actions .btn{width:100%;} body{font-size:16px;} }
+/* 09/12/2026 (v5) : filigrane, alerte de sortie, confirmation d'envoi, version, impression bloquée */
+#filigrane{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.07;color:var(--encre);font-size:26px;font-weight:700;user-select:none;}
+#filigrane span{padding:34px 40px;white-space:nowrap;}
+#alerte-sortie{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--warn-bg);color:var(--warn);border-bottom:3px solid var(--warn);padding:12px 16px;font-size:17px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25);}
+#retour-sortie{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;width:min(92vw,460px);box-sizing:border-box;background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+#confirm-envoi{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
+#confirm-envoi .boite{background:var(--carte);color:var(--encre);border-radius:14px;max-width:460px;width:100%;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:17px;line-height:1.45;}
+#confirm-envoi .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.version-page{font-size:12px;color:var(--encre-2);text-align:center;margin:18px 0 8px;}
+@media print{ body *{visibility:hidden !important;} body::after{content:"Impression désactivée pour cette évaluation.";visibility:visible;display:block;font:20px Arial;padding:40px;} }
 </style>
 </head>
 <body>
@@ -238,6 +248,14 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
 <p class="status" id="st-envoi" role="status" aria-live="polite"></p>
 <div id="attente" role="status" aria-live="polite" hidden><span class="tourne" aria-hidden="true"></span><span id="attente-txt">Traitement en cours…</span></div>
 <div class="card cle" id="resultat" hidden></div>
+<div id="filigrane" aria-hidden="true" hidden></div>
+<div id="alerte-sortie" role="alert" hidden>⚠ Attention : si tu quittes cette page, ta sortie est enregistrée et transmise à ton professeur.</div>
+<div id="retour-sortie" role="alert" hidden></div>
+<div id="confirm-envoi" role="dialog" aria-modal="true" aria-labelledby="ce-titre" hidden><div class="boite">
+  <p id="ce-titre"><b>As-tu bien terminé ton devoir ?</b></p>
+  <p id="ce-texte"></p>
+  <div class="actions"><button type="button" class="btn" id="ce-oui">Oui, j’ai fini : j’envoie ma copie</button><button type="button" class="btn sec" id="ce-non">Non, je continue</button></div>
+</div></div>
 
 <!-- Espace enseignant -->
 <div class="card plat" id="carte-ens-lien"><button type="button" class="lien" id="b-ens">Espace enseignant</button></div>
@@ -252,6 +270,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
   <div id="ens-tb" hidden></div>
 </div>
 
+<p class="version-page" id="version-page"></p>
 </main>
 
 <script>
@@ -259,7 +278,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v4.1 - 2026-12-05";
+const PAGE_VERSION = "v5 - 2026-12-09";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -1740,7 +1759,22 @@ return {
   document.addEventListener('contextmenu', (e) => e.preventDefault());
   let sorties = 0, horsMs = 0, horsDebut = null;
   const sortir = () => { if (S.questions.length && !S.envoye && !horsDebut) { horsDebut = Date.now(); sorties++; } };
-  const revenir = () => { if (horsDebut) { horsMs += Date.now() - horsDebut; horsDebut = null; } };
+  const enEval = () => S.mode === 'evaluation' && S.questions.length && !S.envoye;
+  let minuteRetour = null;
+  const montrerRetour = (txt) => { const r = $('retour-sortie'); r.textContent = txt; r.hidden = false; clearTimeout(minuteRetour); minuteRetour = setTimeout(() => { r.hidden = true; }, 6000); };
+  const revenir = () => {
+    if (horsDebut) {
+      const d = Date.now() - horsDebut; horsMs += d; horsDebut = null;
+      if (enEval()) montrerRetour(`Sortie n° ${sorties} enregistrée (${Math.max(1, Math.round(d / 1000))} s hors de la page) et transmise à ton professeur.`);
+    }
+  };
+  /* 09/12 : alerte visuelle quand la souris quitte la page (ordinateur) */
+  document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 5 && enEval()) $('alerte-sortie').hidden = false; });
+  document.addEventListener('mouseover', () => { $('alerte-sortie').hidden = true; });
+  /* 09/12 : la touche « Impr. écran » est comptée comme une sortie (ordinateur ; impossible à bloquer depuis une page web) */
+  document.addEventListener('keyup', (e) => { if (e.key === 'PrintScreen' && enEval()) { sorties++; try { navigator.clipboard.writeText(''); } catch (x) {} montrerRetour(`Capture d’écran repérée : comptée comme sortie n° ${sorties} et transmise à ton professeur.`); } });
+  /* 09/12 : impression (Ctrl+P) : page vide, comptée comme une sortie */
+  window.addEventListener('beforeprint', () => { if (enEval()) sorties++; });
   document.addEventListener('visibilitychange', () => (document.hidden ? sortir() : revenir()));
   window.addEventListener('blur', sortir); window.addEventListener('focus', revenir);
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && S.questions.length) e.preventDefault(); });
@@ -2014,7 +2048,17 @@ return {
   function envoyer() {
     // 05/12/2026 : il faut avoir tout complété avant de voir les réponses (demande de l'enseignant)
     const manquantes = ordreAffichage().filter((i) => !repondu(i));
-    if (manquantes.length) {
+    /* 09/12/2026 : le jour de l'évaluation, la copie peut partir inachevée, après confirmation (l'entraînement reste complet) */
+    if (S.mode === 'evaluation' && !S.confirme) {
+      const n = manquantes.length, tot = ordreAffichage().length;
+      $('ce-texte').textContent = n
+        ? `Tu as répondu à ${tot - n} question${tot - n > 1 ? 's' : ''} sur ${tot}. Il en reste ${n} sans réponse (n° ${manquantes.map((i) => S.num[i]).join(', ')}) : elle${n > 1 ? 's compteront' : ' comptera'} 0. Une fois envoyée, ta copie ne peut plus être modifiée.`
+        : 'Tu as répondu à toutes les questions. As-tu bien relu ? Une fois envoyée, ta copie ne peut plus être modifiée.';
+      $('confirm-envoi').hidden = false; $('ce-non').focus();
+      return;
+    }
+    S.confirme = false;
+    if (S.mode !== 'evaluation' && manquantes.length) {
       $('st-envoi').textContent = `Il reste ${manquantes.length} question${manquantes.length > 1 ? 's' : ''} à compléter (n° ${manquantes.map((i) => S.num[i]).join(', ')}). Toutes les cases doivent être remplies avant l’envoi. Les valeurs s’écrivent avec des chiffres seulement (par exemple 12,5), l’unité se choisit dans le menu.`;
       $('q' + manquantes[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
@@ -2067,7 +2111,10 @@ return {
 
   /* ---------- démarrage d'un sujet ---------- */
   function demarrer(mode, banque) {
-    S.mode = mode; S.envoye = false; sorties = 0; horsMs = 0; horsDebut = null;
+    S.mode = mode; S.envoye = false; S.confirme = false; sorties = 0; horsMs = 0; horsDebut = null;
+    const nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
+    $('filigrane').innerHTML = mode === 'evaluation' ? Array.from({ length: 40 }, () => '<span>' + esc(nom) + '</span>').join('') : '';
+    $('filigrane').hidden = mode !== 'evaluation';
     S.questions = tirer(banque, mode);
     $('resultat').hidden = true; $('carte-mode').hidden = true; $('carte-connexion').hidden = true; $('rules').hidden = mode === 'entrainement';
     $('carte-ens-lien').hidden = true; $('carte-ens').hidden = true;
@@ -2078,6 +2125,11 @@ return {
     S.debut = Date.now();
     journal(mode === 'entrainement' ? 'Début d’entraînement' : 'Début d’évaluation', S.questions.map((x) => x.variante).join(' '));
   }
+
+  /* 09/12 : boîte de confirmation de l'envoi */
+  $('ce-oui').addEventListener('click', () => { $('confirm-envoi').hidden = true; S.confirme = true; envoyer(); });
+  $('ce-non').addEventListener('click', () => { $('confirm-envoi').hidden = true; });
+  $('version-page').textContent = 'Version de la page : ' + PAGE_VERSION;
 
   /* ---------- connexion élève ---------- */
   function ouvrirSession(d) {
