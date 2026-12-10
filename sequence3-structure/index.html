@@ -165,8 +165,11 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
 [hidden]{display:none !important;}
 @media (max-width:520px){ .ligne-rep input[type=text]{width:140px;} .actions .btn{width:100%;} body{font-size:16px;} }
 /* 09/12/2026 (v5) : filigrane, alerte de sortie, confirmation d'envoi, version, impression bloquée */
-#filigrane{position:fixed;inset:0;z-index:40;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.07;color:var(--encre);font-size:26px;font-weight:700;user-select:none;}
+#filigrane{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.1;color:var(--encre);font-size:26px;font-weight:700;user-select:none;}
 #filigrane span{padding:34px 40px;white-space:nowrap;}
+/* 10/12/2026 (v8) : le filigrane reste sur le fond de page, derrière les cartes : il ne couvre jamais le texte lu par l'élève */
+header.top,main.wrap{position:relative;z-index:1;}
+.btn-pdf{margin-top:10px;}
 #alerte-sortie{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--warn-bg);color:var(--warn);border-bottom:3px solid var(--warn);padding:12px 16px;font-size:17px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25);}
 #retour-sortie{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;width:min(92vw,460px);box-sizing:border-box;background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3);}
 #confirm-envoi{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
@@ -278,7 +281,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v7 - 2026-12-10";
+const PAGE_VERSION = "v8 - 2026-12-10";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -2029,6 +2032,43 @@ return {
       }
     }));
   }
+
+  /* ---------- PDF de la copie (10/12/2026) : généré dans le navigateur, uniquement après l'envoi ---------- */
+  function pdfT(x) { return String(x == null ? '' : x).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—−‑]/g, '-').replace(/→/g, '->').replace(/[·•]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/⁻/g, '-').replace(/[⁰⁴-⁹]/g, (c) => c === '⁰' ? '0' : String(c.charCodeAt(0) - 0x2070)).replace(/σ/g, 'sigma').replace(/ε/g, 'epsilon').replace(/Δ/g, 'Delta').replace(/ | /g, ' ').replace(/[^\x09\x0A\x0D\x20-\x7E¡-ÿ]/g, ''); }
+  function chargerPdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('chargement')); document.head.appendChild(sc); });
+  }
+  function pdfCopie(res, total, note, parties) {
+    const st = $('st-pdf'); st.textContent = 'Préparation du PDF…';
+    chargerPdf().then(() => {
+      const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 16; let y = 0;
+      const besoin = (hh) => { if (y + hh > 285) { doc.addPage(); y = 18; } };
+      const ligne = (t, size, gras, col, ind) => { doc.setFont('helvetica', gras ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, col || [30, 30, 30]);
+        doc.splitTextToSize(pdfT(t), W - 2 * M - (ind || 0)).forEach((p) => { besoin(size * 0.45); doc.text(p, M + (ind || 0), y); y += size * 0.42 + 1.2; }); };
+      const brut = (h) => String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\n{2,}/g, '\n').trim();
+      const entr = S.mode === 'entrainement', nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
+      doc.setFillColor(176, 74, 43); doc.rect(0, 0, W, 12, 'F'); y = 21;
+      ligne((entr ? 'Entraînement' : 'Évaluation intermédiaire') + ' - Séquence 3 : structure', 16, true);
+      ligne(nom + (S.eleve && S.eleve.classe ? ' - ' + S.eleve.classe : '') + ' - ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), 10, false, [90, 90, 90]);
+      y += 2; ligne('Note : ' + v2(note) + ' / 20   (' + v2(total) + ' points sur ' + v2(TOTAL_BAREME) + ')', 14, true, [176, 74, 43]);
+      ligne(Object.keys(PARTIES).map((p) => ORDRE_PARTIES.indexOf(p) + 1 + ' ' + PARTIES[p] + ' : ' + v2(parties[p].pts) + ' / ' + v2(parties[p].max)).join('   |   '), 9, false); y += 3;
+      res.map((c, i) => [c, i]).sort((a, b) => S.num[a[1]] - S.num[b[1]]).forEach(([c, qi]) => {
+        besoin(16); doc.setDrawColor(200, 200, 200); doc.line(M, y - 2, W - M, y - 2);
+        const etat = c.pts >= c.max ? 'juste' : c.pts > 0 ? 'en partie juste' : 'faux', col = c.pts >= c.max ? [30, 120, 60] : c.pts > 0 ? [170, 110, 0] : [180, 40, 30];
+        ligne('Question ' + S.num[qi] + ' - ' + c.it.slot.titre + ' : ' + v2(c.pts) + ' / ' + v2(c.max) + ' (' + etat + ')', 11, true, col);
+        const en = document.querySelector('#q' + qi + ' .q-enonce'); if (en) ligne(brut(en.innerHTML), 9, false, [70, 70, 70], 3);
+        c.champs.forEach((x, fi) => { const f = c.it.q.fields[fi]; ligne((x.score >= 1 ? '[juste] ' : '[faux] ') + (f.label || 'Formules') + ' : ta réponse = ' + x.reponse + (x.score >= 1 ? '' : '   |   attendu = ' + x.attendu + (x.nature ? '   (' + x.nature + ')' : '')), 9, false, x.score >= 1 ? [30, 120, 60] : [180, 40, 30], 3); });
+        if (c.pts < c.max) ligne('Correction : ' + brut(htmlCorrection(c)), 8.5, false, [90, 90, 90], 3);
+        y += 1.5;
+      });
+      doc.setFontSize(8); doc.setTextColor(130, 130, 130); doc.text('Copie générée par la page d’évaluation - ' + PAGE_VERSION, M, 291);
+      const nomf = ('copie-' + (entr ? 'entrainement' : 'evaluation') + '-' + nom).replace(/[^A-Za-z0-9À-ÿ]+/g, '-') + '.pdf';
+      const url = URL.createObjectURL(doc.output('blob')), a = document.createElement('a'); a.href = url; a.download = nomf; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000); st.textContent = 'PDF téléchargé : ' + nomf;
+    }).catch(() => { st.textContent = 'Le PDF n’a pas pu être créé (réseau ?). Réessaie dans un instant.'; });
+  }
+
   function afficherResultat(res, total, note, parties) {
     const entr = S.mode === 'entrainement';
     majProgression();   // 04/12 : retire la teinte « répondu ✓ » une fois la copie envoyée
@@ -2052,9 +2092,11 @@ return {
       <p class="muted">${v2(total)} points sur ${v2(TOTAL_BAREME)}, ramenés sur 20</p>
       <div class="parts">${Object.keys(PARTIES).map((p) => `<div><span>${ORDRE_PARTIES.indexOf(p) + 1} · ${esc(PARTIES[p])}</span><b>${v2(parties[p].pts)} / ${v2(parties[p].max)}</b></div>`).join('')}</div>
       <p>${nbErr ? `La correction est affichée sous les ${nbErr} question${nbErr > 1 ? 's' : ''} où il y a une erreur.` : 'Aucune erreur, bravo !'} ${entr ? '' : 'Ta copie est enregistrée.'}</p>
-      ${entr ? '<div class="actions"><button type="button" class="btn" id="b-refaire">Nouvel entraînement (autres situations)</button></div>' : ''}</div>
+      ${entr ? '<div class="actions"><button type="button" class="btn" id="b-refaire">Nouvel entraînement (autres situations)</button></div>' : ''}
+      <div class="actions"><button type="button" class="btn" id="b-pdf">Télécharger ma copie en PDF</button></div><p class="muted" id="st-pdf"></p></div>
       <div class="scroll"><table class="tb">${lignes}</table></div>`;
     $('resultat').hidden = false; $('zone-envoi').hidden = true;
+    $('b-pdf').addEventListener('click', () => pdfCopie(res, total, note, parties));
     if (entr) $('b-refaire').addEventListener('click', () => { window.scrollTo(0, 0); demarrer('entrainement', BANQUE_ENTR); });
     $('resultat').scrollIntoView({ behavior: 'smooth' });
   }
