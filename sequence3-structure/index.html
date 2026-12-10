@@ -278,7 +278,7 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v6 - 2026-12-09";
+const PAGE_VERSION = "v7 - 2026-12-10";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -1898,8 +1898,23 @@ return {
       return rep.every((ligne) => ligne.every((t) => (t.v === null || t.v !== '') && (t.u === null || t.u !== '')));
     });
   }
+  /* 10/12/2026 : progression en direct (évaluation notée seulement) : questions répondues et points sur ces questions,
+     envoyés au plus toutes les 5 s. Le professeur les voit dans son tableau de bord ; l'élève ne voit rien. */
+  let progT = null, progDernier = '';
+  function envoyerProgression() {
+    progT = null;
+    if (S.mode !== 'evaluation' || S.envoye || S.apercu || !RELIEE || !S.jeton || !S.questions.length) return;
+    let nq = 0, pts = 0, max = 0;
+    corrigerTout().forEach((c, qi) => { if (repondu(qi)) { nq++; pts += c.pts; max += c.max; } });
+    const cle = nq + '|' + pts + '|' + sorties;
+    if (cle === progDernier) return;
+    progDernier = cle;
+    appel({ action: 'progression', jeton: S.jeton, nq: nq, pts: pts, max: max, sorties: sorties }).catch(() => {});
+  }
+  function planifierProgression() { if (S.mode === 'evaluation' && !progT) progT = setTimeout(envoyerProgression, 5000); }
   function majProgression() {
     if (!S.questions.length) return;
+    planifierProgression();
     let n = 0;
     S.questions.forEach((_, i) => { if (repondu(i)) n++; });
     // 05/12/2026 : chaque case remplie passe en bleu (et non la question entière en vert, qui laissait croire que tout était juste)
