@@ -165,11 +165,14 @@ table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--bri
 [hidden]{display:none !important;}
 @media (max-width:520px){ .ligne-rep input[type=text]{width:140px;} .actions .btn{width:100%;} body{font-size:16px;} }
 /* 09/12/2026 (v5) : filigrane, alerte de sortie, confirmation d'envoi, version, impression bloquée */
-#filigrane{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.1;color:var(--encre);font-size:26px;font-weight:700;user-select:none;}
+#filigrane{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.4;color:#9aa4ad;font-size:26px;font-weight:700;user-select:none;}
 #filigrane span{padding:34px 40px;white-space:nowrap;}
 /* 10/12/2026 (v8) : le filigrane reste sur le fond de page, derrière les cartes : il ne couvre jamais le texte lu par l'élève */
 header.top,main.wrap{position:relative;z-index:1;}
+/* 15/12/2026 (v9) : colonne centrale pleine (fond opaque + quadrillage) : le filigrane n'apparait que sur les bords */
+main.wrap{background-color:var(--fond);background-image:linear-gradient(var(--quadrillage) 1px,transparent 1px),linear-gradient(90deg,var(--quadrillage) 1px,transparent 1px);background-size:24px 24px;min-height:70vh;box-shadow:0 0 0 1px var(--trait);padding-top:1px;padding-bottom:30px;}
 .btn-pdf{margin-top:10px;}
+#alerte-fin{position:fixed;left:0;right:0;top:0;z-index:62;background:var(--bad-bg);color:var(--bad);border-bottom:3px solid var(--bad);padding:14px 16px;font-size:18px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.3);}
 #alerte-sortie{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--warn-bg);color:var(--warn);border-bottom:3px solid var(--warn);padding:12px 16px;font-size:17px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25);}
 #retour-sortie{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;width:min(92vw,460px);box-sizing:border-box;background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3);}
 #confirm-envoi{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
@@ -180,6 +183,8 @@ header.top,main.wrap{position:relative;z-index:1;}
 </style>
 </head>
 <body>
+<div id="filigrane" aria-hidden="true" hidden></div>
+
 
 <div class="progress-bar" id="pb" hidden>
   <span id="pb-eleve"></span><span id="pb-txt">0 / 14</span>
@@ -251,7 +256,7 @@ header.top,main.wrap{position:relative;z-index:1;}
 <p class="status" id="st-envoi" role="status" aria-live="polite"></p>
 <div id="attente" role="status" aria-live="polite" hidden><span class="tourne" aria-hidden="true"></span><span id="attente-txt">Traitement en cours…</span></div>
 <div class="card cle" id="resultat" hidden></div>
-<div id="filigrane" aria-hidden="true" hidden></div>
+<div id="alerte-fin" role="alert" hidden></div>
 <div id="alerte-sortie" role="alert" hidden>⚠ Attention : si tu quittes cette page, ta sortie est enregistrée et transmise à ton professeur.</div>
 <div id="retour-sortie" role="alert" hidden></div>
 <div id="confirm-envoi" role="dialog" aria-modal="true" aria-labelledby="ce-titre" hidden><div class="boite">
@@ -281,7 +286,7 @@ header.top,main.wrap{position:relative;z-index:1;}
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyd7LnhnYNC69mKuexmsyF-TIPnASVcicXCME8ZEUiEiIELRvZGzCCY1NnVtATDFVjQWQ/exec";
-const PAGE_VERSION = "v8 - 2026-12-10";
+const PAGE_VERSION = "v9 - 2026-12-15";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -1752,7 +1757,7 @@ return {
   const $ = (id) => document.getElementById(id);
   const RELIEE = SHEET_WEBAPP_URL.indexOf('COLLE_ICI') === -1;
   const FICHIER_LOCAL = location.protocol === 'file:';
-  const r = K.rng(null);
+  const R0 = K.rng(null);
   const S = { jeton: null, eleve: null, mode: null, ticket: null, questions: [], debut: 0, envoye: false, apercu: false, ens: null };
   const v2 = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
 
@@ -1812,6 +1817,8 @@ return {
 
   /* ---------- tirage d'un sujet ---------- */
   function tirer(banque, mode) {
+    /* 15/12/2026 : en évaluation, le tirage suit la « graine » donnée par le serveur : l'élève retrouve le même sujet s'il revient */
+    const r = (mode === 'evaluation' && S.graine) ? K.rng(S.graine) : R0;
     return SLOTS.map((slot) => {
       const pot = banque[slot.id];
       let idx = Math.floor(r.rnd() * pot.length);
@@ -1904,17 +1911,60 @@ return {
   /* 10/12/2026 : progression en direct (évaluation notée seulement) : questions répondues et points sur ces questions,
      envoyés au plus toutes les 5 s. Le professeur les voit dans son tableau de bord ; l'élève ne voit rien. */
   let progT = null, progDernier = '';
-  function envoyerProgression() {
+  /* 15/12/2026 : brouillon. Toutes les réponses saisies sont envoyées avec la progression, pour que l'élève reprenne sa copie
+     s'il ferme la page, et pour que le professeur ait une copie ramassée à la fermeture de l'épreuve. */
+  function instantane() {
+    const m = {};
+    document.querySelectorAll('#quiz input[type=text], #quiz select').forEach((el) => { if (/^q\d/.test(el.id) && el.value !== '') m[el.id] = el.value; });
+    document.querySelectorAll('#quiz input[type=radio]:checked').forEach((el) => { m['@' + el.name] = el.value; });
+    return m;
+  }
+  function copieCalculee(res) {
+    const total = res.reduce((a, c) => a + c.pts, 0), note = Math.round(10 * 20 * total / TOTAL_BAREME) / 10;
+    const parties = {}; Object.keys(PARTIES).forEach((p) => { parties[p] = { pts: 0, max: 0 }; });
+    res.forEach((c) => { parties[c.it.slot.partie].pts += c.pts; parties[c.it.slot.partie].max += c.max; });
+    return { mode: 'evaluation', note: note, total: total, parties: parties,
+      questions: res.map((c) => ({ slot: c.it.slot.id, variante: c.it.variante, pts: c.pts, max: c.max,
+        detail: c.champs.map((x, i) => `${c.it.q.fields[i].label || 'formules'} : ${x.reponse} (attendu ${x.attendu})${x.nature ? ' [' + x.nature + ']' : ''}`).join(' || ').slice(0, 600),
+        erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: String(x.reponse).slice(0, 80), attendu: String(x.attendu).slice(0, 80) })).filter((x) => x.nature).slice(0, 4) })),
+      dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
+  }
+  function finEpreuve(ramassee) {
+    if (S.fin) return;
+    S.fin = true; S.envoye = true;
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });
+    $('b-envoi').disabled = true;
+    $('alerte-fin').textContent = ramassee ? 'L’épreuve est terminée : ta copie a été ramassée et enregistrée telle quelle. Elle ne peut plus être modifiée.' : 'L’épreuve est terminée : tu ne peux plus envoyer ta copie. Vois ton professeur.';
+    $('alerte-fin').hidden = false; window.scrollTo(0, 0);
+  }
+  function restaurer(txt) {
+    let o; try { o = JSON.parse(txt); } catch (e) { return; }
+    const m = o.m || {};
+    Object.keys(m).forEach((k) => {
+      if (k[0] === '@') { const rb = Array.from(document.querySelectorAll('#quiz input[type=radio]')).find((x) => x.name === k.slice(1) && x.value === m[k]); if (rb) rb.checked = true; }
+      else if (/^q\d/.test(k)) { const el = document.getElementById(k); if (el) el.value = m[k]; }
+    });
+    S.debut = Date.now() - (Number(o.t) || 0) * 1000; sorties = Number(o.s) || 0; horsMs = Number(o.h) || 0;
+    majProgression();
+    montrerRetour('Ta copie a été retrouvée : tu reprends là où tu en étais.');
+  }
+  function envoyerProgression(force) {
     progT = null;
     if (S.mode !== 'evaluation' || S.envoye || S.apercu || !RELIEE || !S.jeton || !S.questions.length) return;
+    const res = corrigerTout();
     let nq = 0, pts = 0, max = 0;
-    corrigerTout().forEach((c, qi) => { if (repondu(qi)) { nq++; pts += c.pts; max += c.max; } });
-    const cle = nq + '|' + pts + '|' + sorties;
-    if (cle === progDernier) return;
+    res.forEach((c, qi) => { if (repondu(qi)) { nq++; pts += c.pts; max += c.max; } });
+    const m = instantane(), cle = JSON.stringify(m) + '|' + sorties, change = cle !== progDernier;
+    if (!change && force !== true) return;
     progDernier = cle;
-    appel({ action: 'progression', jeton: S.jeton, nq: nq, pts: pts, max: max, sorties: sorties }).catch(() => {});
+    const corps = { action: 'progression', jeton: S.jeton, nq: nq, pts: pts, max: max, sorties: sorties };
+    if (change) { corps.brouillon = JSON.stringify({ m: m, t: Math.round((Date.now() - S.debut) / 1000), s: sorties, h: Math.round(horsMs) }); corps.copie = JSON.stringify(copieCalculee(res)); }
+    appel(corps).then((d) => { if (d && (d.rendue || d.ferme) && S.mode === 'evaluation' && !S.fin && !S.copieEnvoyee) finEpreuve(!!d.rendue); }).catch(() => {});
   }
-  function planifierProgression() { if (S.mode === 'evaluation' && !progT) progT = setTimeout(envoyerProgression, 5000); }
+  /* sauvegarde dès que l'élève quitte la page, et toutes les 20 s pour savoir si le professeur a terminé l'épreuve */
+  document.addEventListener('visibilitychange', () => { if (document.hidden && enEval()) envoyerProgression(true); });
+  setInterval(() => { if (enEval()) envoyerProgression(true); }, 20000);
+  function planifierProgression() { if (S.mode === 'evaluation' && !progT) progT = setTimeout(() => envoyerProgression(false), 5000); }
   function majProgression() {
     if (!S.questions.length) return;
     planifierProgression();
@@ -2155,7 +2205,7 @@ return {
     $('st-envoi').textContent = 'Envoi en cours…';
     const tenter = (n) => appel(payload).then((d) => {
       attente('');
-      if (d && d.ok) { S.envoye = true; $('st-envoi').textContent = ''; afficherResultat(res, total, note, parties); }
+      if (d && d.ok) { S.envoye = true; S.copieEnvoyee = true; $('st-envoi').textContent = ''; afficherResultat(res, total, note, parties); }
       else { $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err'; $('st-envoi').textContent = (d && d.msg) || 'Envoi refusé. Réessaie.'; }
     }).catch(() => {
       if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => tenter(n + 1));
@@ -2167,7 +2217,10 @@ return {
   }
 
   /* ---------- démarrage d'un sujet ---------- */
-  function demarrer(mode, banque) {
+  function demarrer(mode, banque, opt) {
+    opt = opt || {};
+    S.graine = mode === 'evaluation' ? (opt.graine || null) : null; S.fin = false; S.copieEnvoyee = false; progDernier = '';
+    $('alerte-fin').hidden = true;
     S.mode = mode; S.envoye = false; S.confirme = false; sorties = 0; horsMs = 0; horsDebut = null;
     const nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
     $('filigrane').innerHTML = mode === 'evaluation' ? Array.from({ length: 40 }, () => '<span>' + esc(nom) + '</span>').join('') : '';
@@ -2180,7 +2233,8 @@ return {
     $('pb-eleve').textContent = (S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu') + ' · ' + (mode === 'entrainement' ? 'entraînement' : 'évaluation');
     rendre();
     S.debut = Date.now();
-    journal(mode === 'entrainement' ? 'Début d’entraînement' : 'Début d’évaluation', S.questions.map((x) => x.variante).join(' '));
+    if (mode === 'evaluation' && opt.brouillon) restaurer(opt.brouillon);
+    else if (!(mode === 'evaluation' && opt.reprise)) journal(mode === 'entrainement' ? 'Début d’entraînement' : 'Début d’évaluation', S.questions.map((x) => x.variante).join(' '));
   }
 
   /* 09/12 : boîte de confirmation de l'envoi */
@@ -2223,7 +2277,7 @@ return {
       if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg === 'SESSION') ? 'Session expirée : reconnecte-toi.' : ((d && d.msg) || 'Code du jour incorrect.'); if (d && d.msg === 'SESSION') $('b-deco').click(); return; }
       let banque;
       try { banque = new Function('K', d.banque)(K); } catch (e) { st.className += ' err'; st.textContent = 'Sujet illisible : préviens ton professeur.'; return; }
-      st.textContent = ''; S.ticket = d.ticket; demarrer('evaluation', banque);
+      st.textContent = ''; S.ticket = d.ticket; demarrer('evaluation', banque, { graine: d.graine, brouillon: d.brouillon, reprise: d.reprise });
     }).catch(() => { $('b-eval').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Réessaie.'; });
   });
   $('b-envoi').addEventListener('click', envoyer);
@@ -2243,12 +2297,31 @@ return {
       S.ens = d.jeton; $('c-mdp').value = ''; st.textContent = ''; $('ens-login').hidden = true; chargerTB();
     }).catch(() => { st.className += ' err'; st.textContent = 'Le serveur ne répond pas.'; });
   });
-  let TB = null, ongletTB = 'eleves';
+  let TB = null, ongletTB = 'eleves', EP = null;
+  function chargerEpreuve(op, id) {
+    return appel({ action: 'epreuve', jeton: S.ens, op: op || 'etat', id: id || '' }).then((d) => {
+      if (d && d.ok) { EP = d; EP.msg = op === 'fermer' ? `Épreuve terminée : ${d.ramassees} copie${d.ramassees > 1 ? 's' : ''} ramassée${d.ramassees > 1 ? 's' : ''}.` : op === 'ouvrir' ? 'Épreuve rouverte.' : op === 'autoriser' ? 'Reprise autorisée : l’élève peut se reconnecter avec le code du jour.' : ''; }
+      else EP = { erreur: (d && d.msg) || 'Erreur' };
+      rendreTB();
+    }).catch(() => { EP = { erreur: 'Le serveur ne répond pas.' }; rendreTB(); });
+  }
+  function carteEpreuve() {
+    if (!EP) return '<div class="card"><div class="label">Épreuve du jour</div><p class="small muted">Chargement…</p></div>';
+    if (EP.erreur) return `<div class="card"><div class="label">Épreuve du jour</div><p class="status err">${esc(EP.erreur)}</p></div>`;
+    const fermee = EP.etat === 'fermee', n = (st) => EP.eleves.filter((e) => e.statut === st).length;
+    const lignes = EP.eleves.map((e) => `<tr><td><b>${esc(e.prenom)} ${esc(e.nom)}</b><br><span class="small muted">${esc(e.classe)}</span></td><td>${esc(e.statut)}</td><td class="small">${date(e.maj)}</td><td>${e.statut === 'ramassée' ? `<button type="button" class="btn sec" data-aut="${esc(e.id)}">Autoriser la reprise</button>` : ''}${EP.autorises.indexOf(e.id) >= 0 ? ' <span class="pastille">reprise autorisée</span>' : ''}</td></tr>`).join('');
+    return `<div class="card"><div class="label">Épreuve du jour · ${fermee ? '<span class="pastille">terminée</span>' : '<span class="pastille" style="background:#dff3e4;color:#1d6b3a">ouverte</span>'}</div>
+      <div class="kpis"><div><b>${n('en cours')}</b><span>copies en cours</span></div><div><b>${n('rendue')}</b><span>rendues par les élèves</span></div><div><b>${n('ramassée')}</b><span>ramassées</span></div></div>
+      ${EP.msg ? `<p class="status">${esc(EP.msg)}</p>` : ''}
+      <div class="actions">${fermee ? '<button type="button" class="btn sec" data-ep="ouvrir">Rouvrir l’épreuve (autre classe)</button>' : '<button type="button" class="btn" data-ep="fermer">Terminer l’épreuve et ramasser les copies</button>'}<button type="button" class="btn sec" data-ep="etat">Actualiser</button></div>
+      <p class="small muted">Tant que l’épreuve est ouverte, un élève qui ferme la page peut revenir (avec le code du jour) et retrouver sa copie. « Terminer » rend toutes les copies non envoyées avec les réponses enregistrées, et plus rien ne peut être repris sauf autorisation individuelle ci-dessous. L’état se remet à « ouverte » le lendemain.</p>
+      ${lignes ? `<div class="scroll"><table class="tb"><tr><th>Élève</th><th>Copie</th><th>Dernière sauvegarde</th><th></th></tr>${lignes}</table></div>` : '<p class="small muted">Aucun élève n’a ouvert le sujet aujourd’hui.</p>'}</div>`;
+  }
   function chargerTB() {
     $('ens-tb').hidden = false; $('ens-tb').innerHTML = '<p class="status">Chargement du tableau de bord…</p>';
     appel({ action: 'tableauBord', jeton: S.ens }).then((d) => {
       if (!d || !d.ok) { $('ens-tb').innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; if (d && d.msg === 'SESSION') { $('ens-login').hidden = false; $('ens-tb').hidden = true; } return; }
-      TB = d; rendreTB();
+      TB = d; rendreTB(); chargerEpreuve('etat');
     }).catch(() => { $('ens-tb').innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
   }
   const barre = (pc) => `<div class="barre"><i style="width:${Math.max(0, Math.min(100, pc || 0))}%"></i></div>`;
@@ -2256,13 +2329,22 @@ return {
   const nb = (x) => (x == null || x === '' ? '—' : v2(x));
   function rendreTB() {
     const d = TB, k = d.synthese;
-    let h = `<div class="kpis"><div><b>${k.eleves}</b><span>élèves connectés</span></div><div><b>${k.entrainements}</b><span>entraînements corrigés</span></div>
+    let h = carteEpreuve() + `<div class="kpis"><div><b>${k.eleves}</b><span>élèves connectés</span></div><div><b>${k.entrainements}</b><span>entraînements corrigés</span></div>
       <div><b>${nb(k.moyEntr)}</b><span>moyenne entraînement /20</span></div><div><b>${k.copies}</b><span>copies notées</span></div><div><b>${nb(k.moyEval)}</b><span>moyenne évaluation /20</span></div></div>
       <div class="tabs" style="margin-top:14px">${[['eleves', 'Élèves'], ['questions', 'Questions'], ['erreurs', 'Erreurs'], ['activite', 'Consultations']].map(([c, t]) => `<button type="button" class="tab${ongletTB === c ? ' active' : ''}" data-tb="${c}">${t}</button>`).join('')}</div><div id="tb-contenu"></div>
       <div class="actions"><button type="button" class="btn sec" id="b-tb-maj">Actualiser</button></div><p class="small muted" style="text-align:center">Mis à jour : ${date(d.genere)}. Les mêmes informations sont dans le Google Sheet (onglets « Tableau de bord », « Erreurs », « Consultations »).</p>`;
     $('ens-tb').innerHTML = h;
     $('ens-tb').querySelectorAll('[data-tb]').forEach((b) => b.addEventListener('click', () => { ongletTB = b.dataset.tb; rendreTB(); }));
     $('b-tb-maj').addEventListener('click', chargerTB);
+    $('ens-tb').querySelectorAll('[data-ep]').forEach((b) => b.addEventListener('click', () => {
+      const op = b.dataset.ep;
+      if (op === 'fermer' && !confirm('Terminer l’épreuve ? Toutes les copies non envoyées seront rendues avec les réponses enregistrées, et les élèves ne pourront plus rien modifier.')) return;
+      b.disabled = true; chargerEpreuve(op);
+    }));
+    $('ens-tb').querySelectorAll('[data-aut]').forEach((b) => b.addEventListener('click', () => {
+      if (!confirm('Autoriser cet élève à reprendre sa copie ? La copie ramassée sera retirée des résultats et il pourra continuer à partir de ses réponses enregistrées.')) return;
+      b.disabled = true; chargerEpreuve('autoriser', b.dataset.aut);
+    }));
     const c = $('tb-contenu');
     if (ongletTB === 'eleves') {
       c.innerHTML = `<p class="small muted">Clique sur un élève pour voir ses tentatives et ses erreurs.</p><div class="scroll"><table class="tb"><tr><th>Élève</th><th>Connexions</th><th>Entraînements</th><th>Moy. entr.</th><th>Meilleure</th><th>Temps entr.</th><th>Évaluation</th><th>Sorties</th><th>Erreur la plus fréquente</th></tr>
