@@ -1,0 +1,1674 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Évaluation Séquence 4 – Logement agréable</title>
+<style>
+/* Même construction que le carnet de chantier et le jeu (bandeau de plan quadrillé, cartes à cartouche).
+   Couleurs : celles de la séquence 4 du carnet (violet « confort », #B58BE0 / #664578), demande du 04/12/2026. */
+:root{
+  color-scheme: light;
+  --fond:#f6f1f9; --quadrillage:rgba(102,69,120,.07); --carte:#ffffff; --champ:#ffffff; --trait:#dccfe5;
+  --encre:#1f1626; --encre-2:#5d4b6b;
+  --brique:#664578; --brique-fonce:#4a3159; --brique-clair:#ece1f2; --sur-brique:#ffffff;
+  --entete:#2a1b36; --entete-fin:#664578; --entete-2:#e8dcef;
+  --accent:#84589a; --accent-clair:#f2eaf6; --accent-texte:#5a3a6e;
+  --good:#24683f; --good-bg:#e2f2e8; --bad:#b3261e; --bad-bg:#fbe6e4; --warn:#8a5000; --warn-bg:#fdefd6;
+  --repondu:#eef7ee; --repondu-trait:#2f7d4a;
+  --r:12px; --font:Arial, Calibri, "Helvetica Neue", Helvetica, sans-serif; --mono:Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --fond:#171020; --quadrillage:rgba(181,139,224,.06); --carte:#21172c; --champ:#1a1224; --trait:#3a2b4a;
+    --encre:#f2e9f8; --encre-2:#c3b0d3; --brique:#c9a8e6; --brique-fonce:#ddc6f2; --brique-clair:#2c1f3c; --sur-brique:#170e20;
+    --entete:#120a1a; --entete-fin:#664578; --entete-2:#e3d3f1; --accent:#b58be0; --accent-clair:#241833; --accent-texte:#d9bef0;
+    --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+    --repondu:#16291f; --repondu-trait:#7fd39a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+    --fond:#171020; --quadrillage:rgba(181,139,224,.06); --carte:#21172c; --champ:#1a1224; --trait:#3a2b4a;
+  --encre:#f2e9f8; --encre-2:#c3b0d3; --brique:#c9a8e6; --brique-fonce:#ddc6f2; --brique-clair:#2c1f3c; --sur-brique:#170e20;
+  --entete:#120a1a; --entete-fin:#664578; --entete-2:#e3d3f1; --accent:#b58be0; --accent-clair:#241833; --accent-texte:#d9bef0;
+  --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+  --repondu:#16291f; --repondu-trait:#7fd39a;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background-color:var(--fond);background-image:linear-gradient(var(--quadrillage) 1px,transparent 1px),linear-gradient(90deg,var(--quadrillage) 1px,transparent 1px);background-size:24px 24px;
+  color:var(--encre);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;padding-bottom:60px;}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px;}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0;}
+h2{font-size:19px;margin:28px 0 10px;color:var(--brique);display:flex;gap:10px;align-items:baseline;}
+h2 .lettre{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:var(--brique);color:var(--sur-brique);font-size:17px;flex:none;}
+p{margin:0 0 10px;}
+.muted{color:var(--encre-2);} .small{font-size:15px;}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brique);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.label::before{content:"";width:9px;height:9px;background:var(--accent);flex:none;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+.top{background-color:var(--entete);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(120deg,var(--entete) 0%,var(--entete-fin) 100%);
+  background-size:16px 16px,16px 16px,auto;color:#fff;padding:18px 0 16px;padding-top:calc(18px + env(safe-area-inset-top));border-bottom:4px solid var(--accent);}
+.top .wrap{display:flex;align-items:center;gap:14px;}
+.top .logo{width:44px;height:44px;flex:none;}
+.top h1{font-size:21px;color:#fff;}
+.top .sub{font-size:15px;color:var(--entete-2);margin-top:2px;}
+.bandeau{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.bandeau span{font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 10px;color:var(--entete-2);}
+
+.card{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:16px;margin:14px 0;}
+.card.cle{background-image:linear-gradient(150deg,var(--carte) 45%,var(--accent-clair) 100%);border-top:3px solid var(--accent);}
+.card.plat{background:transparent;border-style:dashed;}
+label.lab{display:block;font-size:15px;font-weight:700;margin:12px 0 5px;}
+input[type=text],input[type=password],select{font-family:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:2px solid var(--trait);border-radius:8px;background:var(--champ);color:var(--encre);max-width:100%;}
+input.large{width:100%;}
+input:focus,select:focus{outline:none;border-color:var(--accent);}
+button{font-family:inherit;font-size:inherit;color:inherit;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:var(--r);border:2px solid var(--brique);background:var(--brique);color:var(--sur-brique);font-weight:700;cursor:pointer;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn.sec{background:transparent;color:var(--brique);}
+.btn.vert{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lien{background:none;border:none;color:var(--brique);text-decoration:underline;cursor:pointer;font-size:15px;padding:6px 2px;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+#attente{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;width:min(92vw,440px);box-sizing:border-box;padding:12px 18px;border-radius:12px;background:var(--brique);color:#fff;font-size:16px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.35);}
+#attente[hidden]{display:none;}
+.tourne{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:tourne .9s linear infinite;flex:none;}
+@keyframes tourne{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.tourne{animation:none;}}
+.status{font-size:15px;color:var(--encre-2);margin-top:8px;min-height:1.2em;text-align:center;}
+.status.err{color:var(--bad);}
+ul.regles{margin:0;padding-left:20px;font-size:15px;color:var(--encre-2);} ul.regles li{margin:3px 0;}
+
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.tab{flex:1 1 140px;min-height:44px;padding:8px 10px;border-radius:8px;border:2px solid var(--trait);background:var(--champ);color:var(--encre-2);cursor:pointer;font-weight:700;font-size:15px;}
+.tab.active{border-color:var(--brique);background:var(--brique-clair);color:var(--brique);}
+
+.progress-bar{position:sticky;top:0;z-index:5;background:var(--entete);color:var(--entete-2);padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:14px;border-bottom:3px solid var(--accent);}
+#pb-eleve{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%;}
+.track{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s;}
+
+.q .q-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.q-num{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--brique);font-weight:700;}
+.q-pts{font-size:14px;color:var(--encre-2);white-space:nowrap;font-weight:700;}
+.q-enonce{margin:0 0 10px;}
+.tab-aciers{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:14px;background:var(--brique-clair);padding:4px 8px;border-radius:6px;}
+figure.fig{margin:8px 0 12px;}
+svg.schema{max-width:100%;height:auto;display:block;border:1px solid var(--trait);border-radius:8px;}
+.champ{margin:12px 0;}
+.champ .lbl{font-weight:700;margin-right:6px;}
+.ligne-rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;}
+.ligne-rep input[type=text]{width:170px;}
+.qcm{display:flex;flex-direction:column;gap:7px;margin-top:6px;}
+.qcm label{display:flex;gap:10px;align-items:flex-start;background:var(--champ);border:2px solid var(--trait);border-radius:8px;padding:10px 12px;cursor:pointer;}
+.qcm input{accent-color:var(--brique);margin-top:5px;flex:none;width:18px;height:18px;}
+.qcm label:has(input:checked){border-color:var(--brique);background:var(--brique-clair);}
+.formule{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:10px 12px;margin:10px 0;}
+.formule .titre{font-size:15px;color:var(--encre-2);margin-bottom:6px;}
+.toks{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.tok{display:inline-flex;flex-direction:column;gap:3px;align-items:center;}
+.tok .sym-fixe{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;padding:2px 6px;}
+.tok select{font-size:16px;padding:6px 2px;min-height:40px;width:68px;}
+.tok select.o{width:50px;}
+.tok select.u{font-size:12px;padding:3px 1px;min-height:32px;width:auto;min-width:68px;max-width:96px;color:var(--encre-2);}
+.tok.txt{font-family:Georgia,"Times New Roman",serif;font-size:19px;}
+.fb{margin-top:10px;font-size:15px;padding:8px 12px;border-radius:8px;display:none;font-weight:700;}
+.fb.ok{display:block;background:var(--good-bg);color:var(--good);}
+.fb.mid{display:block;background:var(--warn-bg);color:var(--warn);}
+.fb.ko{display:block;background:var(--bad-bg);color:var(--bad);}
+.corr{display:none;margin-top:8px;font-size:15px;border-left:4px solid var(--accent);background:var(--accent-clair);border-radius:0 8px 8px 0;padding:8px 12px;}
+.corr p{margin:4px 0;}
+.corr .inut{color:var(--encre-2);font-style:italic;}
+.corr .err{color:var(--bad);}
+/* 04/12/2026 : fractions à barre horizontale et rédaction en étapes dans les corrections */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.2;}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px;}
+.frac>span:last-child{padding:1px 3px 0;}
+.etape{display:inline-block;min-width:7.5em;font-weight:700;color:var(--accent-texte);}
+.corr p.idee{border-top:1px dashed var(--trait);padding-top:6px;}
+/* 05/12/2026 : case remplie en bleu ; après la correction, verte si juste, rouge si fausse */
+#quiz input.rempli, #quiz select.rempli{background:var(--accent-clair);border-color:var(--accent);}
+#quiz .qcm label.rempli{background:var(--accent-clair);outline:2px solid var(--accent);}
+#quiz input.juste, #quiz select.juste, #quiz .qcm label.juste, #quiz .formule.juste{background:var(--good-bg);border-color:var(--good);outline-color:var(--good);}
+#quiz input.faux, #quiz select.faux, #quiz .qcm label.faux, #quiz .formule.faux{background:var(--bad-bg);border-color:var(--bad);outline-color:var(--bad);}
+#quiz .qcm label.juste{outline:2px solid var(--good);} #quiz .qcm label.faux{outline:2px solid var(--bad);}
+#quiz .qcm label.attendu{outline:2px dashed var(--good);}
+#quiz .qcm label.juste::after{content:" ✓";color:var(--good);font-weight:700;} #quiz .qcm label.faux::after{content:" ✗";color:var(--bad);font-weight:700;}
+#quiz .formule.juste{border:2px solid var(--good);border-radius:10px;padding:6px;} #quiz .formule.faux{border:2px solid var(--bad);border-radius:10px;padding:6px;}
+/* aperçu de la formule composée (fraction horizontale, unités à côté) */
+.apercu{margin-top:6px;font-size:1.1em;min-height:1.4em;}
+.apercu .ap-u{font-size:.8em;color:var(--encre-2);margin-left:2px;}
+.apercu .ap-o{margin:0 4px;}
+.ok-mark{color:var(--good);font-weight:700;} .ko-mark{color:var(--bad);font-weight:700;}
+.score{text-align:center;}
+.score .big{font-size:56px;font-weight:700;color:var(--brique);line-height:1.1;margin:6px 0;}
+.score .big small{font-size:24px;color:var(--encre-2);}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;}
+.parts div{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;text-align:left;}
+.parts span{display:block;font-size:13px;color:var(--encre-2);}
+.parts b{font-size:20px;color:var(--brique);}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;}
+table.tb th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--encre-2);border-bottom:2px solid var(--trait);padding:6px 4px;}
+table.tb td{border-bottom:1px solid var(--trait);padding:6px 4px;vertical-align:top;}
+table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--brique-clair);}
+.scroll{overflow-x:auto;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
+.kpis div{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;}
+.kpis b{display:block;font-size:24px;color:var(--brique);} .kpis span{font-size:13px;color:var(--encre-2);}
+.barre{height:10px;background:var(--trait);border-radius:99px;overflow:hidden;min-width:60px;}
+.barre i{display:block;height:100%;background:var(--accent);}
+.pastille{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--brique-clair);color:var(--brique);font-weight:700;}
+.card,.q-enonce,.corr,.formule .titre{user-select:none;-webkit-user-select:none;}
+[hidden]{display:none !important;}
+@media (max-width:520px){ .ligne-rep input[type=text]{width:140px;} .actions .btn{width:100%;} body{font-size:16px;} }
+/* 09/12/2026 (v5) : filigrane, alerte de sortie, confirmation d'envoi, version, impression bloquée */
+#filigrane{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.4;color:#9aa4ad;font-size:26px;font-weight:700;user-select:none;}
+#filigrane span{padding:34px 40px;white-space:nowrap;}
+/* 10/12/2026 (v8) : le filigrane reste sur le fond de page, derrière les cartes : il ne couvre jamais le texte lu par l'élève */
+header.top,main.wrap{position:relative;z-index:1;}
+/* 15/12/2026 (v9) : colonne centrale pleine (fond opaque + quadrillage) : le filigrane n'apparait que sur les bords */
+main.wrap{background-color:var(--fond);background-image:linear-gradient(var(--quadrillage) 1px,transparent 1px),linear-gradient(90deg,var(--quadrillage) 1px,transparent 1px);background-size:24px 24px;min-height:70vh;box-shadow:0 0 0 1px var(--trait);padding-top:1px;padding-bottom:30px;}
+.btn-pdf{margin-top:10px;}
+#alerte-fin{position:fixed;left:0;right:0;top:0;z-index:62;background:var(--bad-bg);color:var(--bad);border-bottom:3px solid var(--bad);padding:14px 16px;font-size:18px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.3);}
+#alerte-sortie{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--warn-bg);color:var(--warn);border-bottom:3px solid var(--warn);padding:12px 16px;font-size:17px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25);}
+#retour-sortie{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;width:min(92vw,460px);box-sizing:border-box;background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+#confirm-envoi{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
+#confirm-envoi .boite{background:var(--carte);color:var(--encre);border-radius:14px;max-width:460px;width:100%;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:17px;line-height:1.45;}
+#confirm-envoi .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.version-page{font-size:12px;color:var(--encre-2);text-align:center;margin:18px 0 8px;}
+@media print{ body *{visibility:hidden !important;} body::after{content:"Impression désactivée pour cette évaluation.";visibility:visible;display:block;font:20px Arial;padding:40px;} }
+.doc-t{border-collapse:collapse;margin:6px 0 10px;font-size:14px}.doc-t th,.doc-t td{border:1px solid var(--trait);padding:4px 10px;text-align:left}.doc-t th{background:var(--accent-clair);color:var(--accent-texte)}
+.small{font-size:13px;color:var(--encre-2)}
+</style>
+</head>
+<body>
+<div id="filigrane" aria-hidden="true" hidden></div>
+
+
+<div class="progress-bar" id="pb" hidden>
+  <span id="pb-eleve"></span><span id="pb-txt">0 / 14</span>
+  <div class="track"><div class="fill" id="pb-fill"></div></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="8" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)"/><rect x="8" y="10" width="28" height="5" fill="#fff"/><rect x="11" y="15" width="4" height="18" fill="#fff"/><rect x="29" y="15" width="4" height="18" fill="#fff"/><path d="M6 33h32" stroke="#5cb59c" stroke-width="3"/><path d="M8 37l4-4M14 37l4-4M20 37l4-4M26 37l4-4M32 37l4-4" stroke="#5cb59c" stroke-width="1.5"/></svg>
+    <div style="flex:1;min-width:0">
+      <h1>Séquence 4 — Concevoir un logement agréable</h1>
+      <div class="sub">Évaluation intermédiaire · Terminale STI2D AC</div>
+      <div class="bandeau"><span>14 questions</span><span>note sur 20</span><span>25 à 35 min</span><span>brouillon + calculatrice</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="card" id="rules">
+  <div class="label">Avant de commencer</div>
+  <ul class="regles">
+    <li>Pose tes calculs au brouillon : ce que l’on cherche, la formule, la formule isolée, l’application numérique, puis le résultat avec son unité.</li>
+    <li>Chaque réponse chiffrée se note sur la valeur <b>et</b> sur l’unité choisie dans le menu. Tu peux écrire 0,000308, 3,08e-4 ou 3,08×10^-4.</li>
+    <li>Certaines données ne servent à rien : à toi de trier.</li>
+    <li>Le copier-coller est désactivé. Les sorties de la page sont comptées et transmises à ton professeur.</li>
+  </ul>
+</div>
+
+<div class="card cle" id="carte-connexion">
+  <div class="label">Connexion</div>
+  <p class="small muted">Utilise les mêmes informations que sur le carnet de chantier et le jeu.</p>
+  <label class="lab" for="c-classe">Code de ta classe</label>
+  <input type="text" class="large" id="c-classe" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <label class="lab" for="c-nom">Ton nom de famille</label>
+  <input type="text" class="large" id="c-nom" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <label class="lab" for="c-code">Ton code personnel</label>
+  <input type="password" class="large" id="c-code" autocomplete="current-password">
+  <div class="actions"><button type="button" class="btn" id="b-connexion">Se connecter</button></div>
+  <p class="status" id="st-connexion"></p>
+  <div id="zone-apercu" hidden>
+    <p class="status">Page pas encore reliée au Google Sheet : tu peux tester l’entraînement en mode aperçu (rien n’est enregistré).</p>
+    <div class="actions"><button type="button" class="btn sec" id="b-apercu">Tester l’entraînement (aperçu)</button></div>
+  </div>
+</div>
+
+<div class="card cle" id="carte-mode" hidden>
+  <div class="label">Bonjour <span id="m-nom" style="margin-left:4px"></span></div>
+  <div class="tabs">
+    <button type="button" class="tab active" id="t-entr">Entraînement</button>
+    <button type="button" class="tab" id="t-eval">Évaluation intermédiaire</button>
+  </div>
+  <div id="p-entr">
+    <p>Un sujet tiré au hasard dans la banque d’entraînement. Tu peux recommencer autant de fois que tu veux : les situations et les valeurs changent. La correction s’affiche à la fin.</p>
+    <div class="actions"><button type="button" class="btn" id="b-entr">Commencer un entraînement</button></div>
+  </div>
+  <div id="p-eval" hidden>
+    <p>Évaluation notée, une seule copie. Elle ne s’ouvre qu’avec le <b>code du jour</b> donné par ton professeur : 4 chiffres et 2 lettres, le même que pour le jeu.</p>
+    <label class="lab" for="c-jour">Code du jour</label>
+    <input type="text" id="c-jour" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. 4821KR" style="text-transform:uppercase;width:210px;">
+    <div class="actions"><button type="button" class="btn" id="b-eval">Ouvrir l’évaluation</button></div>
+  </div>
+  <p class="status" id="st-mode"></p>
+  <div class="actions"><button type="button" class="lien" id="b-deco">Ce n’est pas moi / se déconnecter</button></div>
+</div>
+
+<div id="quiz" hidden></div>
+<div class="actions" id="zone-envoi" hidden><button type="button" class="btn" id="b-envoi">Envoyer ma copie</button></div>
+<p class="status" id="st-envoi" role="status" aria-live="polite"></p>
+<div id="attente" role="status" aria-live="polite" hidden><span class="tourne" aria-hidden="true"></span><span id="attente-txt">Traitement en cours…</span></div>
+<div class="card cle" id="resultat" hidden></div>
+<div id="alerte-fin" role="alert" hidden></div>
+<div id="alerte-sortie" role="alert" hidden>⚠ Attention : si tu quittes cette page, ta sortie est enregistrée et transmise à ton professeur.</div>
+<div id="retour-sortie" role="alert" hidden></div>
+<div id="confirm-envoi" role="dialog" aria-modal="true" aria-labelledby="ce-titre" hidden><div class="boite">
+  <p id="ce-titre"><b>As-tu bien terminé ton devoir ?</b></p>
+  <p id="ce-texte"></p>
+  <div class="actions"><button type="button" class="btn" id="ce-oui">Oui, j’ai fini : j’envoie ma copie</button><button type="button" class="btn sec" id="ce-non">Non, je continue</button></div>
+</div></div>
+
+<!-- Espace enseignant -->
+<div class="card plat" id="carte-ens-lien"><button type="button" class="lien" id="b-ens">Espace enseignant</button></div>
+<div class="card" id="carte-ens" hidden>
+  <div class="label">Espace enseignant</div>
+  <div id="ens-login">
+    <label class="lab" for="c-mdp">Mot de passe enseignant</label>
+    <input type="password" class="large" id="c-mdp" autocomplete="current-password">
+    <div class="actions"><button type="button" class="btn" id="b-ens-ok">Ouvrir le tableau de bord</button></div>
+    <p class="status" id="st-ens"></p>
+  </div>
+  <div id="ens-tb" hidden></div>
+</div>
+
+<p class="version-page" id="version-page"></p>
+</main>
+
+<script>
+/* =========================================================================
+   CONFIGURATION — URL du script Google (Application Web) de cette évaluation
+   ========================================================================= */
+const SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzJdMVfWCwHiN87msdB7epNxo0oAhGYiA2bG8mlR2hKpZmnZ99Dsks91M9rjDvYnk-80Q/exec";
+const PAGE_VERSION = "v6 - 2026-12-22";
+
+/* =========================================================================
+   NOYAU — outils partagés par les deux banques (entraînement et évaluation)
+   Séquence 4 « Concevoir un logement agréable » — AC Terminale STI2D
+   ========================================================================= */
+const K = (function () {
+  'use strict';
+
+  /* ---------- Aléatoire (r) : Math.random sur la page, graine fixe pour la relecture ---------- */
+  function rng(seed) {
+    let s = seed == null ? null : (seed >>> 0) || 1;
+    const rnd = s == null ? Math.random : function () {
+      s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+      return (s % 1000000) / 1000000;
+    };
+    return {
+      rnd: rnd,
+      int(a, b, step) { step = step || 1; const n = Math.floor(rnd() * (Math.floor((b - a) / step + 1e-9) + 1)); return +(a + n * step).toFixed(6); },
+      pick(arr) { return arr[Math.floor(rnd() * arr.length)]; },
+      shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; },
+    };
+  }
+
+  /* ---------- Format français ---------- */
+  const NBSP = ' ';
+  function grp(intStr) { return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP); }
+  /** d : donnée de l'énoncé, jusqu'à 3 décimales, zéros inutiles retirés */
+  function d(x, dec) {
+    dec = dec == null ? 3 : dec;
+    const neg = x < 0; x = Math.abs(x);
+    let s = (+x.toFixed(dec)).toString();
+    if (s.indexOf('e') >= 0) s = x.toFixed(dec);
+    let [i, f] = s.split('.');
+    return (neg ? '−' : '') + grp(i) + (f ? ',' + f : '');
+  }
+  /** f : résultat arrondi à 3 chiffres significatifs (écriture scientifique si très petit) */
+  function f(x, sig) {
+    sig = sig || 3;
+    if (x === 0) return '0';
+    const a = Math.abs(x);
+    if (a < 1e-2) return sci(x, sig);
+    const p = Math.floor(Math.log10(a));
+    const dec = Math.max(0, sig - 1 - p);
+    return d(+x.toFixed(dec), dec);
+  }
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  function sci(x, sig) {
+    sig = sig || 3;
+    const p = Math.floor(Math.log10(Math.abs(x)));
+    const m = x / Math.pow(10, p);
+    return d(+m.toFixed(sig - 1), sig - 1) + ' × 10' + String(p).split('').map((c) => SUP[c] || c).join('');
+  }
+  const PI = Math.PI;
+  const aireRond = (D) => (PI * D * D) / 4;
+  const aireTube = (D, di) => (PI * (D * D - di * di)) / 4;
+
+  /* ---------- Unités (séquence 4, 22/12/2026) ---------- */
+  const U = {
+    'dB': ['niveau', 1], 'dB(A)': ['niveauA', 1],
+    'W·m⁻²': ['intensite', 1], 'W': ['puissance', 1], 'kW': ['puissance', 1e3], 'J': ['energie', 1],
+    'Hz': ['frequence', 1], 'kHz': ['frequence', 1e3], 's': ['temps', 1], 'ms': ['temps', 1e-3],
+    'm·s⁻¹': ['vitesse', 1], 'km·h⁻¹': ['vitesse', 1 / 3.6],
+    'mm': ['longueur', 1e-3], 'cm': ['longueur', 1e-2], 'm': ['longueur', 1],
+    'cm²': ['surface', 1e-4], 'm²': ['surface', 1], 'm³': ['volume', 1],
+    'lx': ['eclairement', 1], 'klx': ['eclairement', 1e3],
+    'g·kg⁻¹': ['teneur', 1], '°C': ['temp', 1],
+    'kg·m⁻²': ['masseSurf', 1], 'kg': ['masse', 1], 'kg·m⁻³': ['masseVol', 1],
+    'sans unité': ['sans', 1], '%': ['sans', 0.01],
+  };
+  /* Menus d'unités proposés selon la grandeur attendue (bonnes unités équivalentes + pièges) */
+  const MENUS = {
+    niveau: ['dB', 'dB(A)', 'W·m⁻²', 'Hz', 's'], intensite: ['W·m⁻²', 'W', 'dB', 'Hz', 'm²'], puissance: ['W', 'W·m⁻²', 'J', 'dB', 'kW'], energie: ['J', 'W', 'W·m⁻²', 's', 'dB'],
+    frequence: ['Hz', 'kHz', 's', 'm', 'm·s⁻¹'], temps: ['s', 'ms', 'Hz', 'm', 'dB'], vitesse: ['m·s⁻¹', 'km·h⁻¹', 'Hz', 'm', 's'],
+    longueur: ['m', 'cm', 'mm', 'm²', 's'], surface: ['m²', 'cm²', 'm', 'm³', 'dB'], volume: ['m³', 'm²', 'm', 's', 'dB'],
+    eclairement: ['lx', 'klx', 'W·m⁻²', 'dB', 'Hz'], teneur: ['g·kg⁻¹', '%', '°C', 'dB', 'W·m⁻²'], temp: ['°C', '%', 'g·kg⁻¹', 's', 'dB'],
+    masseSurf: ['kg·m⁻²', 'kg', 'kg·m⁻³', 'm²', 'dB'],
+    sans: ['sans unité', '%', 'dB', 'm', 's'],
+  };
+
+  /* ---------- Fabriques de champs de réponse ---------- */
+  /** Réponse numérique : valeur attendue exprimée dans « unite » ; toute unité équivalente est acceptée */
+  function num(label, valeur, unite, opts) {
+    opts = opts || {};
+    const u = U[unite];
+    const dim = u[0];
+    return { kind: 'num', label: label, dim: dim, attendu: valeur, unite: unite, si: valeur * u[1],
+      menu: opts.menu || MENUS[opts.menuKey || dim], tol: opts.tol || 0.03, w: opts.w || 1,
+      pieges: (opts.pieges || []).filter((p) => Math.abs(p[0] - valeur) > 0.06 * Math.abs(valeur)).map((p) => [p[0] * u[1], p[1]]) };
+  }
+  /** Nature d'une erreur sur une réponse chiffrée (enregistrée dans le Google Sheet) */
+  function natureNum(f, v, uLabel) {
+    if (isNaN(v) || !uLabel) return 'sans réponse';
+    const u = U[uLabel];
+    const vSI = v * u[1];
+    const proche = (a, b, t) => Math.abs(a - b) <= t * Math.abs(b);
+    for (const p of f.pieges || []) if (proche(vSI, p[0], 0.03)) return 'piège : ' + p[1];
+    if (proche(vSI, f.si, f.tol)) return u[0] === f.dim ? 'juste' : 'unité';
+    if (proche(v, f.attendu, f.tol)) return 'unité';
+    if (u[0] !== f.dim) return 'unité et valeur';
+    const k = Math.log10(Math.abs(vSI / f.si));
+    if (vSI / f.si > 0 && Math.abs(k - Math.round(k)) < 0.015 && Math.round(k) !== 0) return 'conversion (×10^' + Math.round(k) + ')';
+    if (proche(vSI, f.si, 0.12)) return 'arrondi trop grossier';
+    return 'valeur fausse';
+  }
+  /** Choix unique : options = [bonne, piège1, piège2, piège3] (mélangées à l'affichage) */
+  function qcm(label, options, opts) {
+    opts = opts || {};
+    return { kind: 'qcm', label: label, options: options.slice(), w: opts.w || 1 };
+  }
+
+  /* ---------- Formules à compléter (menus déroulants) ---------- */
+  const SYMBOLES = ['λ', 'c', 'f', 'T', 'I', 'I0', 'P', 'S', 'E', 'Δt', 'L', 'L1', 'L2', 'R', 'Tr', 'V', 'A', 'α', 'r', 'a', 't'];
+  const SYM_UNITES = {
+    'λ': ['m'], 'c': ['m·s⁻¹'], 'f': ['Hz'], 'T': ['s'], 'I': ['W·m⁻²'], 'I0': ['W·m⁻²'], 'P': ['W'], 'S': ['m²'], 'E': ['J'], 'Δt': ['s'],
+    'L': ['dB'], 'L1': ['dB'], 'L2': ['dB'], 'R': ['dB'], 'Tr': ['s'], 'V': ['m³'], 'A': ['m²'], 'α': ['sans unité'], 'r': ['sans unité'], 'a': ['sans unité'], 't': ['sans unité'],
+  };
+  const MENU_UNITES_FORMULE = ['sans unité', 'm', 'm²', 'm³', 's', 'Hz', 'm·s⁻¹', 'W', 'W·m⁻²', 'J', 'dB'];
+  const COEFS = ['1', '10', '20', '0,16', '4'];
+  const OPS = ['×', '÷', '+', '−'];
+  const RELS = ['=', '≤', '≥'];
+  /* Jetons d'une ligne : {fixe:'λ'} (symbole imposé, unité demandée) ; {sym:'c'} (symbole à choisir + unité) ;
+     {op:'÷'} ; {rel:'≤'} ; {coef:'10'} ; {txt:'= '} (texte imposé). comm : paires de jetons interchangeables (a × b = b × a). */
+  const L = {
+    lam: { titre: 'Longueur d’onde (à partir de la célérité et de la fréquence)', t: [{ fixe: 'λ' }, { txt: '=' }, { sym: 'c' }, { op: '÷' }, { sym: 'f' }] },
+    lamT: { titre: 'Longueur d’onde (à partir de la célérité et de la période)', t: [{ fixe: 'λ' }, { txt: '=' }, { sym: 'c' }, { op: '×' }, { sym: 'T' }], comm: [[2, 4]] },
+    cc: { titre: 'Célérité du son', t: [{ fixe: 'c' }, { txt: '=' }, { sym: 'λ' }, { op: '×' }, { sym: 'f' }], comm: [[2, 4]] },
+    fT: { titre: 'Fréquence à partir de la période', t: [{ fixe: 'f' }, { txt: '= 1' }, { op: '÷' }, { sym: 'T' }] },
+    Tf: { titre: 'Période à partir de la fréquence', t: [{ fixe: 'T' }, { txt: '= 1' }, { op: '÷' }, { sym: 'f' }] },
+    fc: { titre: 'Fréquence à partir de la célérité et de la longueur d’onde', t: [{ fixe: 'f' }, { txt: '=' }, { sym: 'c' }, { op: '÷' }, { sym: 'λ' }] },
+    I: { titre: 'Intensité sonore', t: [{ fixe: 'I' }, { txt: '=' }, { sym: 'P' }, { op: '÷' }, { sym: 'S' }] },
+    P: { titre: 'Puissance sonore à partir de l’intensité', t: [{ fixe: 'P' }, { txt: '=' }, { sym: 'I' }, { op: '×' }, { sym: 'S' }], comm: [[2, 4]] },
+    S: { titre: 'Surface traversée par le son', t: [{ fixe: 'S' }, { txt: '=' }, { sym: 'P' }, { op: '÷' }, { sym: 'I' }] },
+    PE: { titre: 'Puissance sonore à partir de l’énergie', t: [{ fixe: 'P' }, { txt: '=' }, { sym: 'E' }, { op: '÷' }, { sym: 'Δt' }] },
+    EP: { titre: 'Énergie sonore', t: [{ fixe: 'E' }, { txt: '=' }, { sym: 'P' }, { op: '×' }, { sym: 'Δt' }], comm: [[2, 4]] },
+    dt: { titre: 'Durée à partir de l’énergie et de la puissance', t: [{ fixe: 'Δt' }, { txt: '=' }, { sym: 'E' }, { op: '÷' }, { sym: 'P' }] },
+    L: { titre: 'Niveau sonore', t: [{ fixe: 'L' }, { txt: '=' }, { coef: '10' }, { txt: '× log (' }, { sym: 'I' }, { op: '÷' }, { sym: 'I0' }, { txt: ')' }] },
+    LR: { titre: 'Indice d’affaiblissement acoustique (mesure en laboratoire)', t: [{ fixe: 'R' }, { txt: '=' }, { sym: 'L1' }, { op: '−' }, { sym: 'L2' }] },
+    LE: { titre: 'Niveau à l’émission', t: [{ fixe: 'L1' }, { txt: '=' }, { sym: 'R' }, { op: '+' }, { sym: 'L2' }], comm: [[2, 4]] },
+    Tr: { titre: 'Temps de réverbération (formule de Sabine)', t: [{ fixe: 'Tr' }, { txt: '=' }, { coef: '0,16' }, { op: '×' }, { sym: 'V' }, { op: '÷' }, { sym: 'A' }] },
+    Asum: { titre: 'Aire d’absorption équivalente d’une paroi', t: [{ fixe: 'A' }, { txt: '= Σ (' }, { sym: 'α' }, { op: '×' }, { sym: 'S' }, { txt: ')' }], comm: [[2, 4]] },
+    rat: { titre: 'Conservation de l’énergie sonore sur une paroi', t: [{ fixe: 'r' }, { op: '+' }, { sym: 'a' }, { op: '+' }, { sym: 't' }, { txt: '= 1' }], comm: [[2, 4]] },
+    Vs: { titre: 'Volume d’une salle à partir du temps de réverbération', t: [{ fixe: 'V' }, { txt: '=' }, { sym: 'Tr' }, { op: '×' }, { sym: 'A' }, { op: '÷' }, { coef: '0,16' }] },
+    Atr: { titre: 'Aire d’absorption à partir du temps de réverbération', t: [{ fixe: 'A' }, { txt: '=' }, { coef: '0,16' }, { op: '×' }, { sym: 'V' }, { op: '÷' }, { sym: 'Tr' }] },
+  };
+  function formules(cles) { return { kind: 'formule', lignes: cles.map((k) => ({ cle: k, titre: L[k].titre, t: L[k].t, comm: L[k].comm || [] })), w: 1 }; }
+
+  /** Correction d'une ligne de formule : rep = tableau aligné sur les jetons {v, u} */
+  function corrigerLigne(ligne, rep) {
+    const t = ligne.t;
+    const attendu = t.map((j) => (j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : null));
+    // affectations possibles (échanges autorisés)
+    const variantes = [attendu.slice()];
+    (ligne.comm || []).forEach(([a, b]) => { variantes.slice().forEach((v) => { const w = v.slice(); const x = w[a]; w[a] = w[b]; w[b] = x; variantes.push(w); }); });
+    let best = null;
+    variantes.forEach((att) => {
+      let ok = true; const symOk = {};
+      t.forEach((j, i) => {
+        if (att[i] == null) return;
+        const bon = rep[i] && rep[i].v === att[i];
+        if (!bon) ok = false;
+        if (j.sym != null) symOk[i] = bon;
+      });
+      const score = (ok ? 100 : 0) + Object.values(symOk).filter(Boolean).length;
+      if (!best || score > best.score) best = { score: score, ok: ok, symOk: symOk, att: att };
+    });
+    // unités : symbole imposé, ou symbole choisi juste
+    let uTot = 0;
+    const bons = [];   // jetons dont l'unité convient à la grandeur
+    t.forEach((j, i) => {
+      if (j.fixe != null && !j.sansUnite) { uTot++; if (rep[i] && (SYM_UNITES[j.fixe] || []).indexOf(rep[i].u) >= 0) bons.push({ i: i, u: rep[i].u }); }
+      if (j.sym != null) { uTot++; if (best.symOk[i] && rep[i] && (SYM_UNITES[rep[i].v] || []).indexOf(rep[i].u) >= 0) bons.push({ i: i, u: rep[i].u }); }
+    });
+    return { formuleOk: best.ok, uOk: coherents(bons).length, uTot: uTot };
+  }
+  /* Cohérence des unités dans une même formule (04/12/2026, demande de l'enseignant) :
+     MPa (= N·mm⁻²) va avec N, mm et mm² ; Pa va avec N, m et m². Le système majoritaire l'emporte
+     (à égalité, celui de la première grandeur) ; un effort en kN ou MN n'est accepté que si la formule
+     ne contient que des efforts (ex. Nu = 1,35 × ΣG + …). */
+  const SYSTEME = {};   // séquence 4 : pas de systèmes d'unités couplés (MPa/mm, Pa/m) comme en séquence 3
+  const FORCES = ['N', 'kN', 'MN'];
+  function coherents(bons) {
+    const nb = { mm: 0, m: 0 };
+    bons.forEach((b) => { if (SYSTEME[b.u]) nb[SYSTEME[b.u]]++; });
+    const premier = bons.find((b) => SYSTEME[b.u]);
+    const sys = nb.mm > nb.m ? 'mm' : nb.m > nb.mm ? 'm' : premier ? SYSTEME[premier.u] : null;
+    const autres = bons.some((b) => FORCES.indexOf(b.u) < 0 && b.u !== 'sans unité');
+    return bons.filter((b) => (!SYSTEME[b.u] || SYSTEME[b.u] === sys) && !(autres && (b.u === 'kN' || b.u === 'MN')));
+  }
+  function texteLigne(ligne) {
+    return ligne.t.map((j) => (j.fixe != null ? j.fixe : j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : j.txt)).join(' ');
+  }
+  /* Unités attendues, présentées en jeux cohérents : « σ en MPa, N en N, S en mm² (ou : σ en Pa, N en N, S en m²) » */
+  function unitesLigne(ligne) {
+    const syms = ligne.t.filter((j) => (j.fixe != null && !j.sansUnite) || j.sym != null).map((j) => (j.fixe != null ? j.fixe : j.sym));
+    const aSysteme = syms.some((s) => (SYM_UNITES[s] || []).some((u) => SYSTEME[u]));
+    const autres = syms.some((s) => (SYM_UNITES[s] || []).every((u) => FORCES.indexOf(u) < 0));
+    const jeu = (sys) => syms.map((s) => {
+      const l = SYM_UNITES[s] || [];
+      const u = FORCES.indexOf(l[0]) >= 0 ? (autres ? 'N' : l.slice(0, 2).join(' ou ')) : (l.find((x) => SYSTEME[x] === sys) || l[0]);
+      return u === 'sans unité' ? s + ' sans unité' : s + ' en ' + u;
+    }).join(', ');
+    return aSysteme ? jeu('mm') + ' (ou : ' + jeu('m') + ')' : jeu(null);
+  }
+
+  /* ---------- Schémas SVG (fond clair intégré : lisibles en mode sombre) ---------- */
+  const C = { trait: '#1c2620', cote: '#2e4d5e', accent: '#b3401f', beton: '#d9d4c7', acier: '#9fb0bd', bois: '#d8b47c', sol: '#b89f7a', fond: '#fbf9f3' };
+  const T = (x, y, s, o) => `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${(o && o.fs) || 12}" fill="${(o && o.c) || C.cote}" text-anchor="${(o && o.a) || 'middle'}"${o && o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''}${o && o.b ? ' font-weight="700"' : ''}>${s}</text>`;
+  function coteH(x1, x2, y, s) { return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.cote}" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T((x1 + x2) / 2, y - 5, s); }
+  function coteV(x, y1, y2, s, gauche) { return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${C.cote}" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T(gauche ? x - 6 : x + 6, (y1 + y2) / 2 + 4, s, { a: gauche ? 'end' : 'start' }); }
+  const DEFS = `<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${C.cote}"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#8a7350" stroke-width="1.2"/></pattern></defs>`;
+  const svg = (w, h, inner, label) => `<svg class="schema" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label || 'schéma'}"><rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${C.fond}"/>${DEFS}${inner}</svg>`;
+
+  /** Plan de structure (vue de dessus) : xs, ys = longueurs des travées (m) ; cible = {type:'poteau', i, j} ou {type:'poutre', j}
+      poutres : 'x' = poutres parallèles à x sur chaque file j (la dalle porte entre elles) */
+  function plan(xs, ys, cible, o) {
+    o = o || {};
+    const W = 360, H = 270, m = 44;
+    const Lx = xs.reduce((a, b) => a + b, 0), Ly = ys.reduce((a, b) => a + b, 0);
+    const k = Math.min((W - 2 * m - 18) / Lx,   // 04/12 : place pour la cote de droite sur téléphone
+      (H - 2 * m - 10) / Ly);
+    const X = [m]; xs.forEach((a) => X.push(X[X.length - 1] + a * k));
+    const Y = [m]; ys.forEach((b) => Y.push(Y[Y.length - 1] + b * k));
+    let s = `<rect x="${X[0]}" y="${Y[0]}" width="${X[X.length - 1] - X[0]}" height="${Y[Y.length - 1] - Y[0]}" fill="${C.beton}" opacity=".45" stroke="${C.trait}" stroke-width="1"/>`;
+    s += T((X[0] + X[X.length - 1]) / 2, Y[0] - 26, o.titre || 'Plancher (vue de dessus)', { fs: 11, c: C.trait });
+    if (o.poutres === 'x') Y.forEach((y, j) => {
+      const cib = cible.type === 'poutre' && cible.j === j;
+      s += `<line x1="${X[0]}" y1="${y}" x2="${X[X.length - 1]}" y2="${y}" stroke="${cib ? C.accent : C.trait}" stroke-width="${cib ? 6 : 4}"/>`;
+      if (cib) s += T(X[X.length - 1] - 30, y - 8, o.nomCible || 'poutre B', { c: C.accent, b: 1 });
+    });
+    else { // trame de poutres dans les deux sens (traits fins)
+      Y.forEach((y) => { s += `<line x1="${X[0]}" y1="${y}" x2="${X[X.length - 1]}" y2="${y}" stroke="${C.trait}" stroke-width="1.6"/>`; });
+      X.forEach((x) => { s += `<line x1="${x}" y1="${Y[0]}" x2="${x}" y2="${Y[Y.length - 1]}" stroke="${C.trait}" stroke-width="1.6"/>`; });
+    }
+    X.forEach((x, i) => Y.forEach((y, j) => {
+      if (o.poutres === 'x' && !(i === 0 || i === X.length - 1)) return;
+      const cib = cible.type === 'poteau' && cible.i === i && cible.j === j;
+      s += `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${cib ? C.accent : C.trait}"/>`;
+      if (cib) s += T(x + 14, y - 9, o.nomCible || 'P1', { c: C.accent, b: 1, a: 'start' });
+    }));
+    xs.forEach((a, i) => { s += coteH(X[i], X[i + 1], Y[Y.length - 1] + 26, d(a) + ' m'); });
+    ys.forEach((b, j) => { s += coteV(X[X.length - 1] + 22, Y[j], Y[j + 1], d(b) + ' m'); });
+    return svg(W, H, s, 'Plan de structure');
+  }
+
+  /** Élément prismatique en perspective cavalière : long (profondeur), larg, haut + libellés */
+  function prisme(o) {
+    const W = 380, H = 215;
+    const kx = 0.62, ky = 0.36;
+    const sc = Math.min(1, 205 / (o.lx + o.lz * kx), 140 / (o.ly + o.lz * ky));
+    const lx = o.lx * sc, ly = o.ly * sc, lz = o.lz * sc; // largeur (écran x), hauteur (écran y), profondeur (fuyante)
+    const x0 = 84, y0 = 178;
+    const P = (x, y, z) => [x0 + x + z * kx, y0 - y - z * ky];
+    const pts = (a) => a.map((p) => p.join(',')).join(' ');
+    const A = P(0, 0, 0), B = P(lx, 0, 0), Cc = P(lx, ly, 0), D = P(0, ly, 0);
+    const E = P(0, ly, lz), F = P(lx, ly, lz), G = P(lx, 0, lz);
+    const fill = o.fill || C.beton;
+    let s = `<polygon points="${pts([A, B, Cc, D])}" fill="${fill}" stroke="${C.trait}"/>`;
+    s += `<polygon points="${pts([D, Cc, F, E])}" fill="${fill}" stroke="${C.trait}" opacity=".85"/>`;
+    s += `<polygon points="${pts([B, G, F, Cc])}" fill="${fill}" stroke="${C.trait}" opacity=".7"/>`;
+    s += coteH(A[0], B[0], A[1] + 18, o.tx);
+    s += coteV(A[0] - 14, D[1], A[1], o.ty, true);
+    s += `<line x1="${G[0] + 10}" y1="${G[1] + 6}" x2="${B[0] + 10}" y2="${B[1] + 6}" stroke="${C.cote}" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T((G[0] + B[0]) / 2 + 16, (G[1] + B[1]) / 2 + 14, o.tz, { a: 'start' });
+    if (o.titre) s += T(W / 2, 18, o.titre, { fs: 11, c: C.trait });
+    return svg(W, H, s, o.titre || 'élément');
+  }
+
+  /** Section 2D composée de rectangles [{x,y,w,h}] en mm + cotes données sous forme de libellés */
+  function section(rects, cotes, o) {
+    o = o || {};
+    const W = 320, H = 232;
+    const minx = Math.min(...rects.map((r) => r.x)), maxx = Math.max(...rects.map((r) => r.x + r.w));
+    const miny = Math.min(...rects.map((r) => r.y)), maxy = Math.max(...rects.map((r) => r.y + r.h));
+    const k = Math.min(200 / (maxx - minx), 130 / (maxy - miny));
+    const ox = (W - (maxx - minx) * k) / 2 - minx * k, oy = 62 - miny * k;
+    let s = rects.map((r) => `<rect x="${ox + r.x * k}" y="${oy + r.y * k}" width="${r.w * k}" height="${r.h * k}" fill="${o.fill || C.beton}" stroke="${C.trait}"/>`).join('');
+    cotes.forEach((c) => {
+      if (c.h) s += coteH(ox + c.x1 * k, ox + c.x2 * k, oy + c.y * k + (c.dy || 0), c.s);
+      else s += coteV(ox + c.x * k + (c.dx || 0), oy + c.y1 * k, oy + c.y2 * k, c.s, c.gauche);
+    });
+    if (o.titre) s += T(W / 2, 20, o.titre, { fs: 11, c: C.trait });
+    return svg(W, H, s, o.titre || 'section');
+  }
+
+  /** Sections usuelles : rond plein, tube, rectangle */
+  function sectionRonde(D, di, o) {
+    o = o || {};
+    const W = 220, H = 170, cx = 110, cy = 92, R = 52, r = di ? (52 * di) / D : 0;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${o.fill || C.acier}" stroke="${C.trait}"/>`;
+    if (r) s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.fond}" stroke="${C.trait}"/>`;
+    s += coteH(cx - R, cx + R, cy + R + 16, (di ? 'D = ' : 'd = ') + d(D) + ' mm');
+    if (r) s += coteH(cx - r, cx + r, cy, 'd = ' + d(di) + ' mm');
+    s += T(cx, 20, o.titre || 'Section', { fs: 11, c: C.trait });
+    return svg(W, H, s, 'section circulaire');
+  }
+  function sectionRect(b, h, ub, o) {
+    o = o || {};
+    const W = 270, H = 180, k = Math.min(120 / b, 110 / h)   /* 05/12 : 270 au lieu de 230, la cote verticale était coupée */, w = b * k, hh = h * k, x = (W - w) / 2, y = 36;
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${o.fill || C.bois}" stroke="${C.trait}"/>`;
+    s += coteH(x, x + w, y + hh + 18, d(b) + ' ' + ub) + coteV(x + w + 14, y, y + hh, d(h) + ' ' + ub);
+    s += T(W / 2, 20, o.titre || 'Section', { fs: 11, c: C.trait });
+    return svg(W, H, s, 'section rectangulaire');
+  }
+
+  /** Semelle isolée sous poteau (coupe) */
+  function semelle(o) {
+    const W = 330, H = 210;
+    let s = `<rect x="0" y="150" width="${W}" height="60" fill="url(#hach)" opacity=".7"/><line x1="0" y1="150" x2="${W}" y2="150" stroke="#8a7350" stroke-width="2"/>`;
+    s += `<rect x="150" y="30" width="30" height="95" fill="${C.beton}" stroke="${C.trait}"/>`;
+    s += `<rect x="100" y="125" width="130" height="25" fill="${C.beton}" stroke="${C.trait}"/>`;
+    s += `<line x1="165" y1="2" x2="165" y2="28" stroke="${C.accent}" stroke-width="3" marker-end="url(#fl)"/>` + T(178, 16, o.charge || 'Nu', { c: C.accent, a: 'start', b: 1 });
+    s += `<line x1="100" y1="125" x2="100" y2="172" stroke="${C.cote}" stroke-dasharray="3 2"/><line x1="230" y1="125" x2="230" y2="172" stroke="${C.cote}" stroke-dasharray="3 2"/>`;
+    s += `<rect x="100" y="160" width="130" height="34" fill="${C.fond}" opacity=".92"/>` + coteH(100, 230, 184, o.cote || 'a');
+    s += `<rect x="236" y="176" width="92" height="22" fill="${C.fond}" opacity=".92"/>` + T(240, 192, o.sol || 'sol : q', { c: C.trait, a: 'start', fs: 11 });
+    return svg(W, H, s, 'semelle sous poteau');
+  }
+
+  /* ---------- Rédaction des corrections (04/12/2026, demande de l'enseignant) ----------
+     frac(a, b) : fraction à barre horizontale. redac({...}) : lignes de correction dans l'ordre de la méthode :
+     ce qu'on cherche, formule initiale, terme isolé (explicitement), application numérique, résultat avec unité.
+     idee : « idée à déconstruire » (raccourci fréquent des élèves), facultative. */
+  function frac(a, b) { return `<span class="frac"><span>${a}</span><span>${b}</span></span>`; }
+  function redac(o) {
+    const l = [];
+    if (o.cherche) l.push(`<span class="etape">On cherche</span> ${o.cherche}`);
+    if (o.formule) l.push(`<span class="etape">Formule</span> ${o.formule}`);
+    if (o.isole) l.push(`<span class="etape">On isole ${o.terme || ''}</span> ${o.isole}`);
+    if (o.unites) l.push(`<span class="etape">Unités</span> ${o.unites}`);
+    if (o.an) l.push(`<span class="etape">Calcul</span> ${o.an}`);
+    if (o.resultat) l.push(`<span class="etape">Résultat</span> <b>${o.resultat}</b>`);
+    (o.suite || []).forEach((x) => l.push(x));
+    if (o.idee) l.push(`<span class="idee-txt"><b>Idée à déconstruire :</b> ${o.idee}</span>`);
+    return l;
+  }
+
+  return { rng, d, f, sci, PI, aireRond, aireTube, U, MENUS, num, natureNum, qcm, formules, corrigerLigne, texteLigne, unitesLigne, frac, redac,
+    SYMBOLES, SYM_UNITES, MENU_UNITES_FORMULE, COEFS, OPS, RELS, plan, prisme, section, sectionRonde, sectionRect, semelle };
+})();
+
+/* Les 14 emplacements de l'évaluation (barème sur 24 points, ramené sur 20) */
+const SLOTS = [
+  { id: 'A1', partie: 'A', pts: 2, titre: 'Formules : longueur d’onde et fréquence' },
+  { id: 'A2', partie: 'A', pts: 2, titre: 'Formules : intensité et puissance sonores' },
+  { id: 'A3', partie: 'A', pts: 2, titre: 'Formules : niveau sonore' },
+  { id: 'A4', partie: 'A', pts: 2, titre: 'Formules : réverbération et absorption' },
+  { id: 'B1', partie: 'B', pts: 1, titre: 'Longueur d’onde et célérité' },
+  { id: 'B2', partie: 'B', pts: 2, titre: 'Intensité sonore' },
+  { id: 'B3', partie: 'B', pts: 2, titre: 'Niveau sonore en décibels' },
+  { id: 'B4', partie: 'B', pts: 2, titre: 'Loi de masse et isolement' },
+  { id: 'B5', partie: 'B', pts: 2, titre: 'Temps de réverbération (Sabine)' },
+  { id: 'C1', partie: 'C', pts: 2, titre: 'Diagramme de l’air humide' },
+  { id: 'C2', partie: 'C', pts: 2, titre: 'Uniformité d’éclairement' },
+  { id: 'D1', partie: 'D', pts: 1, titre: 'Cours : confort' },
+  { id: 'D2', partie: 'D', pts: 1, titre: 'Cours : parois et absorption' },
+  { id: 'D3', partie: 'D', pts: 1, titre: 'Cours : son et décibel' },
+];
+const TOTAL_BAREME = SLOTS.reduce((a, s) => a + s.pts, 0);
+const PARTIES = {   // ordre des clés = ordre d'affichage (05/12/2026)
+  D: 'Questions de cours', A: 'Formules et unités', B: 'Calculs d’acoustique', C: 'Air et lumière',
+};
+
+
+/* Pot d'entraînement (le pot d'évaluation n'est PAS dans cette page : le script l'envoie après le code du jour) */
+const BANQUE_ENTR = (function (K) {
+/* POT D'ENTRAÎNEMENT — Séquence 4 (tout est à relire par l'enseignant). Corps de fonction exécuté avec K (noyau).
+   Valeurs de référence : I0 = 1,0 × 10⁻¹² W·m⁻² ; Sabine Tr = 0,16 × V / A ; loi de masse : +4 dB quand la masse double ;
+   célérités du document (air 340 m·s⁻¹...). Les valeurs numériques sont retirées au hasard à chaque tirage. */
+/* ---------- Outils communs (séquence 4, 22/12/2026, tout est « à relire ») ---------- */
+const { d, f, sci, num, qcm, formules, frac, redac } = K;
+const V = (id, fn) => ({ id: id, fn: fn });
+const ET = (nom, txt) => `<span class="etape">${nom}</span> ${txt}`;
+const I0 = 1e-12;
+const TB = (titre, ent, rows) => `<b>${titre}</b><table class="doc-t"><tr>${ent.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const MIL = [
+  { n: 'l’air', row: 'Air', c: 340 }, { n: 'l’eau', row: 'Eau', c: 1500 }, { n: 'le béton', row: 'Béton', c: 3100 },
+  { n: 'l’acier', row: 'Acier', c: 5500 }, { n: 'le verre', row: 'Verre', c: 5300 }, { n: 'les polymères durs', row: 'Polymères durs', c: 2400 } ];
+const docCel = () => TB('Document : célérité du son à 20 °C', ['Milieu', 'c (m·s⁻¹)'], MIL.map((m) => [m.row, d(m.c)]));
+const docAlpha = (titre, lignes) => TB(titre, ['Paroi', 'S (m²)', 'α'], lignes.map((l) => [l[0], d(l[1]), d(l[2])]));
+const log10 = (x) => Math.log10(x);
+/* QCM de cours : fields seulement */
+const Qc = (id, label, bon, faux) => V(id, () => ({ fields: [qcm(label, [bon].concat(faux))] }));
+/* Question à un champ chiffré : o = { enonce, schema, champs, corr, inutiles } */
+const avecInutile = (e, ph) => { if (!ph) return e; const m = e.match(/^(.*?\.)(\s|<br>)/); return m ? m[1] + ' ' + ph + e.slice(m[1].length) : e + ' ' + ph; };
+const Qn = (o) => ({ enonce: avecInutile(o.enonce, o.inut && o.inut[0]), schema: o.schema, fields: o.champs, corr: o.corr, inutiles: o.inut ? o.inut[1] : o.inutiles });
+
+/* Diagramme de l’air humide : fonctions reprises du jeu (banque s4-m5, 21/12/2026), Magnus, 1 013 hPa */
+  const PATM = 101325;
+  const Ps = (T) => 610.94 * Math.exp((17.625 * T) / (T + 243.04)); // pression de vapeur saturante, en Pa
+  const xe = (T, hr) => { const pv = (hr / 100) * Ps(T); return (621.98 * pv) / (PATM - pv); }; // teneur en eau, g·kg⁻¹
+  const xs = (T) => xe(T, 100);
+  const hrDe = (T, x) => { const pv = (PATM * x) / (621.98 + x); return (100 * pv) / Ps(T); };
+  const tDe = (x, hr) => { let a = -10, b = 45; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (xe(m, hr) < x) a = m; else b = m; } return (a + b) / 2; };
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const marge = (m, v) => m / Math.abs(v); // tolérance relative pour une lecture « à m près »
+
+  // dessin du diagramme (feuille blanche : le fond du document est blanc dans les deux modes)
+  const diag = (pts) => {
+    const X0 = 46, X1 = 372, Y0 = 14, Y1 = 262, TM = 35, XM = 30;
+    const px = (T) => X0 + (T * (X1 - X0)) / TM, py = (x) => Y1 - (x * (Y1 - Y0)) / XM;
+    let s = `<svg viewBox="0 0 400 300" style="width:100%;max-width:400px;height:auto" role="img" aria-label="Diagramme de l’air humide : teneur en eau en g par kg d’air sec en fonction de la température, courbes d’humidité relative de 10 à 100 %">`
+      + `<defs><clipPath id="cl"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`
+      + `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="#fbfcfe" stroke="#142338"/>`;
+    for (let T = 1; T < TM; T++) s += `<line x1="${px(T)}" y1="${Y0}" x2="${px(T)}" y2="${Y1}" stroke="${T % 5 ? '#e3e9f1' : '#aebccd'}" stroke-width="${T % 5 ? 0.5 : 0.9}"/>`;
+    for (let x = 1; x < XM; x++) s += `<line x1="${X0}" y1="${py(x)}" x2="${X1}" y2="${py(x)}" stroke="${x % 5 ? '#e3e9f1' : '#aebccd'}" stroke-width="${x % 5 ? 0.5 : 0.9}"/>`;
+    for (let T = 0; T <= TM; T += 5) s += `<text x="${px(T)}" y="${Y1 + 13}" text-anchor="middle" font-family="Arial" font-size="14" fill="#142338">${T}</text>`;
+    for (let x = 0; x <= XM; x += 5) s += `<text x="${X0 - 5}" y="${py(x) + 4}" text-anchor="end" font-family="Arial" font-size="14" fill="#142338">${x}</text>`;
+    s += `<text x="${(X0 + X1) / 2}" y="${Y1 + 30}" text-anchor="middle" font-family="Arial" font-size="14" fill="#142338">Température de l’air (°C)</text>`
+      + `<text transform="translate(12 ${(Y0 + Y1) / 2}) rotate(-90)" text-anchor="middle" font-family="Arial" font-size="13" fill="#142338">Teneur en eau x (g·kg⁻¹ d’air sec)</text>`;
+    s += '<g clip-path="url(#cl)">';
+    for (let hr = 10; hr <= 100; hr += 10) {
+      let p = '';
+      for (let T = 0; T <= TM; T += 0.5) p += (T ? 'L' : 'M') + px(T).toFixed(1) + ' ' + py(xe(T, hr)).toFixed(1);
+      s += `<path d="${p}" fill="none" stroke="${hr === 100 ? '#1d4f91' : '#5b7ea8'}" stroke-width="${hr === 100 ? 2.2 : 1.1}"/>`;
+    }
+    s += '</g>';
+    for (let hr = 10; hr <= 100; hr += 10) {
+      const T = 26;
+      s += `<text x="${px(T)}" y="${py(xe(T, hr)) - 3}" text-anchor="middle" font-family="Arial" font-size="12" font-weight="700" fill="#1d4f91" stroke="#fbfcfe" stroke-width="3" paint-order="stroke">${hr} %</text>`;
+    }
+    (pts || []).forEach((p) => {
+      s += `<circle cx="${px(p.T).toFixed(1)}" cy="${py(p.x).toFixed(1)}" r="4.5" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>`
+        + `<text x="${(px(p.T) + 8).toFixed(1)}" y="${(py(p.x) - 6).toFixed(1)}" font-family="Arial" font-size="15" font-weight="700" fill="#8e1d12" stroke="#fff" stroke-width="3" paint-order="stroke">${p.n}</text>`;
+    });
+    return s + '</svg>';
+  };
+  const NOTE = '<span class="small">Diagramme de l’air humide à 1 013 hPa. Les courbes sont les humidités relatives (HR) de 10 % à 100 %. La courbe 100 % est la saturation. Lecture acceptée à 1 g·kg⁻¹, 1 °C ou 5 points de HR près.</span>';
+  const docDiag = (pts) => '<div style="background:#fff;border-radius:8px;padding:4px;max-width:420px">' + diag(pts) + '</div>' + NOTE;   // feuille blanche : lisible en mode sombre
+
+
+/* ---------- Fabriques de questions de calcul (à relire) ---------- */
+const IDEE_KHZ = '« 1 kHz = 1 Hz. » Non : 1 kHz = 1 000 Hz. On convertit f en hertz avant de calculer.';
+const IDEE_CEL = '« La célérité dépend de la fréquence. » Non : elle dépend du milieu (et de la température). On la lit dans le document.';
+
+/* M1 — longueur d’onde. mode : 'lam' (λ = c ÷ f), 'lamT' (λ = c × T), 'f' (f = c ÷ λ) */
+const fB1 = (id, mode, mi, ctx, inut) => V(id, (r) => {
+  const m = MIL[mi], c = m.c;
+  if (mode === 'la') {
+    const lam = c / 440;
+    return Qn({ enonce: `${ctx} a une fréquence f = 440 Hz et se propage dans ${m.n}. Lis la célérité dans le document, puis calcule la longueur d’onde λ.`, schema: docCel(),
+      champs: [num('λ', lam, 'm', { pieges: [[440 / c, 'rapport inversé f ÷ c']] })],
+      corr: redac({ cherche: 'la longueur d’onde λ', formule: `λ = ${frac('c', 'f')}`, unites: `c = ${d(c)} m·s⁻¹ (ligne « ${m.row} » du document) ; f = 440 Hz → λ en m`,
+        an: `λ = ${frac(d(c), '440')}`, resultat: `λ = ${f(lam)} m`, idee: IDEE_CEL }), inut: inut });
+  }
+  if (mode === 'lam') {
+    const kh = c >= 1000, fv = kh ? r.pick([1, 2, 5, 10]) : r.pick([250, 500, 1000, 2000, 4000]), fH = kh ? fv * 1000 : fv, lam = c / fH;
+    return Qn({ enonce: `${ctx} de fréquence f = ${d(fv)} ${kh ? 'kHz' : 'Hz'} se propage dans ${m.n}. Lis la célérité dans le document, puis calcule la longueur d’onde λ.`, schema: docCel(),
+      champs: [num('λ', lam, 'm', { pieges: [[fv / c, 'rapport inversé f ÷ c'], [lam * (kh ? 1000 : 1), 'f en kHz non converti en Hz']] })],
+      corr: redac({ cherche: 'la longueur d’onde λ', formule: `λ = ${frac('c', 'f')}`, unites: `c = ${d(c)} m·s⁻¹ (ligne « ${m.row} » du document)${kh ? ` ; f = ${d(fv)} kHz = ${d(fH)} Hz` : ''} → λ en m`,
+        an: `λ = ${frac(d(c), d(fH))}`, resultat: `λ = ${f(lam)} m`, idee: kh ? IDEE_KHZ : IDEE_CEL }), inut: inut });
+  }
+  if (mode === 'lamT') {
+    const T = c >= 1000 ? r.pick([0.02, 0.05, 0.1, 0.2]) : r.pick([0.5, 1, 2, 4, 8]), lam = c * T / 1000; // T en ms
+    return Qn({ enonce: `${ctx} a une période T = ${d(T)} ms et se propage dans ${m.n}. Lis la célérité dans le document, puis calcule la longueur d’onde λ.`, schema: docCel(),
+      champs: [num('λ', lam, 'm', { pieges: [[c * T, 'T en ms non converti en s']] })],
+      corr: redac({ cherche: 'la longueur d’onde λ', formule: 'λ = c × T', unites: `c = ${d(c)} m·s⁻¹ (document) ; T = ${d(T)} ms = ${d(T / 1000)} s → λ en m`,
+        an: `λ = ${d(c)} × ${d(T / 1000)}`, resultat: `λ = ${f(lam)} m`, idee: '« 1 ms = 1 s. » Non : 1 ms = 0,001 s. On convertit T en secondes.' }), inut: inut });
+  }
+  const lam = r.pick([0.17, 0.34, 0.68, 1.36, 2.72]) * (c / 340), fr = c / lam;
+  return Qn({ enonce: `${ctx} a une longueur d’onde λ = ${d(+lam.toFixed(3))} m dans ${m.n}. Lis la célérité dans le document, puis calcule sa fréquence f.`, schema: docCel(),
+    champs: [num('f', c / +lam.toFixed(3), 'Hz', { pieges: [[+lam.toFixed(3) * c, 'produit λ × c au lieu du quotient']] })],
+    corr: redac({ cherche: 'la fréquence f', formule: `λ = ${frac('c', 'f')}`, terme: 'f', isole: `f = ${frac('c', 'λ')}`, unites: `c = ${d(c)} m·s⁻¹ (document) ; λ en m → f en Hz`,
+      an: `f = ${frac(d(c), d(+lam.toFixed(3)))}`, resultat: `f = ${f(c / +lam.toFixed(3))} Hz`, idee: IDEE_CEL }), inut: inut });
+});
+
+/* M2 — intensité sonore. mode : 'I', 'Icm' (S en cm²), 'P' (P = I × S), 'S' (S = P ÷ I), 'EI' (P = E ÷ Δt puis I) */
+const fB2 = (id, mode, ctx, inut) => V(id, (r) => {
+  if (mode === 'I') { const P = r.pick([0.02, 0.05, 0.1, 0.4, 0.8]), S = r.pick([2, 4, 5, 10, 20]), I = P / S;
+    return Qn({ enonce: `${ctx} Une source émet une puissance sonore P = ${d(P)} W. Le son traverse une surface S = ${d(S)} m².<br>Calcule l’intensité sonore I.`,
+      champs: [num('I', I, 'W·m⁻²', { pieges: [[P * S, 'produit P × S au lieu du quotient']] })],
+      corr: redac({ cherche: 'l’intensité sonore I', formule: `I = ${frac('P', 'S')}`, unites: 'P en W, S en m² → I en W·m⁻²', an: `I = ${frac(d(P), d(S))}`, resultat: `I = ${f(I)} W·m⁻²`, idee: '« L’intensité, c’est la puissance. » Non : l’intensité est la puissance reçue par unité de surface (W·m⁻²).' }), inut: inut }); }
+  if (mode === 'sph') { const P = r.pick([0.01, 0.5, 1, 2, 5]), rr = r.pick([1, 2, 10, 20, 40]), S = 4 * Math.PI * rr * rr, I = P / S;
+    return Qn({ enonce: `${ctx} Une source émet le même son dans toutes les directions, avec une puissance sonore P = ${d(P)} W. On se place à une distance r = ${d(rr)} m de la source : le son se répartit sur une sphère de rayon r. La surface d’une sphère de rayon r est S = 4 × π × r².<br>Calcule la surface S de la sphère sur laquelle le son se répartit, puis l’intensité sonore I.`,
+      champs: [num('S', S, 'm²', { pieges: [[Math.PI * rr * rr, 'S = π × r² (le facteur 4 est oublié)'], [4 * Math.PI * rr, 'r non mis au carré']] }), num('I', I, 'W·m⁻²', { pieges: [[P * S, 'produit P × S au lieu du quotient']] })],
+      corr: [...redac({ cherche: 'la surface S de la sphère', formule: 'S = 4 × π × r²', unites: 'r en m → S en m²', an: `S = 4 × π × ${d(rr)}²`, resultat: `S = ${f(S)} m²`, idee: '« r² veut dire r × 2. » Non : r² = r × r.' }),
+        ...redac({ cherche: 'l’intensité sonore I', formule: `I = ${frac('P', 'S')}`, unites: 'P en W, S en m² → I en W·m⁻²', an: `I = ${frac(d(P), f(S))}`, resultat: `I = ${f(I)} W·m⁻²` })], inut: inut }); }
+  if (mode === 'sphP') { const I = r.pick([0.0002, 0.0005, 0.001, 0.002]), rr = r.pick([1, 2, 4, 5]), S = 4 * Math.PI * rr * rr, P = I * S;
+    return Qn({ enonce: `${ctx} À une distance r = ${d(rr)} m de la source, qui émet dans toutes les directions, l’intensité sonore est I = ${sci(I)} W·m⁻². Le son se répartit sur une sphère de rayon r, dont la surface est S = 4 × π × r².<br>Calcule la surface S de la sphère, puis la puissance sonore P de la source.`,
+      champs: [num('S', S, 'm²', { pieges: [[Math.PI * rr * rr, 'S = π × r² (le facteur 4 est oublié)']] }), num('P', P, 'W', { pieges: [[I / S, 'quotient I ÷ S au lieu du produit']] })],
+      corr: [...redac({ cherche: 'la surface S de la sphère', formule: 'S = 4 × π × r²', unites: 'r en m → S en m²', an: `S = 4 × π × ${d(rr)}²`, resultat: `S = ${f(S)} m²` }),
+        ...redac({ cherche: 'la puissance sonore P', formule: `I = ${frac('P', 'S')}`, terme: 'P', isole: 'P = I × S', unites: 'I en W·m⁻², S en m² → P en W', an: `P = ${sci(I)} × ${f(S)}`, resultat: `P = ${f(P)} W` })], inut: inut }); }
+  if (mode === 'Icm') { const P = r.pick([0.001, 0.002, 0.004]), Scm = r.pick([50, 100, 200, 400]), S = Scm / 1e4, I = P / S;
+    return Qn({ enonce: `${ctx} Une puissance sonore P = ${d(P)} W arrive sur une surface S = ${d(Scm)} cm².<br>Calcule l’intensité sonore I.`,
+      champs: [num('I', I, 'W·m⁻²', { pieges: [[P / Scm, 'S en cm² non converti en m²']] })],
+      corr: redac({ cherche: 'l’intensité sonore I', formule: `I = ${frac('P', 'S')}`, unites: `S = ${d(Scm)} cm² = ${d(S)} m² (1 m² = 10 000 cm²) → I en W·m⁻²`, an: `I = ${frac(d(P), d(S))}`, resultat: `I = ${f(I)} W·m⁻²`, idee: '« 1 m² = 100 cm². » Non : 1 m² = 100 × 100 = 10 000 cm².' }), inut: inut }); }
+  if (mode === 'P') { const I = r.pick([0.0001, 0.0002, 0.0005, 0.001]), S = r.pick([2, 5, 8, 10]), P = I * S;
+    return Qn({ enonce: `${ctx} L’intensité sonore reçue est I = ${sci(I)} W·m⁻² sur une surface S = ${d(S)} m².<br>Calcule la puissance sonore P reçue.`,
+      champs: [num('P', P, 'W', { pieges: [[I / S, 'quotient I ÷ S au lieu du produit']] })],
+      corr: redac({ cherche: 'la puissance sonore P', formule: `I = ${frac('P', 'S')}`, terme: 'P', isole: 'P = I × S', unites: 'I en W·m⁻², S en m² → P en W', an: `P = ${sci(I)} × ${d(S)}`, resultat: `P = ${f(P)} W` }), inut: inut }); }
+  if (mode === 'S') { const P = r.pick([0.01, 0.02, 0.05]), I = r.pick([0.001, 0.002, 0.005, 0.01]), S = P / I;
+    return Qn({ enonce: `${ctx} Une puissance sonore P = ${d(P)} W doit donner une intensité sonore I = ${d(I)} W·m⁻².<br>Calcule la surface S sur laquelle elle se répartit.`,
+      champs: [num('S', S, 'm²', { pieges: [[P * I, 'produit P × I']] })],
+      corr: redac({ cherche: 'la surface S', formule: `I = ${frac('P', 'S')}`, terme: 'S', isole: `S = ${frac('P', 'I')}`, unites: 'P en W, I en W·m⁻² → S en m²', an: `S = ${frac(d(P), d(I))}`, resultat: `S = ${f(S)} m²`, idee: '« Je passe I de l’autre côté : S = P × I. » Non : I est au dénominateur, on l’isole en divisant.' }), inut: inut }); }
+  const E = r.pick([2, 4, 6, 10]), dt = r.pick([5, 10, 20, 50]), S = r.pick([4, 5, 8, 10]), P = E / dt, I = P / S;
+  return Qn({ enonce: `${ctx} Une source émet une énergie sonore E = ${d(E)} J pendant Δt = ${d(dt)} s. Cette puissance se répartit sur une surface S = ${d(S)} m².<br>Calcule la puissance sonore P, puis l’intensité sonore I.`,
+    champs: [num('P', P, 'W'), num('I', I, 'W·m⁻²')],
+    corr: [...redac({ cherche: 'la puissance sonore P', formule: `P = ${frac('E', 'Δt')}`, unites: 'E en J, Δt en s → P en W', an: `P = ${frac(d(E), d(dt))}`, resultat: `P = ${f(P)} W` }),
+      ...redac({ cherche: 'l’intensité sonore I', formule: `I = ${frac('P', 'S')}`, unites: 'P en W, S en m² → I en W·m⁻²', an: `I = ${frac(f(P), d(S))}`, resultat: `I = ${f(I)} W·m⁻²` })], inut: inut });
+});
+
+/* M3 — niveau sonore. mode : 'L' (I donnée), 'PL' (I = P ÷ S puis L), 'I' (L donné, on cherche I), 'seuil' (I donnée en seuils) */
+const fB3 = (id, mode, ctx, inut, fx) => V(id, (r) => {
+  fx = fx || {};
+  if (mode === 'n') { const n = r.pick([2, 3, 4, 5]), a = r.pick([1, 2, 5]), e = r.pick([5, 6, 7]), I1 = a * Math.pow(10, -e), L1 = 10 * log10(I1 / I0), Lt = 10 * log10(n * I1 / I0);
+    return Qn({ enonce: `${ctx} Chacun de ${n} instruments, jouant seul, produit une intensité sonore I = ${sci(I1)} W·m⁻² à l’endroit de l’auditeur. On donne I0 = 1,0 × 10⁻¹² W·m⁻².<br>Calcule le niveau sonore L d’un seul instrument, puis le niveau sonore total quand les ${n} jouent ensemble.`,
+      champs: [num('L (un instrument)', L1, 'dB'), num('L (ensemble)', Lt, 'dB', { pieges: [[n * L1, 'on multiplie le niveau en dB par le nombre d’instruments'], [L1 + 10 * n, 'on ajoute 10 dB par instrument']] })],
+      corr: [...redac({ cherche: 'le niveau sonore d’un instrument', formule: `L = 10 × log ${frac('I', 'I0')}`, an: `L = 10 × log ${frac(sci(I1), '1,0 × 10⁻¹²')}`, resultat: `L = ${f(L1)} dB` }),
+        ...redac({ cherche: 'le niveau sonore de l’ensemble', formule: `L = 10 × log ${frac('I', 'I0')} avec I = ${n} × ${sci(I1)} = ${sci(n * I1)} W·m⁻² (les intensités s’additionnent)`, an: `L = 10 × log ${frac(sci(n * I1), '1,0 × 10⁻¹²')}`, resultat: `L = ${f(Lt)} dB`, idee: '« Les dB s’additionnent. » Non : ce sont les intensités I qui s’additionnent. On calcule ensuite le niveau avec la formule.' })], inut: inut }); }
+  if (mode === 'L') { const a = fx.I ? 4 : r.pick([1, 2, 4, 5, 8]), n = fx.I ? 8 : r.pick([3, 5, 6, 7, 8, 9]), I = fx.I || a * Math.pow(10, -n), L = 10 * log10(I / I0);
+    return Qn({ enonce: `${ctx} Un son a une intensité sonore I = ${sci(I)} W·m⁻². Le seuil d’audition est I0 = 1,0 × 10⁻¹² W·m⁻².<br>Calcule le niveau sonore L.`,
+      champs: [num('L', L, 'dB', { pieges: [[10 * log10(I), 'I0 oubliée : log(I) au lieu de log(I ÷ I0)'], [I / I0, 'rapport I ÷ I0 sans le logarithme']] })],
+      corr: redac({ cherche: 'le niveau sonore L', formule: `L = 10 × log ${frac('I', 'I0')}`, unites: 'I et I0 en W·m⁻² → I ÷ I0 sans unité ; L en dB', an: `L = 10 × log ${frac(sci(I), '1,0 × 10⁻¹²')} = 10 × log (${f(I / I0)})`, resultat: `L = ${f(L)} dB`, idee: '« Je calcule 10 × I ÷ I0. » Non : il faut le logarithme du rapport, puis le multiplier par 10.' }), inut: inut }); }
+  if (mode === 'PL') { const P = r.pick([0.001, 0.004, 0.01]), S = r.pick([2, 5, 10, 20]), I = P / S, L = 10 * log10(I / I0);
+    return Qn({ enonce: `${ctx} Une puissance sonore P = ${d(P)} W traverse une surface S = ${d(S)} m². On donne I0 = 1,0 × 10⁻¹² W·m⁻².<br>Calcule l’intensité sonore I, puis le niveau sonore L.`,
+      champs: [num('I', I, 'W·m⁻²'), num('L', L, 'dB', { pieges: [[10 * log10(P / I0), 'on a pris P au lieu de I']] })],
+      corr: [...redac({ cherche: 'l’intensité sonore I', formule: `I = ${frac('P', 'S')}`, unites: 'P en W, S en m² → I en W·m⁻²', an: `I = ${frac(d(P), d(S))}`, resultat: `I = ${f(I)} W·m⁻²` }),
+        ...redac({ cherche: 'le niveau sonore L', formule: `L = 10 × log ${frac('I', 'I0')}`, an: `L = 10 × log ${frac(f(I), '1,0 × 10⁻¹²')}`, resultat: `L = ${f(L)} dB` })], inut: inut }); }
+  if (mode === 'I') { const L = fx.L || r.pick([30, 40, 50, 60, 70, 80, 90]), I = I0 * Math.pow(10, L / 10);
+    return Qn({ enonce: `${ctx} Le niveau sonore mesuré est L = ${d(L)} dB. On donne la formule L = 10 × log ${frac('I', 'I0')} avec I0 = 1,0 × 10⁻¹² W·m⁻².<br>Isole I dans cette formule, puis calcule l’intensité sonore I correspondante.`,
+      champs: [num('I', I, 'W·m⁻²', { pieges: [[L * I0, 'produit L × I0'], [I0 * L / 10, 'on divise L par 10 sans appliquer la fonction inverse du logarithme']] })],
+      corr: [...redac({ cherche: 'l’intensité sonore I (on inverse la formule de L)', formule: `L = 10 × log ${frac('I', 'I0')}`, terme: 'I',
+        isole: `on divise par 10 : ${frac('L', '10')} = log ${frac('I', 'I0')} ; on applique la fonction inverse du logarithme décimal (« 10 puissance ») : ${frac('I', 'I0')} = 10^(${frac('L', '10')}) ; on multiplie par I0 : I = I0 × 10^(${frac('L', '10')})`,
+        unites: 'I0 en W·m⁻² → I en W·m⁻²', an: `I = 1,0 × 10⁻¹² × 10^(${frac(d(L), '10')}) = 1,0 × 10⁻¹² × 10^${d(L / 10)}`, resultat: `I = ${sci(I)} W·m⁻²`, idee: '« Pour enlever le log, je divise par 10. » Non : on divise par 10, mais la fonction inverse du logarithme décimal est « 10 puissance ».' })], inut: inut }); }
+  const I = r.pick([1, 0.1, 0.01, 1e-4]), L = 10 * log10(I / I0), nom = I === 1 ? 'le seuil de douleur' : 'un son fort';
+  return Qn({ enonce: `${ctx} ${nom[0].toUpperCase() + nom.slice(1)} a une intensité sonore I = ${d(I)} W·m⁻². On donne I0 = 1,0 × 10⁻¹² W·m⁻².<br>Calcule son niveau sonore L.`,
+    champs: [num('L', L, 'dB')],
+    corr: redac({ cherche: 'le niveau sonore L', formule: `L = 10 × log ${frac('I', 'I0')}`, an: `L = 10 × log ${frac(d(I), '1,0 × 10⁻¹²')} = 10 × log (${sci(I / I0)}) = 10 × ${d(log10(I / I0))}`, resultat: `L = ${f(L)} dB` }), inut: inut });
+});
+/* M4 — loi de masse et fréquence. mode : 'm' (masse), 'f' (fréquence), 'R' (émission − réception), 'D' (isolement) */
+const fB4 = (id, mode, ctx, inut) => V(id, (r) => {
+  if (mode === 'm') { const k = r.pick([-2, -1, 1, 2, 3]), m = 100 * Math.pow(2, k), R = 40 + 4 * k;
+    return Qn({ enonce: `${ctx} Une paroi simple de masse surfacique 100 kg·m⁻² a un indice d’affaiblissement R = 40 dB à 500 Hz. Une paroi du même type a une masse surfacique de ${d(m)} kg·m⁻² (même fréquence).<br>Donne son indice d’affaiblissement R.`,
+      champs: [num('R', R, 'dB', { pieges: [[40 + 4 * (m / 100 - 1), 'on ajoute 4 dB par tranche de 100 kg·m⁻² au lieu de par doublement']] })],
+      corr: redac({ cherche: 'l’indice d’affaiblissement R de la nouvelle paroi', formule: 'loi de masse : quand la masse double, R augmente de 4 dB (quand elle est divisée par 2, R baisse de 4 dB)',
+        an: `de 100 à ${d(m)} kg·m⁻² : ${k > 0 ? k + ' doublement' + (k > 1 ? 's' : '') : (-k) + ' division' + (k < -1 ? 's' : '') + ' par 2'} → R = 40 ${k > 0 ? '+' : '−'} ${Math.abs(k)} × 4`, resultat: `R = ${d(R)} dB`, idee: '« Si la masse double, R double. » Non : R augmente de 4 dB à chaque doublement de la masse.' }), inut: inut }); }
+  if (mode === 'vit') { const k = r.pick([1, 2]), e0 = 4, R0 = r.pick([27, 28, 29]), e1 = e0 * Math.pow(2, k), m1 = e1 * 2.5, R1 = R0 + 4 * k;
+    return Qn({ enonce: `${ctx} Un vitrage simple de ${d(e0)} mm d’épaisseur a un indice d’affaiblissement R = ${d(R0)} dB à 500 Hz. On le remplace par un vitrage simple de ${d(e1)} mm d’épaisseur (même fréquence). La masse volumique du verre est dans le document.<br>Calcule la masse surfacique du nouveau vitrage (masse surfacique = épaisseur × masse volumique), puis son indice d’affaiblissement R.`,
+      schema: TB('Document : masse volumique', ['Matériau', 'ρ (kg·m⁻³)'], [['Verre', d(2500)]]),
+      champs: [num('masse surfacique', m1, 'kg·m⁻²', { pieges: [[e1 * 2500, 'épaisseur en mm non convertie en m']] }), num('R', R1, 'dB', { pieges: [[2 * R0, 'on double R quand la masse double']] })],
+      corr: [...redac({ cherche: 'la masse surfacique du nouveau vitrage', formule: 'masse surfacique = épaisseur × masse volumique', unites: `e = ${d(e1)} mm = ${d(e1 / 1000)} m ; ρ = ${d(2500)} kg·m⁻³ → masse surfacique en kg·m⁻²`, an: `masse surfacique = ${d(e1 / 1000)} × ${d(2500)}`, resultat: `masse surfacique = ${d(m1)} kg·m⁻²` }),
+        ...redac({ cherche: 'l’indice d’affaiblissement R du nouveau vitrage', formule: 'loi de masse : quand la masse double, R augmente de 4 dB', an: `de ${d(e0)} à ${d(e1)} mm : ${k} doublement${k > 1 ? 's' : ''} de l’épaisseur, donc de la masse → R = ${d(R0)} + ${k} × 4`, resultat: `R = ${d(R1)} dB`, idee: '« Si la masse double, R double. » Non : R augmente de 4 dB à chaque doublement de la masse.' })], inut: inut }); }
+  if (mode === 'f') { const k = r.pick([-1, 1, 2]), fr = 500 * Math.pow(2, k), R = 40 + 4 * k;
+    return Qn({ enonce: `${ctx} Une paroi simple de masse surfacique 100 kg·m⁻² a un indice d’affaiblissement R = 40 dB à 500 Hz. On étudie la même paroi à la fréquence f = ${d(fr)} Hz.<br>Donne son indice d’affaiblissement R à cette fréquence.`,
+      champs: [num('R', R, 'dB')],
+      corr: redac({ cherche: 'l’indice d’affaiblissement R à la nouvelle fréquence', formule: 'loi de fréquence : quand la fréquence double, R augmente de 4 dB (quand elle est divisée par 2, R baisse de 4 dB)',
+        an: `de 500 à ${d(fr)} Hz : ${Math.abs(k)} ${k > 0 ? 'doublement' + (k > 1 ? 's' : '') : 'division par 2'} → R = 40 ${k > 0 ? '+' : '−'} ${Math.abs(k)} × 4`, resultat: `R = ${d(R)} dB` }), inut: inut }); }
+  if (mode === 'R') { const Le = r.pick([90, 95, 100, 105]), Lr = r.pick([35, 40, 45, 50]), R = Le - Lr;
+    return Qn({ enonce: `${ctx} En laboratoire, on émet un bruit de ${d(Le)} dB d’un côté d’une paroi. On mesure ${d(Lr)} dB de l’autre côté.<br>Calcule l’indice d’affaiblissement R de la paroi.`,
+      champs: [num('R', R, 'dB', { pieges: [[Le + Lr, 'somme au lieu de la différence']] })],
+      corr: redac({ cherche: 'l’indice d’affaiblissement R', formule: 'R = niveau à l’émission − niveau à la réception', an: `R = ${d(Le)} − ${d(Lr)}`, resultat: `R = ${d(R)} dB` }), inut: inut }); }
+  const R = r.pick([45, 48, 52, 56]), a = r.pick([4, 5, 6, 8]), D = R - a;
+  return Qn({ enonce: `${ctx} Une paroi a un indice d’affaiblissement R = ${d(R)} dB. Mesuré sur place, le bruit passe aussi par les parois latérales : transmissions latérales a = ${d(a)} dB.<br>Calcule l’isolement D entre les deux locaux.`,
+    champs: [num('D', D, 'dB', { pieges: [[R + a, 'on ajoute les transmissions latérales au lieu de les retirer']] })],
+    corr: redac({ cherche: 'l’isolement D', formule: 'D = R − a', unites: 'R et a en dB → D en dB', an: `D = ${d(R)} − ${d(a)}`, resultat: `D = ${d(D)} dB`, idee: '« L’isolement sur place est égal à R. » Non : sur place, les transmissions latérales diminuent l’isolement : D = R − a.' }), inut: inut });
+});
+
+/* M4 — Sabine. mode : 'T' (V et A donnés), 'VT' (dimensions), 'AT' (tableau des α puis Tr), 'Ac' (A nécessaire), 'pan' (Tr avant / après) */
+const MAT = [['carrelage au sol', 0.05], ['plâtre peint au plafond', 0.1], ['murs peints', 0.1], ['fenêtres', 0.15], ['porte en bois', 0.15]];
+const schemaPlenum = () => '<svg class="schema" viewBox="0 0 320 220" width="320" role="img" aria-label="Coupe d’un plafond : dalle d’origine, plénum de 200 mm, panneau absorbant suspendu, pièce en dessous"><rect x="0" y="0" width="320" height="220" rx="8" fill="#fbf9f3"/>'
+  + '<defs><marker id="flp" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="#2e4d5e"/></marker></defs>'
+  + '<rect x="20" y="22" width="240" height="24" fill="#d9d4c7" stroke="#1c2620"/>'
+  + '<text x="140" y="38" font-family="Arial, sans-serif" font-size="12" fill="#1c2620" text-anchor="middle">Plafond d’origine</text>'
+  + '<rect x="20" y="46" width="240" height="90" fill="#e8f0f4" stroke="#2e4d5e" stroke-dasharray="4 3"/>'
+  + '<text x="140" y="96" font-family="Arial, sans-serif" font-size="13" fill="#1c2620" text-anchor="middle" font-weight="700">Plénum (air)</text>'
+  + '<rect x="20" y="136" width="240" height="14" fill="#d8b47c" stroke="#1c2620"/>'
+  + '<text x="140" y="165" font-family="Arial, sans-serif" font-size="12" fill="#1c2620" text-anchor="middle">Panneau absorbant suspendu</text>'
+  + '<text x="140" y="200" font-family="Arial, sans-serif" font-size="12" fill="#1c2620" text-anchor="middle">Pièce</text>'
+  + '<line x1="282" y1="46" x2="282" y2="136" stroke="#2e4d5e" stroke-width="1" marker-start="url(#flp)" marker-end="url(#flp)"/>'
+  + '<line x1="262" y1="46" x2="290" y2="46" stroke="#2e4d5e" stroke-dasharray="2 2"/><line x1="262" y1="136" x2="290" y2="136" stroke="#2e4d5e" stroke-dasharray="2 2"/>'
+  + '<text x="300" y="94" font-family="Arial, sans-serif" font-size="12" fill="#2e4d5e" text-anchor="middle" transform="rotate(-90 300 94)">200 mm</text></svg>';
+const textePlenum = 'Un plénum est un espace d’air entre le plafond d’origine et les panneaux suspendus. Il améliore l’absorption des panneaux.';
+const fB5 = (id, mode, ctx, inut, opt) => V(id, (r) => {
+  opt = opt || {}; const aPan = opt.plenum ? 0.9 : 0.8, dAlpha = aPan - 0.1;   /* plénum de 200 mm : αp à 500 Hz = 0,90 (source : voir rapport.md) */
+  if (mode === 'T') { let V_, A, T; for (let k = 0; k < 200; k++) { V_ = r.pick([120, 180, 240, 300, 500]); A = r.pick([12, 15, 20, 25, 30, 40]); T = 0.16 * V_ / A; if (T <= 2.5) break; }
+    return Qn({ enonce: `${ctx} Une salle a un volume V = ${d(V_)} m³ et une aire d’absorption équivalente A = ${d(A)} m².<br>Calcule son temps de réverbération Tr avec la formule de Sabine.`,
+      champs: [num('Tr', T, 's', { pieges: [[0.16 * A / V_, 'V et A inversés'], [0.16 * V_ * A, 'produit au lieu du quotient']] })],
+      corr: redac({ cherche: 'le temps de réverbération Tr', formule: `Tr = 0,16 × ${frac('V', 'A')}`, unites: 'V en m³, A en m² → Tr en s', an: `Tr = 0,16 × ${frac(d(V_), d(A))}`, resultat: `Tr = ${f(T)} s`, idee: '« Plus la salle est grande, plus Tr est petit. » Non : Tr est proportionnel au volume V (au numérateur) et diminue quand A augmente.' }), inut: inut }); }
+  if (mode === 'VT') { const L = r.pick([8, 10, 12]), l = r.pick([5, 6, 7]), h = r.pick([2.5, 3, 3.5]), A = r.pick([18, 22, 28, 35]), V_ = L * l * h, T = 0.16 * V_ / A;
+    return Qn({ enonce: `${ctx} Une salle mesure ${d(L)} m × ${d(l)} m au sol, pour ${d(h)} m de hauteur. Son aire d’absorption équivalente est A = ${d(A)} m².<br>Calcule le volume V de la salle, puis son temps de réverbération Tr.`,
+      champs: [num('V', V_, 'm³'), num('Tr', T, 's')],
+      corr: [...redac({ cherche: 'le volume V', formule: 'V = longueur × largeur × hauteur', an: `V = ${d(L)} × ${d(l)} × ${d(h)}`, resultat: `V = ${f(V_)} m³` }),
+        ...redac({ cherche: 'le temps de réverbération Tr', formule: `Tr = 0,16 × ${frac('V', 'A')}`, an: `Tr = 0,16 × ${frac(f(V_), d(A))}`, resultat: `Tr = ${f(T)} s` })], inut: inut }); }
+  if (mode === 'AT') { const L = r.pick([8, 10, 12]), l = r.pick([5, 6, 7]), h = 3, V_ = L * l * h, Sm = 2 * (L + l) * h;
+    const aS = r.pick([0.05, 0.1]), aP = r.pick([0.1, 0.15]), aM = r.pick([0.1, 0.15]);
+    const A = aS * L * l + aP * L * l + aM * Sm, T = 0.16 * V_ / A;
+    return Qn({ enonce: `${ctx} Une salle mesure ${d(L)} m × ${d(l)} m × ${d(h)} m de haut (portes et fenêtres ignorées). Les coefficients d’absorption α sont dans le document.<br>Calcule l’aire d’absorption équivalente A, puis le temps de réverbération Tr.`,
+      schema: docAlpha('Document : surfaces et coefficients d’absorption', [['Sol', L * l, aS], ['Plafond', L * l, aP], ['Murs', Sm, aM]]),
+      champs: [num('A', A, 'm²', { pieges: [[aS + aP + aM, 'on additionne les α sans les multiplier par les surfaces']] }), num('Tr', T, 's')],
+      corr: [...redac({ cherche: 'l’aire d’absorption équivalente A', formule: 'A = Σ (αi × Si)', unites: 'S en m², α sans unité → A en m²', an: `A = ${d(aS)} × ${d(L * l)} + ${d(aP)} × ${d(L * l)} + ${d(aM)} × ${d(Sm)}`, resultat: `A = ${f(A)} m²` }),
+        ...redac({ cherche: 'le temps de réverbération Tr', formule: `Tr = 0,16 × ${frac('V', 'A')} avec V = ${d(L)} × ${d(l)} × ${d(h)} = ${d(V_)} m³`, an: `Tr = 0,16 × ${frac(d(V_), f(A))}`, resultat: `Tr = ${f(T)} s` })], inut: inut }); }
+  if (mode === 'Sa') {
+    let V_, A1, T1, Tc, Ac, dA, S;
+    for (let k = 0; k < 400; k++) { V_ = r.pick([150, 200, 300, 450]); A1 = Math.round(0.16 * V_ / r.pick([1.5, 1.6, 1.7, 1.8, 1.9, 2])); T1 = 0.16 * V_ / A1; Tc = r.pick([0.6, 0.8, 1, 1.2]);
+      Ac = 0.16 * V_ / Tc; dA = Ac - A1; S = dA / dAlpha; if (T1 >= 1.5 && T1 <= 2 && T1 >= 1.3 * Tc && S >= 5 && S <= 40) break; }
+    return Qn({ enonce: `${ctx} Une salle a un volume V = ${d(V_)} m³ et une aire d’absorption équivalente A = ${d(A1)} m². Son temps de réverbération est trop long : on veut Tr = ${d(Tc)} s. Pour cela, on remplace une surface S de plafond en plâtre peint par des panneaux absorbants${opt.plenum ? ' posés avec un plénum de 200 mm' : ''}. ${opt.plenum ? textePlenum + ' ' : ''}Les coefficients α sont dans le document.<br>Calcule l’aire d’absorption équivalente A nécessaire, puis la surface S de plafond à remplacer.`,
+      schema: (opt.plenum ? schemaPlenum() : '') + TB('Document : coefficients d’absorption', ['Matériau', 'α'], [['Plâtre peint (plafond actuel)', d(0.1)], [opt.plenum ? 'Panneaux absorbants avec plénum (fiche constructeur : panneau suspendu, plénum de 200 mm, à 500 Hz)' : 'Panneaux absorbants', d(aPan)]]),
+      champs: [num('A nécessaire', Ac, 'm²', { pieges: [[Tc * V_ / 0.16, 'Tr multiplié au lieu d’être au dénominateur']] }), num('S à remplacer', S, 'm²', { pieges: [[dA / aPan, 'on ne retire pas le plafond remplacé : α panneaux seul au lieu de (α panneaux − α plâtre)'], [dA, 'on prend la variation de A comme surface, sans diviser par la différence des α']] })],
+      corr: [...redac({ cherche: 'l’aire d’absorption équivalente A nécessaire', formule: `Tr = 0,16 × ${frac('V', 'A')}`, terme: 'A', isole: `A = 0,16 × ${frac('V', 'Tr')}`, unites: 'V en m³, Tr en s → A en m²', an: `A = 0,16 × ${frac(d(V_), d(Tc))}`, resultat: `A = ${f(Ac)} m²` }),
+        ...redac({ cherche: 'la surface S de plafond à remplacer', formule: 'A après = A avant + S × (α panneaux − α plâtre)', terme: 'S', isole: `S = ${frac('A après − A avant', 'α panneaux − α plâtre')}`, unites: 'A en m², α sans unité → S en m²', an: `S = ${frac(f(Ac) + ' − ' + d(A1), d(aPan) + ' − ' + d(0.1))}`, resultat: `S = ${f(S)} m²`, idee: '« On pose les panneaux en plus du plafond. » Non : on remplace le plâtre : la surface gagne seulement (α panneaux − α plâtre).' })], inut: inut }); }
+  if (mode === 'Ac') { const V_ = r.pick([150, 200, 300, 450]), Tv = r.pick([0.6, 0.8, 1, 1.2]), A = 0.16 * V_ / Tv;
+    return Qn({ enonce: `${ctx} Une salle a un volume V = ${d(V_)} m³. On souhaite un temps de réverbération Tr = ${d(Tv)} s.<br>Calcule l’aire d’absorption équivalente A nécessaire.`,
+      champs: [num('A', A, 'm²', { pieges: [[Tv * V_ / 0.16, 'Tr multiplié au lieu d’être au dénominateur']] })],
+      corr: redac({ cherche: 'l’aire d’absorption équivalente A', formule: `Tr = 0,16 × ${frac('V', 'A')}`, terme: 'A', isole: `A = 0,16 × ${frac('V', 'Tr')}`, unites: 'V en m³, Tr en s → A en m²', an: `A = 0,16 × ${frac(d(V_), d(Tv))}`, resultat: `A = ${f(A)} m²`, idee: '« Je passe A de l’autre côté : A = Tr × V ÷ 0,16. » Non : A et Tr sont en position inverse, on isole A = 0,16 × V ÷ Tr.' }), inut: inut }); }
+  const V_ = r.pick([180, 240, 300]), A1 = r.pick([15, 20, 25]), Sp = r.pick([10, 15, 20]), a0 = 0.1, a1 = 0.8, A2 = A1 + Sp * (a1 - a0), T1 = 0.16 * V_ / A1, T2 = 0.16 * V_ / A2;
+  return Qn({ enonce: `${ctx} Une salle de volume V = ${d(V_)} m³ a une aire d’absorption équivalente A = ${d(A1)} m². On remplace ${d(Sp)} m² de plafond en plâtre peint (α = ${d(a0)}) par des panneaux absorbants (α = ${d(a1)}).<br>Calcule le temps de réverbération Tr avant, puis après la pose des panneaux.`,
+    champs: [num('Tr avant', T1, 's'), num('Tr après', T2, 's', { pieges: [[0.16 * V_ / (A1 + Sp * a1), 'on ajoute la surface des panneaux sans retirer le plafond remplacé']] })],
+    corr: [...redac({ cherche: 'Tr avant', formule: `Tr = 0,16 × ${frac('V', 'A')}`, an: `Tr = 0,16 × ${frac(d(V_), d(A1))}`, resultat: `Tr avant = ${f(T1)} s` }),
+      ...redac({ cherche: 'Tr après', formule: 'A après = A avant + S × (α panneaux − α plafond)', an: `A après = ${d(A1)} + ${d(Sp)} × (${d(a1)} − ${d(a0)}) = ${f(A2)} m² ; Tr = 0,16 × ${frac(d(V_), f(A2))}`, resultat: `Tr après = ${f(T2)} s` })], inut: inut });
+});
+
+/* M5 — diagramme de l’air humide. mode : 'x' (T, HR → x), 'hr' (T, x → HR), 'T' (x, HR → T), 'AB' (deux points), 'chauf' (x constant, on chauffe) */
+const fC1 = (id, mode, ctx, inut, fx) => V(id, (r) => {
+  fx = fx || {};
+  const L1 = 'Lecture acceptée à 1 g·kg⁻¹, 1 °C ou 5 points de HR près.';
+  if (mode === 'x') { const T = r.pick([16, 18, 20, 22, 24]), hr = r.pick([40, 50, 60, 70]), x = xe(T, hr);
+    return Qn({ enonce: `${ctx} L’air d’une pièce est à ${d(T)} °C avec une humidité relative HR = ${d(hr)} %. Lis sur le diagramme sa teneur en eau x. ${L1}`, schema: docDiag([]),
+      champs: [num('x', x, 'g·kg⁻¹', { tol: 1 / x })],
+      corr: redac({ cherche: 'la teneur en eau x de l’air', formule: 'lecture graphique : on part de la température sur l’axe horizontal, on monte jusqu’à la courbe HR donnée, puis on lit x sur l’axe vertical', an: `à ${d(T)} °C et ${d(hr)} % : x ≈ ${f(x)} g·kg⁻¹`, resultat: `x ≈ ${f(x)} g·kg⁻¹ (à 1 g·kg⁻¹ près)`, idee: '« La courbe donne la température. » Non : la température est sur l’axe horizontal ; les courbes sont les humidités relatives.' }), inut: inut }); }
+  if (mode === 'hr') { const T = r.pick([18, 20, 22, 25]), hr0 = r.pick([35, 45, 55, 65]), x = xe(T, hr0), hr = hrDe(T, x);
+    return Qn({ enonce: `${ctx} L’air est à ${d(T)} °C avec une teneur en eau x = ${d(r1(x))} g·kg⁻¹ (point A sur le diagramme). Lis son humidité relative HR. ${L1}`, schema: docDiag([{ T: T, x: r1(x), n: 'A' }]),
+      champs: [num('HR', hrDe(T, r1(x)), '%', { tol: 5 / hr, menu: ['%', 'g·kg⁻¹', '°C', 'sans unité', 'dB'] })],
+      corr: redac({ cherche: 'l’humidité relative HR au point A', formule: 'lecture graphique : le point A se place entre deux courbes d’humidité relative ; on lit celle qui l’entoure', an: `à ${d(T)} °C et x = ${d(r1(x))} g·kg⁻¹ : HR ≈ ${f(hrDe(T, r1(x)))} %`, resultat: `HR ≈ ${f(hrDe(T, r1(x)))} % (à 5 points près)` }), inut: inut }); }
+  if (mode === 'T') { const hr = r.pick([40, 50, 60]), T0 = r.pick([18, 20, 22, 24]), x = r1(xe(T0, hr)), T = tDe(x, hr);
+    return Qn({ enonce: `${ctx} Un air contient x = ${d(x)} g·kg⁻¹ d’eau et son humidité relative est HR = ${d(hr)} %. Lis sur le diagramme sa température. ${L1}`, schema: docDiag([]),
+      champs: [num('T', T, '°C', { tol: 1 / T })],
+      corr: redac({ cherche: 'la température de l’air', formule: 'lecture graphique : on part de x sur l’axe vertical, on va jusqu’à la courbe HR donnée, puis on descend lire la température', an: `x = ${d(x)} g·kg⁻¹ et HR = ${d(hr)} % : T ≈ ${f(T)} °C`, resultat: `T ≈ ${f(T)} °C (à 1 °C près)` }), inut: inut }); }
+  if (mode === 'ABC') { const P = [[r.pick([16, 18]), r.pick([40, 50])], [r.pick([22, 24]), r.pick([60, 70])], [r.pick([28, 30]), r.pick([30, 40])]], X = P.map((q) => xe(q[0], q[1]));
+    return Qn({ enonce: `${ctx} Trois masses d’air sont étudiées : A à ${d(P[0][0])} °C avec HR = ${d(P[0][1])} % ; B à ${d(P[1][0])} °C avec HR = ${d(P[1][1])} % ; C à ${d(P[2][0])} °C avec HR = ${d(P[2][1])} %. Lis sur le diagramme la teneur en eau x de chaque point. ${L1}`, schema: docDiag([]),
+      champs: X.map((x, i) => num('x (point ' + 'ABC'[i] + ')', x, 'g·kg⁻¹', { tol: 1 / x })),
+      corr: P.flatMap((q, i) => redac({ cherche: 'x du point ' + 'ABC'[i], formule: 'lecture graphique (température, puis courbe HR, puis axe vertical)', an: `${d(q[0])} °C et ${d(q[1])} %`, resultat: `x ≈ ${f(X[i])} g·kg⁻¹` })), inut: inut }); }
+  if (mode === 'AB') { const TA = r.pick([18, 20]), hA = r.pick([40, 50]), TB_ = r.pick([24, 26]), hB = r.pick([60, 70]), xA = xe(TA, hA), xB = xe(TB_, hB);
+    return Qn({ enonce: `${ctx} Deux pièces ont l’air suivant : pièce A à ${d(TA)} °C avec HR = ${d(hA)} % ; pièce B à ${d(TB_)} °C avec HR = ${d(hB)} %. Lis sur le diagramme la teneur en eau x de chacune. ${L1}`, schema: docDiag([]),
+      champs: [num('x (pièce A)', xA, 'g·kg⁻¹', { tol: 1 / xA }), num('x (pièce B)', xB, 'g·kg⁻¹', { tol: 1 / xB })],
+      corr: [...redac({ cherche: 'x de la pièce A', formule: 'lecture graphique (température, puis courbe HR, puis axe vertical)', an: `${d(TA)} °C et ${d(hA)} %`, resultat: `x ≈ ${f(xA)} g·kg⁻¹` }),
+        ...redac({ cherche: 'x de la pièce B', formule: 'lecture graphique', an: `${d(TB_)} °C et ${d(hB)} %`, resultat: `x ≈ ${f(xB)} g·kg⁻¹` })], inut: inut }); }
+  const Te = fx.Te || r.pick([2, 4, 6]), he = fx.he || r.pick([80, 85, 90]), Ti = fx.Ti || r.pick([19, 20, 21]), x = xe(Te, he), hr = hrDe(Ti, x);
+  return Qn({ enonce: `${ctx} L’air extérieur est à ${d(Te)} °C avec HR = ${d(he)} %. Il entre dans le logement et est chauffé à ${d(Ti)} °C sans que sa teneur en eau change.<br>Lis sur le diagramme son humidité relative HR à ${d(Ti)} °C. ${L1}`, schema: docDiag([]),
+    champs: [num('HR', hr, '%', { tol: 5 / hr, menu: ['%', 'g·kg⁻¹', '°C', 'sans unité', 'dB'] })],
+    corr: redac({ cherche: 'l’humidité relative HR de l’air chauffé', formule: 'chauffer l’air ne change pas sa teneur en eau x : on lit d’abord x à l’extérieur, puis on reste à la même hauteur et on se place à la nouvelle température',
+      an: `à ${d(Te)} °C et ${d(he)} % : x ≈ ${f(x)} g·kg⁻¹ ; à ${d(Ti)} °C et x constant : HR ≈ ${f(hr)} %`, resultat: `HR ≈ ${f(hr)} % (à 5 points près)`, idee: '« L’humidité relative reste la même quand on chauffe. » Non : x reste constant, mais HR baisse car l’air chaud peut contenir plus d’eau.' }), inut: inut });
+});
+
+/* M6 — uniformité d’éclairement : U = Emin ÷ Emoy. mode : 'mesures' (liste → Emoy, U), 'U' (Emin et Emoy donnés), 'Emin' (U et Emoy donnés) */
+const fC2 = (id, mode, ctx, inut) => V(id, (r) => {
+  if (mode === 'mesures') { const n = r.pick([4, 5, 6]), base = r.pick([300, 400, 500]), E = []; for (let i = 0; i < n; i++) E.push(base + r.int(-12, 6, 1) * 10);
+    const moy = E.reduce((a, b) => a + b, 0) / n, mn = Math.min(...E), U = mn / moy;
+    return Qn({ enonce: `${ctx} On mesure l’éclairement en ${n} points d’un plan de travail, avec un luxmètre : ${E.map((e, i) => `P${i + 1} = ${d(e)} lx`).join(' ; ')}.<br>Calcule l’éclairement moyen Emoy, puis l’uniformité d’éclairement U.`,
+      champs: [num('Emoy', moy, 'lx'), num('U', U, 'sans unité', { pieges: [[mn / Math.max(...E), 'Emin ÷ Emax au lieu de Emin ÷ Emoy']] })],
+      corr: [...redac({ cherche: 'l’éclairement moyen Emoy', formule: `Emoy = ${frac('somme des éclairements', 'nombre de points')}`, an: `Emoy = ${frac(E.map(d).join(' + '), d(n))}`, resultat: `Emoy = ${f(moy)} lx` }),
+        ...redac({ cherche: 'l’uniformité d’éclairement U', formule: `U = ${frac('Emin', 'Emoy')}`, unites: 'Emin et Emoy en lx → U sans unité', an: `U = ${frac(d(mn), f(moy))}`, resultat: `U = ${f(U)}`, idee: '« L’uniformité, c’est Emax ÷ Emin. » Non : U = éclairement minimum ÷ éclairement moyen.' })], inut: inut }); }
+  if (mode === 'U') { const Em = r.pick([300, 400, 500]), mn = Em - r.pick([60, 80, 100, 150]), U = mn / Em;
+    return Qn({ enonce: `${ctx} Dans une salle, l’éclairement moyen est Emoy = ${d(Em)} lx et l’éclairement minimum Emin = ${d(mn)} lx.<br>Calcule l’uniformité d’éclairement U.`,
+      champs: [num('U', U, 'sans unité', { pieges: [[Em / mn, 'quotient inversé']] })],
+      corr: redac({ cherche: 'l’uniformité d’éclairement U', formule: `U = ${frac('Emin', 'Emoy')}`, unites: 'Emin et Emoy en lx → U sans unité', an: `U = ${frac(d(mn), d(Em))}`, resultat: `U = ${f(U)}` }), inut: inut }); }
+  const Em = r.pick([300, 400, 500]), U = r.pick([0.6, 0.7, 0.8]), mn = U * Em;
+  return Qn({ enonce: `${ctx} L’éclairement moyen d’un plan de travail est Emoy = ${d(Em)} lx et son uniformité d’éclairement est U = ${d(U)}.<br>Calcule l’éclairement minimum Emin.`,
+    champs: [num('Emin', mn, 'lx', { pieges: [[Em / U, 'division au lieu du produit']] })],
+    corr: redac({ cherche: 'l’éclairement minimum Emin', formule: `U = ${frac('Emin', 'Emoy')}`, terme: 'Emin', isole: 'Emin = U × Emoy', unites: 'Emoy en lx, U sans unité → Emin en lx', an: `Emin = ${d(U)} × ${d(Em)}`, resultat: `Emin = ${f(mn)} lx` }), inut: inut });
+});
+
+return {
+  A1: [ V('A1-e1', () => ({ fields: [formules(['lam', 'fT'])] })), V('A1-e2', () => ({ fields: [formules(['cc', 'Tf'])] })), V('A1-e3', () => ({ fields: [formules(['lamT', 'fc'])] })),
+    V('A1-e4', () => ({ fields: [formules(['lam', 'Tf'])] })), V('A1-e5', () => ({ fields: [formules(['fT', 'cc'])] })), V('A1-e6', () => ({ fields: [formules(['lamT', 'fT'])] })) ],
+  A2: [ V('A2-e1', () => ({ fields: [formules(['I', 'PE'])] })), V('A2-e2', () => ({ fields: [formules(['P', 'EP'])] })), V('A2-e3', () => ({ fields: [formules(['S', 'dt'])] })),
+    V('A2-e4', () => ({ fields: [formules(['I', 'EP'])] })), V('A2-e5', () => ({ fields: [formules(['P', 'dt'])] })), V('A2-e6', () => ({ fields: [formules(['S', 'PE'])] })) ],
+  A3: [ V('A3-e1', () => ({ fields: [formules(['L', 'I'])] })), V('A3-e2', () => ({ fields: [formules(['L', 'P'])] })), V('A3-e3', () => ({ fields: [formules(['L', 'LR'])] })),
+    V('A3-e4', () => ({ fields: [formules(['L', 'S'])] })), V('A3-e5', () => ({ fields: [formules(['I', 'LR'])] })), V('A3-e6', () => ({ fields: [formules(['P', 'LE'])] })) ],
+  A4: [ V('A4-e1', () => ({ fields: [formules(['Tr', 'Asum'])] })), V('A4-e2', () => ({ fields: [formules(['Tr', 'rat'])] })), V('A4-e3', () => ({ fields: [formules(['Asum', 'rat'])] })),
+    V('A4-e4', () => ({ fields: [formules(['Vs', 'Asum'])] })), V('A4-e5', () => ({ fields: [formules(['Atr', 'rat'])] })), V('A4-e6', () => ({ fields: [formules(['Tr', 'Vs'])] })) ],
+  B1: [
+    fB1('B1-air', 'la', 0, 'Le « la » du diapason', ['La température de la pièce est de 20 °C.', 'la température de la pièce (la célérité du document est donnée à 20 °C)']),
+    fB1('B1-eau', 'lam', 1, 'Un signal de sonar', ['Le bateau mesure 12 m de long.', 'la longueur du bateau']),
+    fB1('B1-beton', 'lam', 2, 'Une vibration', ['La dalle de béton mesure 20 cm d’épaisseur.', 'l’épaisseur de la dalle']),
+    fB1('B1-T', 'lamT', 0, 'Un signal sonore dont on a relevé la période sur l’écran d’un oscilloscope. Il', ['L’oscilloscope est posé sur une paillasse.', 'l’emplacement de l’oscilloscope']),
+    fB1('B1-acier', 'lamT', 3, 'Une onde sonore dans une poutre', ['La poutre mesure 4 m.', 'la longueur de la poutre']),
+    fB1('B1-f', 'f', 0, 'Un son de sirène', ['Le véhicule roule à 30 km·h⁻¹.', 'la vitesse du véhicule']) ],
+  B2: [
+    fB2('B2-classe', 'sph', 'Alarme électronique.', ['L’alarme est fixée sur un mur de 6 m de large.', 'la largeur du mur']),
+    fB2('B2-tympan', 'Icm', 'Au cours d’un concert.', ['Le concert dure deux heures.', 'la durée du concert']),
+    fB2('B2-fenetre', 'P', 'Devant la fenêtre d’un logement.', ['La fenêtre est en double vitrage.', 'le type de vitrage']),
+    fB2('B2-haut-parleur', 'S', 'Autour d’un haut-parleur.', ['Le haut-parleur est posé sur une étagère.', 'l’emplacement du haut-parleur']),
+    fB2('B2-energie', 'EI', 'Dans un atelier.', ['L’atelier est ouvert de 8 h à 17 h.', 'les horaires de l’atelier']),
+    fB2('B2-bureau', 'sph', 'Haut-parleur.', ['Il y a douze postes de travail dans la salle.', 'le nombre de postes de travail']) ],
+  B3: [
+    fB3('B3-conversation', 'L', 'Dans une cuisine, un lave-vaisselle fonctionne.', ['La cuisine compte 40 couverts.', 'le nombre de couverts'], { I: 4e-8 }),
+    fB3('B3-PL', 'PL', 'Sur un chantier.', ['Le chantier dure huit mois.', 'la durée du chantier']),
+    fB3('B3-inverse', 'I', 'Près d’une route.', ['La route est limitée à 50 km·h⁻¹.', 'la vitesse limite de la route']),
+    fB3('B3-seuil', 'seuil', 'Au laboratoire d’acoustique.', ['Le laboratoire est au deuxième étage.', 'l’étage du laboratoire']),
+    fB3('B3-cantine', 'L', 'Dans une cantine scolaire.', ['La cantine accueille 300 élèves.', 'le nombre d’élèves']),
+    fB3('B3-machine', 'PL', 'Dans un local technique.', ['Le local mesure 3 m de haut.', 'la hauteur du local']) ],
+  B4: [
+    fB4('B4-masse', 'm', 'Pour un mur séparatif entre deux logements.', ['La cloison mesure 2,5 m de haut.', 'la hauteur de la cloison']),
+    fB4('B4-freq', 'f', 'Pour une paroi donnant sur la rue.', ['La rue est à sens unique.', 'le sens de circulation de la rue']),
+    fB4('B4-lab', 'R', 'Dans un laboratoire d’essais.', ['L’essai dure une heure.', 'la durée de l’essai']),
+    fB4('B4-iso', 'D', 'Entre deux logements.', ['Les logements sont au troisième étage.', 'l’étage des logements']),
+    fB4('B4-masse2', 'm', 'Pour une cloison de distribution.', ['Le mur est enduit de plâtre.', 'l’enduit du mur']),
+    fB4('B4-lab2', 'R', 'Pour une porte palière.', ['La porte est peinte en gris.', 'la couleur de la porte']) ],
+  B5: [
+    fB5('B5-simple', 'T', 'Dans une salle de réunion.', ['La salle a deux fenêtres.', 'le nombre de fenêtres']),
+    fB5('B5-dim', 'VT', 'Dans un amphithéâtre.', ['L’amphithéâtre compte 150 places.', 'le nombre de places']),
+    fB5('B5-alpha', 'AT', 'Dans une salle de classe.', ['La classe est au rez-de-chaussée.', 'l’étage de la classe']),
+    fB5('B5-besoin', 'Ac', 'Dans une salle de musique.', ['La salle sert aussi de salle d’étude.', 'l’usage secondaire de la salle']),
+    fB5('B5-panneaux', 'pan', 'Dans une salle des fêtes.', ['La salle a un parquet en chêne.', 'le revêtement du sol']),
+    fB5('B5-adapter', 'Sa', 'Dans un gymnase.', ['Le gymnase est ouvert au public le week-end.', 'les horaires du gymnase']),
+    fB5('B5-adapter-plenum', 'Sa', 'Dans une médiathèque.', ['La médiathèque propose 12 000 ouvrages.', 'le nombre d’ouvrages'], { plenum: true }) ],
+  C1: [
+    fC1('C1-x', 'x', 'Dans un logement.', ['La pièce mesure 12 m².', 'la surface de la pièce']),
+    fC1('C1-hr', 'hr', 'Dans une chambre.', ['La chambre est orientée au nord.', 'l’orientation de la chambre']),
+    fC1('C1-T', 'T', 'Dans un bureau.', ['Le bureau est occupé par deux personnes.', 'le nombre d’occupants']),
+    fC1('C1-AB', 'ABC', 'Dans une maison.', ['La maison date de 1990.', 'l’année de construction']),
+    fC1('C1-chauf', 'chauf', 'En hiver.', ['Le logement est chauffé au gaz.', 'le mode de chauffage']),
+    fC1('C1-x2', 'x', 'Dans une salle de bains.', ['La salle de bains a une fenêtre.', 'la présence d’une fenêtre']) ],
+  C2: [
+    fC2('C2-mesures', 'mesures', 'Dans une salle de classe.', ['La salle est éclairée par des tubes fluorescents.', 'le type de luminaires']),
+    fC2('C2-U', 'U', 'Dans un hall de production.', ['Le hall mesure 200 m².', 'la surface du hall']),
+    fC2('C2-Emin', 'Emin', 'Dans un open space.', ['Le bureau a une fenêtre au sud.', 'l’orientation du bureau']),
+    fC2('C2-mesures2', 'mesures', 'Dans une bibliothèque.', ['La bibliothèque compte 5 000 livres.', 'le nombre de livres']),
+    fC2('C2-U2', 'U', 'Dans un gymnase.', ['Le gymnase mesure 8 m de haut.', 'la hauteur du gymnase']),
+    fC2('C2-mesures3', 'mesures', 'Sur un plan de travail de cuisine.', ['La cuisine a un sol en carrelage.', 'le revêtement du sol']) ],
+  D1: [
+    Qc('D1-HR', 'Selon le cours, l’inconfort dû à l’humidité apparaît quand l’humidité relative est :', 'inférieure à 30 % ou supérieure à 70 %', ['inférieure à 50 % ou supérieure à 60 %', 'inférieure à 10 % ou supérieure à 90 %', 'différente de 50 %']),
+    Qc('D1-op', 'La température opérative (ressentie) se calcule à peu près comme :', 'la moyenne de la température de l’air et de celle des parois', ['la température de l’air seulement', 'la somme de la température de l’air et de celle des parois', 'la température de la paroi la plus chaude']),
+    Qc('D1-vit', 'À l’intérieur d’un bâtiment, l’effet de la vitesse de l’air sur le confort est négligeable tant qu’elle ne dépasse pas :', '0,2 m·s⁻¹', ['2 m·s⁻¹', '0,02 m·s⁻¹', '5 m·s⁻¹']),
+    Qc('D1-lux', 'L’éclairement, mesuré avec un luxmètre, s’exprime en :', 'lux (lx)', ['candela par mètre carré (cd·m⁻²)', 'décibel (dB)', 'hertz (Hz)']),
+    Qc('D1-IRC', 'L’indice de rendu des couleurs (IRC) de la lumière naturelle vaut :', '100', ['0', '50', '10']),
+    Qc('D1-silence', 'Selon le cours, l’absence totale de bruit (moins de 30 dB) est :', 'inconfortable (anxiogène)', ['le meilleur confort acoustique', 'sans effet sur le confort', 'obligatoire dans une chambre']) ],
+  D2: [
+    Qc('D2-rat', 'Une onde sonore arrive sur une paroi : une part r est réfléchie, une part a est absorbée, une part t est transmise. On a :', 'r + a + t = 1', ['r + a + t = 0', 'r × a × t = 1', 'r + a = t']),
+    Qc('D2-aerien', 'Un bruit de voisinage transmis par l’air à travers une cloison est un bruit :', 'aérien', ['solidien', 'de réverbération', 'rose']),
+    Qc('D2-solidien', 'Un bruit de pas à l’étage, transmis par la structure du plancher, est un bruit :', 'solidien (bruit de choc)', ['aérien', 'de réverbération', 'rose']),
+    Qc('D2-masse', 'D’après la loi de masse, plus une paroi simple est lourde :', 'plus son indice d’affaiblissement R est grand', ['plus son indice d’affaiblissement R est petit', 'plus la célérité du son y est grande', 'plus son temps de réverbération est grand']),
+    Qc('D2-alpha1', 'Si le coefficient d’absorption α d’un matériau tend vers 1, le matériau :', 'absorbe presque toute l’énergie : il est absorbant', ['réfléchit presque toute l’énergie : il est réverbérant', 'transmet presque toute l’énergie', 'n’a aucun effet sur le son']),
+    Qc('D2-Tr', 'Le temps de réverbération Tr est le temps mis par le niveau sonore pour décroître de :', '60 dB', ['6 dB', '20 dB', '120 dB']) ],
+  D3: [
+    Qc('D3-aud', 'Le domaine des sons audibles pour l’être humain va de :', '20 Hz à 20 000 Hz', ['2 Hz à 2 000 Hz', '200 Hz à 200 000 Hz', '0 dB à 20 000 dB']),
+    Qc('D3-infra', 'Un son de fréquence inférieure à 20 Hz est un :', 'infrason', ['ultrason', 'son aigu', 'bruit rose']),
+    Qc('D3-seuil', 'Le seuil d’audition théorique correspond à un niveau sonore de :', '0 dB', ['120 dB', '1 dB', '60 dB']),
+    Qc('D3-douleur', 'Le seuil de douleur correspond à un niveau sonore d’environ :', '120 dB', ['0 dB', '60 dB', '12 dB']),
+    Qc('D3-octave', 'Deux notes sont à l’octave si leurs fréquences sont :', 'l’une le double de l’autre', ['égales', 'séparées de 20 Hz', 'dans un rapport de 10']),
+    Qc('D3-dBA', 'Le décibel A, dB(A), tient compte :', 'de la sensibilité de l’oreille humaine selon la fréquence', ['de la température de l’air', 'de la masse de la paroi', 'de la durée du bruit']) ],
+};
+
+})(K);
+
+/* ========================================================================= */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const RELIEE = SHEET_WEBAPP_URL.indexOf('COLLE_ICI') === -1;
+  const FICHIER_LOCAL = location.protocol === 'file:';
+  const R0 = K.rng(null);
+  const S = { jeton: null, eleve: null, mode: null, ticket: null, questions: [], debut: 0, envoye: false, apercu: false, ens: null };
+  const v2 = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+
+  /* ---------- dissuasion anti-copie / sorties de page ---------- */
+  document.addEventListener('copy', (e) => e.preventDefault());
+  document.addEventListener('paste', (e) => { if (S.mode === 'evaluation' && !S.envoye) e.preventDefault(); });
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  let sorties = 0, horsMs = 0, horsDebut = null;
+  const sortir = () => { if (S.questions.length && !S.envoye && !horsDebut) { horsDebut = Date.now(); sorties++; } };
+  const enEval = () => S.mode === 'evaluation' && S.questions.length && !S.envoye;
+  let minuteRetour = null;
+  const montrerRetour = (txt) => { const r = $('retour-sortie'); r.textContent = txt; r.hidden = false; clearTimeout(minuteRetour); minuteRetour = setTimeout(() => { r.hidden = true; }, 6000); };
+  const revenir = () => {
+    if (horsDebut) {
+      const d = Date.now() - horsDebut; horsMs += d; horsDebut = null;
+      if (enEval()) montrerRetour(`Sortie n° ${sorties} enregistrée (${Math.max(1, Math.round(d / 1000))} s hors de la page) et transmise à ton professeur.`);
+    }
+  };
+  /* 09/12 : alerte visuelle quand la souris quitte la page (ordinateur) */
+  document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 5 && enEval()) $('alerte-sortie').hidden = false; });
+  document.addEventListener('mouseover', () => { $('alerte-sortie').hidden = true; });
+  /* 09/12 : la touche « Impr. écran » est comptée comme une sortie (ordinateur ; impossible à bloquer depuis une page web) */
+  document.addEventListener('keyup', (e) => { if (e.key === 'PrintScreen' && enEval()) { sorties++; try { navigator.clipboard.writeText(''); } catch (x) {} montrerRetour(`Capture d’écran repérée : comptée comme sortie n° ${sorties} et transmise à ton professeur.`); } });
+  /* 09/12 : impression (Ctrl+P) : page vide, comptée comme une sortie */
+  window.addEventListener('beforeprint', () => { if (enEval()) sorties++; });
+  document.addEventListener('visibilitychange', () => (document.hidden ? sortir() : revenir()));
+  window.addEventListener('blur', sortir); window.addEventListener('focus', revenir);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && S.questions.length) e.preventDefault(); });
+
+  /* ---------- stockage léger (confort seulement) ---------- */
+  const lire = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* indisponible */ } };
+  const lireL = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrireL = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* indisponible */ } };
+
+  /* ---------- échanges avec le script Google ---------- */
+  function appel(corps) {
+    return fetch(SHEET_WEBAPP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) }).then((res) => res.json());
+  }
+  /** Journal de consultation (sans attendre la réponse) */
+  function journal(evenement, detail) {
+    if (!RELIEE || S.apercu || !S.jeton) return;
+    appel({ action: 'journal', jeton: S.jeton, evenement: evenement, detail: detail || '', appareil: navigator.userAgent.slice(0, 120) }).catch(() => {});
+  }
+
+  /* ---------- nombres ---------- */
+  function lireNombre(raw) {
+    if (raw == null) return NaN;
+    let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/−/g, '-');
+    if (!s) return NaN;
+    const sci = s.match(/^([+-]?[0-9]*[.,]?[0-9]+)(?:[x×*]10\^?|e)([+-]?[0-9]+)$/i);
+    if (sci) return parseFloat(sci[1].replace(',', '.')) * Math.pow(10, parseInt(sci[2], 10));
+    if (!/^[+-]?[0-9]*[.,]?[0-9]+$/.test(s)) return NaN;
+    return parseFloat(s.replace(',', '.'));
+  }
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- tirage d'un sujet ---------- */
+  function tirer(banque, mode) {
+    /* 15/12/2026 : en évaluation, le tirage suit la « graine » donnée par le serveur : l'élève retrouve le même sujet s'il revient */
+    const r = (mode === 'evaluation' && S.graine) ? K.rng(S.graine) : R0;
+    return SLOTS.map((slot) => {
+      const pot = banque[slot.id];
+      let idx = Math.floor(r.rnd() * pot.length);
+      if (mode === 'entrainement' && pot.length > 1) {
+        const cle = 'seq4.dernier.' + slot.id, prec = lireL(cle);
+        let essais = 0;
+        while (pot[idx].id === prec && essais++ < 20) idx = Math.floor(r.rnd() * pot.length);
+        ecrireL(cle, pot[idx].id);
+      }
+      const v = pot[idx];
+      const q = v.fn(r);
+      q.fields.forEach((f) => {
+        if (f.kind === 'qcm') { f.bonne = f.options[0]; f.ordre = r.shuffle(f.options); }
+        if (f.kind === 'num') f.menuOrdre = r.shuffle(f.menu);
+      });
+      return { slot: slot, variante: v.id, q: q };
+    });
+  }
+
+  /* ---------- affichage du sujet ---------- */
+  function optionsHtml(liste, vide) { return `<option value="">${vide}</option>` + liste.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join(''); }
+  function rendreFormule(f, qi, fi) {
+    return f.lignes.map((l, li) => {
+      const toks = l.t.map((j, ti) => {
+        const base = `q${qi}f${fi}l${li}t${ti}`;
+        const menuU = j.sansUnite ? '' : `<select class="u" id="${base}u" aria-label="unité">${optionsHtml(K.MENU_UNITES_FORMULE, 'unité')}</select>`;
+        if (j.fixe != null) return `<span class="tok"><span class="sym-fixe">${esc(j.fixe)}</span>${menuU}</span>`;
+        if (j.sym != null) return `<span class="tok"><select id="${base}v" aria-label="symbole">${optionsHtml(K.SYMBOLES, '…')}</select>${menuU}</span>`;
+        if (j.op != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="opération">${optionsHtml(K.OPS, '?')}</select></span>`;
+        if (j.rel != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="relation">${optionsHtml(K.RELS, '?')}</select></span>`;
+        if (j.coef != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="coefficient">${optionsHtml(K.COEFS, '?')}</select></span>`;
+        return `<span class="tok txt">${esc(j.txt)}</span>`;
+      }).join('');
+      return `<div class="formule" id="q${qi}f${fi}l${li}"><div class="titre">${esc(l.titre)}</div><div class="toks">${toks}</div><div class="apercu" id="q${qi}f${fi}l${li}ap" aria-live="polite"></div></div>`;
+    }).join('');
+  }
+  /* Ordre d'affichage (05/12/2026, demande de l'enseignant) : cours, puis formules, puis traction, puis descente de charges.
+     L'ordre des questions dans le sujet (et donc des colonnes du Sheet) ne change pas : seul l'affichage suit ORDRE_PARTIES. */
+  const ORDRE_PARTIES = ['D', 'A', 'B', 'C'];
+  function ordreAffichage() {
+    const idx = S.questions.map((_, i) => i);
+    idx.sort((a, b) => ORDRE_PARTIES.indexOf(S.questions[a].slot.partie) - ORDRE_PARTIES.indexOf(S.questions[b].slot.partie) || a - b);
+    S.num = {}; idx.forEach((qi, k) => { S.num[qi] = k + 1; });
+    return idx;
+  }
+  function rendre() {
+    let html = '', partie = null;
+    ordreAffichage().forEach((qi) => {
+      const it = S.questions[qi];
+      const sl = it.slot, q = it.q;
+      if (sl.partie !== partie) { partie = sl.partie; html += `<h2><span class="lettre">${ORDRE_PARTIES.indexOf(partie) + 1}</span>${esc(PARTIES[partie])}</h2>`; }   // parties numérotées 1 à 4 dans l'ordre d'affichage
+      let corps = '';
+      if (q.enonce) corps += `<p class="q-enonce">${q.enonce}</p>`;
+      else if (q.fields[0].kind === 'formule') corps += `<p class="q-enonce">Complète chaque formule avec les menus (symboles, opération, coefficient ou signe), puis choisis l’<b>unité</b> sous chaque grandeur.</p>`;
+      if (q.schema) corps += `<figure class="fig">${q.schema}</figure>`;
+      q.fields.forEach((f, fi) => {
+        const id = `q${qi}f${fi}`;
+        if (f.kind === 'num') corps += `<div class="champ"><span class="lbl">${esc(f.label)} =</span><div class="ligne-rep"><input type="text" id="${id}v" inputmode="decimal" autocomplete="off" aria-label="valeur de ${esc(f.label)}"><select id="${id}u" aria-label="unité de ${esc(f.label)}">${optionsHtml(f.menuOrdre, 'unité ?')}</select></div></div>`;
+        if (f.kind === 'qcm') corps += `<div class="champ">${q.enonce ? `<span class="lbl">${esc(f.label)}</span>` : `<p class="q-enonce" style="margin:0"><b>${esc(f.label)}</b></p>`}<div class="qcm">${f.ordre.map((o, oi) => `<label><input type="radio" name="${id}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}</div></div>`;
+        if (f.kind === 'formule') corps += rendreFormule(f, qi, fi);
+      });
+      html += `<div class="card q" id="q${qi}"><div class="q-head"><span class="q-num">Question ${S.num[qi]} · ${esc(sl.titre)}</span><span class="q-pts">${v2(sl.pts)} pt${sl.pts > 1 ? 's' : ''}</span></div>${corps}<div class="fb" id="q${qi}fb"></div><div id="q${qi}voir"></div><div class="corr" id="q${qi}corr"></div></div>`;
+    });
+    $('quiz').innerHTML = html;
+    $('quiz').hidden = false; $('zone-envoi').hidden = false; $('pb').hidden = false;
+    majProgression();
+  }
+
+  /* ---------- lecture des réponses ---------- */
+  function reponses(qi) {
+    const q = S.questions[qi].q;
+    return q.fields.map((f, fi) => {
+      const id = `q${qi}f${fi}`;
+      if (f.kind === 'num') return { v: $(id + 'v').value, u: $(id + 'u').value };
+      if (f.kind === 'qcm') { const c = document.querySelector(`input[name="${id}"]:checked`); return { v: c ? f.ordre[+c.value] : '' }; }
+      return f.lignes.map((l, li) => l.t.map((j, ti) => {
+        const base = `${id}l${li}t${ti}`, ev = $(base + 'v'), eu = $(base + 'u');
+        return { v: ev ? ev.value : null, u: eu ? eu.value : null };
+      }));
+    });
+  }
+  function repondu(qi) {
+    return reponses(qi).every((rep, fi) => {
+      const f = S.questions[qi].q.fields[fi];
+      if (f.kind === 'num') return rep.v.trim() !== '' && !isNaN(lireNombre(rep.v)) && rep.u !== '';   // 05/12 : une valeur illisible (« abc », « 12 kN ») ne compte pas comme remplie
+      if (f.kind === 'qcm') return rep.v !== '';
+      return rep.every((ligne) => ligne.every((t) => (t.v === null || t.v !== '') && (t.u === null || t.u !== '')));
+    });
+  }
+  /* 10/12/2026 : progression en direct (évaluation notée seulement) : questions répondues et points sur ces questions,
+     envoyés au plus toutes les 5 s. Le professeur les voit dans son tableau de bord ; l'élève ne voit rien. */
+  let progT = null, progDernier = '';
+  /* 15/12/2026 : brouillon. Toutes les réponses saisies sont envoyées avec la progression, pour que l'élève reprenne sa copie
+     s'il ferme la page, et pour que le professeur ait une copie ramassée à la fermeture de l'épreuve. */
+  function instantane() {
+    const m = {};
+    document.querySelectorAll('#quiz input[type=text], #quiz select').forEach((el) => { if (/^q\d/.test(el.id) && el.value !== '') m[el.id] = el.value; });
+    document.querySelectorAll('#quiz input[type=radio]:checked').forEach((el) => { m['@' + el.name] = el.value; });
+    return m;
+  }
+  function copieCalculee(res) {
+    const total = res.reduce((a, c) => a + c.pts, 0), note = Math.round(10 * 20 * total / TOTAL_BAREME) / 10;
+    const parties = {}; Object.keys(PARTIES).forEach((p) => { parties[p] = { pts: 0, max: 0 }; });
+    res.forEach((c) => { parties[c.it.slot.partie].pts += c.pts; parties[c.it.slot.partie].max += c.max; });
+    return { mode: 'evaluation', note: note, total: total, parties: parties,
+      questions: res.map((c) => ({ slot: c.it.slot.id, variante: c.it.variante, pts: c.pts, max: c.max,
+        detail: c.champs.map((x, i) => `${c.it.q.fields[i].label || 'formules'} : ${x.reponse} (attendu ${x.attendu})${x.nature ? ' [' + x.nature + ']' : ''}`).join(' || ').slice(0, 600),
+        erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: String(x.reponse).slice(0, 80), attendu: String(x.attendu).slice(0, 80) })).filter((x) => x.nature).slice(0, 4) })),
+      dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
+  }
+  function finEpreuve(ramassee) {
+    if (S.fin) return;
+    S.fin = true; S.envoye = true;
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });
+    $('b-envoi').disabled = true;
+    $('alerte-fin').textContent = ramassee ? 'L’épreuve est terminée : ta copie a été ramassée et enregistrée telle quelle. Elle ne peut plus être modifiée.' : 'L’épreuve est terminée : tu ne peux plus envoyer ta copie. Vois ton professeur.';
+    $('alerte-fin').hidden = false; window.scrollTo(0, 0);
+  }
+  function restaurer(txt) {
+    let o; try { o = JSON.parse(txt); } catch (e) { return; }
+    const m = o.m || {};
+    Object.keys(m).forEach((k) => {
+      if (k[0] === '@') { const rb = Array.from(document.querySelectorAll('#quiz input[type=radio]')).find((x) => x.name === k.slice(1) && x.value === m[k]); if (rb) rb.checked = true; }
+      else if (/^q\d/.test(k)) { const el = document.getElementById(k); if (el) el.value = m[k]; }
+    });
+    S.debut = Date.now() - (Number(o.t) || 0) * 1000; sorties = Number(o.s) || 0; horsMs = Number(o.h) || 0;
+    majProgression();
+    montrerRetour('Ta copie a été retrouvée : tu reprends là où tu en étais.');
+  }
+  function envoyerProgression(force) {
+    progT = null;
+    if (S.mode !== 'evaluation' || S.envoye || S.apercu || !RELIEE || !S.jeton || !S.questions.length) return;
+    const res = corrigerTout();
+    let nq = 0, pts = 0, max = 0;
+    res.forEach((c, qi) => { if (repondu(qi)) { nq++; pts += c.pts; max += c.max; } });
+    const m = instantane(), cle = JSON.stringify(m) + '|' + sorties, change = cle !== progDernier;
+    if (!change && force !== true) return;
+    progDernier = cle;
+    const corps = { action: 'progression', jeton: S.jeton, nq: nq, pts: pts, max: max, sorties: sorties };
+    if (change) { corps.brouillon = JSON.stringify({ m: m, t: Math.round((Date.now() - S.debut) / 1000), s: sorties, h: Math.round(horsMs) }); corps.copie = JSON.stringify(copieCalculee(res)); }
+    appel(corps).then((d) => { if (d && (d.rendue || d.ferme) && S.mode === 'evaluation' && !S.fin && !S.copieEnvoyee) finEpreuve(!!d.rendue); }).catch(() => {});
+  }
+  /* sauvegarde dès que l'élève quitte la page, et toutes les 20 s pour savoir si le professeur a terminé l'épreuve */
+  document.addEventListener('visibilitychange', () => { if (document.hidden && enEval()) envoyerProgression(true); });
+  setInterval(() => { if (enEval()) envoyerProgression(true); }, 20000);
+  function planifierProgression() { if (S.mode === 'evaluation' && !progT) progT = setTimeout(() => envoyerProgression(false), 5000); }
+  function majProgression() {
+    if (!S.questions.length) return;
+    planifierProgression();
+    let n = 0;
+    S.questions.forEach((_, i) => { if (repondu(i)) n++; });
+    // 05/12/2026 : chaque case remplie passe en bleu (et non la question entière en vert, qui laissait croire que tout était juste)
+    if (!S.envoye) {
+      document.querySelectorAll('#quiz input[type=text], #quiz select').forEach((el) => { el.classList.toggle('rempli', el.value.trim() !== ''); });
+      document.querySelectorAll('#quiz .qcm label').forEach((lb) => { const r = lb.querySelector('input'); lb.classList.toggle('rempli', !!(r && r.checked)); });
+    }
+    majApercus();
+    $('pb-txt').textContent = `${n} / ${S.questions.length}`;
+    $('pb-fill').style.width = (100 * n / S.questions.length) + '%';
+  }
+
+  /* Aperçu de la formule composée, comme dans le carnet : fraction à barre horizontale, unité à côté de chaque grandeur (05/12/2026) */
+  function majApercus() {
+    S.questions.forEach((it, qi) => it.q.fields.forEach((f, fi) => {
+      if (f.kind !== 'formule') return;
+      f.lignes.forEach((l, li) => {
+        const ap = $(`q${qi}f${fi}l${li}ap`); if (!ap) return;
+        const base = `q${qi}f${fi}l${li}`;
+        const termes = []; let vide = true;
+        l.t.forEach((j, ti) => {
+          const ev = $(`${base}t${ti}v`), eu = $(`${base}t${ti}u`);
+          const v = j.fixe != null ? j.fixe : j.txt != null ? j.txt : ev ? ev.value : '';
+          if (ev && ev.value) vide = false;
+          const u = eu && eu.value ? `<span class="ap-u">(${esc(eu.value)})</span>` : '';
+          termes.push({ op: j.op != null || j.rel != null || j.coef != null, v: v || '…', html: `<span class="ap-s">${esc(v || '…')}</span>${u}` });
+        });
+        // regroupe « a ÷ b » en fraction (de gauche à droite)
+        const out = [];
+        for (let k = 0; k < termes.length; k++) {
+          const tk = termes[k];
+          if (tk.op && tk.v === '÷' && out.length && termes[k + 1]) { const a = out.pop(); out.push({ html: K.frac(a.html, termes[k + 1].html) }); k++; }
+          else out.push({ html: tk.op ? `<span class="ap-o">${esc(tk.v)}</span>` : tk.html });
+        }
+        ap.innerHTML = vide ? '' : out.map((x) => x.html).join(' ');
+      });
+    }));
+  }
+
+  /* ---------- correction + nature des erreurs ---------- */
+  function corrigerChamp(f, rep) {
+    if (f.kind === 'num') {
+      const v = lireNombre(rep.v), u = K.U[rep.u];
+      const ok = !isNaN(v) && !!u && u[0] === f.dim && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si);
+      const nature = ok ? '' : K.natureNum(f, v, rep.u);
+      /* 05/12/2026 : valeur et unité sont jugées séparément pour les couleurs.
+         Valeur fausse mais unité de la bonne grandeur : 0,25 (un quart du champ) au lieu de 0. */
+      const valeurOk = ok || (!isNaN(v) && ((!!u && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si)) || Math.abs(v - f.attendu) <= f.tol * Math.abs(f.attendu)));
+      const uniteDim = !!u && u[0] === f.dim;
+      const partiel = !ok && !valeurOk && uniteDim && !isNaN(v);
+      return { score: ok ? 1 : partiel ? 0.25 : 0, partiel: partiel, vCl: valeurOk ? 'juste' : 'faux', uCl: ok ? 'juste' : valeurOk ? 'faux' : uniteDim ? 'juste' : 'faux',
+        nature: nature, reponse: `${rep.v || '—'} ${rep.u || ''}`.trim(), attendu: `${K.f(f.attendu)} ${f.unite}` };
+    }
+    if (f.kind === 'qcm') {
+      const ok = rep.v === f.bonne;
+      return { score: ok ? 1 : 0, nature: ok ? '' : (rep.v ? 'notion de cours' : 'sans réponse'), reponse: rep.v || '—', attendu: f.bonne };
+    }
+    let lignesOk = 0, uOk = 0, uTot = 0;
+    const saisies = [], attendus = [];
+    f.lignes.forEach((l, li) => {
+      const c = K.corrigerLigne(l, rep[li]); if (c.formuleOk) lignesOk++; uOk += c.uOk; uTot += c.uTot;
+      saisies.push(l.t.map((j, ti) => (j.fixe != null ? j.fixe : j.txt != null ? j.txt : (rep[li][ti].v || '…')) + (rep[li][ti].u ? ' [' + rep[li][ti].u + ']' : '')).join(' '));
+      attendus.push(K.texteLigne(l));
+    });
+    const score = 0.5 * lignesOk / f.lignes.length + 0.5 * (uTot ? uOk / uTot : 1);
+    const natures = [];
+    if (lignesOk < f.lignes.length) natures.push('formule');
+    if (uOk < uTot) natures.push('unités des grandeurs');
+    return { score: score, nature: natures.join(' + '), reponse: saisies.join(' | '), attendu: attendus.join(' | '), lignesOk: lignesOk, uOk: uOk, uTot: uTot };
+  }
+  function corrigerTout() {
+    return S.questions.map((it, qi) => {
+      const reps = reponses(qi), q = it.q;
+      const totW = q.fields.reduce((a, f) => a + f.w, 0);
+      const champs = q.fields.map((f, fi) => corrigerChamp(f, reps[fi]));
+      const pts = Math.round(4 * it.slot.pts * champs.reduce((a, c, i) => a + c.score * q.fields[i].w, 0) / totW) / 4;
+      return { it: it, champs: champs, pts: pts, max: it.slot.pts };
+    });
+  }
+
+  /* ---------- correction affichée après l'envoi ---------- */
+  function htmlCorrection(c) {
+    const q = c.it.q;
+    let h = '';
+    q.fields.forEach((f, fi) => {
+      const ch = c.champs[fi], m = ch.score >= 1 ? '<span class="ok-mark">✓</span>' : '<span class="ko-mark">✗</span>';
+      const tienne = ch.score >= 1 ? '' : `<br><span class="err">Ta réponse : ${esc(ch.reponse)}${ch.nature ? ' — ' + esc(ch.nature) : ''}${ch.partiel ? ' (unité juste : un quart du point)' : ''}</span>`;
+      if (f.kind === 'num') h += `<p>${m} ${esc(f.label)} = <b>${K.f(f.attendu)} ${f.unite}</b>${tienne}</p>`;
+      if (f.kind === 'qcm') h += `<p>${m} ${esc(f.label)} → <b>${esc(f.bonne)}</b>${tienne}</p>`;
+      if (f.kind === 'formule') {
+        f.lignes.forEach((l) => { h += `<p>${esc(l.titre)} : <b>${esc(K.texteLigne(l))}</b><br><span class="inut">Unités : ${esc(K.unitesLigne(l))}</span></p>`; });
+        if (ch.score < 1) h += `<p class="err">${ch.lignesOk < f.lignes.length ? 'Au moins une formule est fausse. ' : ''}${ch.uOk < ch.uTot ? `Unités justes : ${ch.uOk} sur ${ch.uTot}.` : ''}</p>`;
+      }
+    });
+    (q.corr || []).forEach((l) => { h += /^<span class="idee-txt">/.test(l) ? `<p class="idee">${l}</p>` : `<p>${l}</p>`; });
+    if (q.inutiles) h += `<p class="inut">Données inutiles : ${q.inutiles}.</p>`;
+    return h;
+  }
+  /* 05/12/2026 : après la correction, case verte si juste, rouge si fausse (champ par champ, ligne par ligne pour les formules) */
+  function colorierChamps(res) {
+    document.querySelectorAll('#quiz .rempli').forEach((el) => el.classList.remove('rempli'));
+    res.forEach((c, qi) => c.it.q.fields.forEach((f, fi) => {
+      const ch = c.champs[fi], id = `q${qi}f${fi}`, cl = ch.score >= 1 ? 'juste' : 'faux';
+      if (f.kind === 'num') { $(id + 'v').classList.add(ch.vCl); $(id + 'u').classList.add(ch.uCl); }
+      if (f.kind === 'qcm') document.querySelectorAll(`input[name="${id}"]`).forEach((r) => {
+        if (r.checked) r.closest('label').classList.add(cl);
+        else if (r.value === f.bonne) r.closest('label').classList.add('attendu');   // bonne réponse montrée en vert pointillé
+      });
+      if (f.kind === 'formule') {
+        const reps = reponses(qi)[fi];
+        f.lignes.forEach((l, li) => { const r = K.corrigerLigne(l, reps[li]); const el = $(`${id}l${li}`); if (el) el.classList.add(r.formuleOk && r.uOk === r.uTot ? 'juste' : 'faux'); });
+      }
+    }));
+  }
+
+  /* ---------- PDF de la copie (10/12/2026) : généré dans le navigateur, uniquement après l'envoi ---------- */
+  function pdfT(x) { return String(x == null ? '' : x).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—−‑]/g, '-').replace(/→/g, '->').replace(/[·•]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/⁻/g, '-').replace(/[⁰⁴-⁹]/g, (c) => c === '⁰' ? '0' : String(c.charCodeAt(0) - 0x2070)).replace(/σ/g, 'sigma').replace(/ε/g, 'epsilon').replace(/Δ/g, 'Delta').replace(/ | /g, ' ').replace(/[^\x09\x0A\x0D\x20-\x7E¡-ÿ]/g, ''); }
+  function chargerPdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('chargement')); document.head.appendChild(sc); });
+  }
+  function pdfCopie(res, total, note, parties) {
+    const st = $('st-pdf'); st.textContent = 'Préparation du PDF…';
+    chargerPdf().then(() => {
+      const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 16; let y = 0;
+      const besoin = (hh) => { if (y + hh > 285) { doc.addPage(); y = 18; } };
+      const ligne = (t, size, gras, col, ind) => { doc.setFont('helvetica', gras ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, col || [30, 30, 30]);
+        doc.splitTextToSize(pdfT(t), W - 2 * M - (ind || 0)).forEach((p) => { besoin(size * 0.45); doc.text(p, M + (ind || 0), y); y += size * 0.42 + 1.2; }); };
+      const brut = (h) => String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\n{2,}/g, '\n').trim();
+      const entr = S.mode === 'entrainement', nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
+      doc.setFillColor(176, 74, 43); doc.rect(0, 0, W, 12, 'F'); y = 21;
+      ligne((entr ? 'Entraînement' : 'Évaluation intermédiaire') + ' - Séquence 4 : logement agréable', 16, true);
+      ligne(nom + (S.eleve && S.eleve.classe ? ' - ' + S.eleve.classe : '') + ' - ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), 10, false, [90, 90, 90]);
+      y += 2; ligne('Note : ' + v2(note) + ' / 20   (' + v2(total) + ' points sur ' + v2(TOTAL_BAREME) + ')', 14, true, [176, 74, 43]);
+      ligne(Object.keys(PARTIES).map((p) => ORDRE_PARTIES.indexOf(p) + 1 + ' ' + PARTIES[p] + ' : ' + v2(parties[p].pts) + ' / ' + v2(parties[p].max)).join('   |   '), 9, false); y += 3;
+      res.map((c, i) => [c, i]).sort((a, b) => S.num[a[1]] - S.num[b[1]]).forEach(([c, qi]) => {
+        besoin(16); doc.setDrawColor(200, 200, 200); doc.line(M, y - 2, W - M, y - 2);
+        const etat = c.pts >= c.max ? 'juste' : c.pts > 0 ? 'en partie juste' : 'faux', col = c.pts >= c.max ? [30, 120, 60] : c.pts > 0 ? [170, 110, 0] : [180, 40, 30];
+        ligne('Question ' + S.num[qi] + ' - ' + c.it.slot.titre + ' : ' + v2(c.pts) + ' / ' + v2(c.max) + ' (' + etat + ')', 11, true, col);
+        const en = document.querySelector('#q' + qi + ' .q-enonce'); if (en) ligne(brut(en.innerHTML), 9, false, [70, 70, 70], 3);
+        c.champs.forEach((x, fi) => { const f = c.it.q.fields[fi]; ligne((x.score >= 1 ? '[juste] ' : '[faux] ') + (f.label || 'Formules') + ' : ta réponse = ' + x.reponse + (x.score >= 1 ? '' : '   |   attendu = ' + x.attendu + (x.nature ? '   (' + x.nature + ')' : '')), 9, false, x.score >= 1 ? [30, 120, 60] : [180, 40, 30], 3); });
+        if (c.pts < c.max) ligne('Correction : ' + brut(htmlCorrection(c)), 8.5, false, [90, 90, 90], 3);
+        y += 1.5;
+      });
+      doc.setFontSize(8); doc.setTextColor(130, 130, 130); doc.text('Copie générée par la page d’évaluation - ' + PAGE_VERSION, M, 291);
+      const nomf = ('copie-' + (entr ? 'entrainement' : 'evaluation') + '-' + nom).replace(/[^A-Za-z0-9À-ÿ]+/g, '-') + '.pdf';
+      const url = URL.createObjectURL(doc.output('blob')), a = document.createElement('a'); a.href = url; a.download = nomf; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000); st.textContent = 'PDF téléchargé : ' + nomf;
+    }).catch(() => { st.textContent = 'Le PDF n’a pas pu être créé (réseau ?). Réessaie dans un instant.'; });
+  }
+
+  function afficherResultat(res, total, note, parties) {
+    const entr = S.mode === 'entrainement';
+    majProgression();   // 04/12 : retire la teinte « répondu ✓ » une fois la copie envoyée
+    res.forEach((c, qi) => {
+      const fb = $(`q${qi}fb`);
+      const etat = c.pts >= c.max ? 'ok' : c.pts > 0 ? 'mid' : 'ko';
+      fb.className = 'fb ' + etat;
+      fb.textContent = `${etat === 'ok' ? '✓ Juste' : etat === 'mid' ? '◐ En partie juste' : '✗ Faux'} — ${v2(c.pts)} / ${v2(c.max)}`;
+      const co = $(`q${qi}corr`); co.innerHTML = htmlCorrection(c);
+      if (etat === 'ok') {
+        $(`q${qi}voir`).innerHTML = `<button type="button" class="lien">Voir la correction</button>`;
+        $(`q${qi}voir`).firstChild.addEventListener('click', (e) => { co.style.display = 'block'; e.target.remove(); journal('Correction consultée', c.it.slot.id + ' ' + c.it.variante); });
+      } else co.style.display = 'block';
+    });
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });
+    colorierChamps(res);
+    const lignes = res.map((c, i) => [c, i]).sort((x, y) => S.num[x[1]] - S.num[y[1]]).map(([c, i]) => `<tr><td>Q${S.num[i]}</td><td>${esc(c.it.slot.titre)}</td><td style="text-align:right;white-space:nowrap">${c.pts >= c.max ? '✓' : c.pts > 0 ? '◐' : '✗'} ${v2(c.pts)} / ${v2(c.max)}</td></tr>`).join('');
+    const nbErr = res.filter((c) => c.pts < c.max).length;
+    $('resultat').innerHTML = `<div class="score"><div class="label" style="justify-content:center">${entr ? 'Entraînement' : 'Évaluation intermédiaire'}${S.apercu ? ' · aperçu, non enregistré' : ''}</div>
+      <div class="big">${v2(note)}<small> / 20</small></div>
+      <p class="muted">${v2(total)} points sur ${v2(TOTAL_BAREME)}, ramenés sur 20</p>
+      <div class="parts">${Object.keys(PARTIES).map((p) => `<div><span>${ORDRE_PARTIES.indexOf(p) + 1} · ${esc(PARTIES[p])}</span><b>${v2(parties[p].pts)} / ${v2(parties[p].max)}</b></div>`).join('')}</div>
+      <p>${nbErr ? `La correction est affichée sous les ${nbErr} question${nbErr > 1 ? 's' : ''} où il y a une erreur.` : 'Aucune erreur, bravo !'} ${entr ? '' : 'Ta copie est enregistrée.'}</p>
+      ${entr ? '<div class="actions"><button type="button" class="btn" id="b-refaire">Nouvel entraînement (autres situations)</button></div>' : ''}
+      <div class="actions"><button type="button" class="btn" id="b-pdf">Télécharger ma copie en PDF</button></div><p class="muted" id="st-pdf"></p></div>
+      <div class="scroll"><table class="tb">${lignes}</table></div>`;
+    $('resultat').hidden = false; $('zone-envoi').hidden = true;
+    $('b-pdf').addEventListener('click', () => pdfCopie(res, total, note, parties));
+    if (entr) $('b-refaire').addEventListener('click', () => { window.scrollTo(0, 0); demarrer('entrainement', BANQUE_ENTR); });
+    $('resultat').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---------- envoi ---------- */
+  function envoyer() {
+    // 05/12/2026 : il faut avoir tout complété avant de voir les réponses (demande de l'enseignant)
+    const manquantes = ordreAffichage().filter((i) => !repondu(i));
+    /* 09/12/2026 : le jour de l'évaluation, la copie peut partir inachevée, après confirmation (l'entraînement reste complet) */
+    if (S.mode === 'evaluation' && !S.confirme) {
+      const n = manquantes.length, tot = ordreAffichage().length;
+      $('ce-texte').textContent = n
+        ? `Tu as répondu à ${tot - n} question${tot - n > 1 ? 's' : ''} sur ${tot}. Il en reste ${n} sans réponse (n° ${manquantes.map((i) => S.num[i]).join(', ')}) : elle${n > 1 ? 's compteront' : ' comptera'} 0. Une fois envoyée, ta copie ne peut plus être modifiée.`
+        : 'Tu as répondu à toutes les questions. As-tu bien relu ? Une fois envoyée, ta copie ne peut plus être modifiée.';
+      $('confirm-envoi').hidden = false; $('ce-non').focus();
+      return;
+    }
+    S.confirme = false;
+    if (S.mode !== 'evaluation' && manquantes.length) {
+      $('st-envoi').textContent = `Il reste ${manquantes.length} question${manquantes.length > 1 ? 's' : ''} à compléter (n° ${manquantes.map((i) => S.num[i]).join(', ')}). Toutes les cases doivent être remplies avant l’envoi. Les valeurs s’écrivent avec des chiffres seulement (par exemple 12,5), l’unité se choisit dans le menu.`;
+      $('q' + manquantes[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    $('st-envoi').textContent = '';
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });   // 05/12 : plus de modification possible une fois l'envoi lancé
+    revenir();
+    const res = corrigerTout();
+    const total = res.reduce((a, c) => a + c.pts, 0);
+    const note = Math.round(10 * 20 * total / TOTAL_BAREME) / 10;
+    const parties = {}; Object.keys(PARTIES).forEach((p) => { parties[p] = { pts: 0, max: 0 }; });
+    res.forEach((c) => { parties[c.it.slot.partie].pts += c.pts; parties[c.it.slot.partie].max += c.max; });
+    const payload = { action: 'envoyer', jeton: S.jeton, mode: S.mode, ticket: S.ticket, note: note, total: total, parties: parties,
+      questions: res.map((c) => ({ slot: c.it.slot.id, variante: c.it.variante, pts: c.pts, max: c.max,
+        detail: c.champs.map((x, i) => `${c.it.q.fields[i].label || 'formules'} : ${x.reponse} (attendu ${x.attendu})${x.nature ? ' [' + x.nature + ']' : ''}`).join(' || '),
+        erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: x.reponse, attendu: x.attendu })).filter((x) => x.nature) })),
+      dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
+    if (S.apercu) { S.envoye = true; afficherResultat(res, total, note, parties); return; }
+    const libelle = S.mode === 'entrainement' ? 'Corriger mon entraînement' : 'Envoyer ma copie';
+    const attente = (txt) => { $('attente-txt').textContent = txt; $('attente').hidden = !txt; };
+    $('b-envoi').disabled = true; $('b-envoi').textContent = S.mode === 'entrainement' ? 'Correction en cours…' : 'Envoi en cours…';
+    $('st-envoi').className = 'status';
+    if (S.mode === 'entrainement') {
+      /* 05/12/2026 : la correction s'affiche tout de suite ; l'enregistrement se fait ensuite, en arrière-plan */
+      S.envoye = true; afficherResultat(res, total, note, parties);
+      $('st-envoi').textContent = 'Enregistrement de ton entraînement…';
+      const enreg = (n) => appel(payload).then((d) => {
+        if (d && d.ok) $('st-envoi').textContent = 'Entraînement enregistré ✓';
+        else $('st-envoi').textContent = 'Ta correction est valable, mais cet entraînement n’a pas pu être enregistré.';
+      }).catch(() => {
+        if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => enreg(n + 1));
+        $('st-envoi').className = 'status err'; $('st-envoi').textContent = 'Ta correction est valable, mais cet entraînement n’a pas pu être enregistré (réseau).';
+      });
+      enreg(0); return;
+    }
+    attente('Envoi de ta copie en cours… ne ferme pas la page (jusqu’à 10 secondes).');
+    $('st-envoi').textContent = 'Envoi en cours…';
+    const tenter = (n) => appel(payload).then((d) => {
+      attente('');
+      if (d && d.ok) { S.envoye = true; S.copieEnvoyee = true; $('st-envoi').textContent = ''; afficherResultat(res, total, note, parties); }
+      else { $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err'; $('st-envoi').textContent = (d && d.msg) || 'Envoi refusé. Réessaie.'; }
+    }).catch(() => {
+      if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => tenter(n + 1));
+      attente('');
+      $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err';
+      $('st-envoi').textContent = 'Connexion impossible : vérifie ton réseau puis appuie de nouveau sur « Envoyer » (tes réponses sont toujours là).';
+    });
+    tenter(0);
+  }
+
+  /* ---------- démarrage d'un sujet ---------- */
+  function demarrer(mode, banque, opt) {
+    opt = opt || {};
+    S.graine = mode === 'evaluation' ? (opt.graine || null) : null; S.fin = false; S.copieEnvoyee = false; progDernier = '';
+    $('alerte-fin').hidden = true;
+    S.mode = mode; S.envoye = false; S.confirme = false; sorties = 0; horsMs = 0; horsDebut = null;
+    const nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
+    $('filigrane').innerHTML = mode === 'evaluation' ? Array.from({ length: 40 }, () => '<span>' + esc(nom) + '</span>').join('') : '';
+    $('filigrane').hidden = mode !== 'evaluation';
+    S.questions = tirer(banque, mode);
+    $('resultat').hidden = true; $('carte-mode').hidden = true; $('carte-connexion').hidden = true; $('rules').hidden = mode === 'entrainement';
+    $('carte-ens-lien').hidden = true; $('carte-ens').hidden = true;
+    $('b-envoi').disabled = false; $('st-envoi').textContent = '';
+    $('b-envoi').textContent = mode === 'entrainement' ? 'Corriger mon entraînement' : 'Envoyer ma copie';
+    $('pb-eleve').textContent = (S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu') + ' · ' + (mode === 'entrainement' ? 'entraînement' : 'évaluation');
+    rendre();
+    S.debut = Date.now();
+    if (mode === 'evaluation' && opt.brouillon) restaurer(opt.brouillon);
+    else if (!(mode === 'evaluation' && opt.reprise)) journal(mode === 'entrainement' ? 'Début d’entraînement' : 'Début d’évaluation', S.questions.map((x) => x.variante).join(' '));
+  }
+
+  /* 09/12 : boîte de confirmation de l'envoi */
+  $('ce-oui').addEventListener('click', () => { $('confirm-envoi').hidden = true; S.confirme = true; envoyer(); });
+  $('ce-non').addEventListener('click', () => { $('confirm-envoi').hidden = true; });
+  $('version-page').textContent = 'Version de la page : ' + PAGE_VERSION;
+
+  /* ---------- connexion élève ---------- */
+  function ouvrirSession(d) {
+    S.jeton = d.jeton; S.eleve = d.eleve; ecrire('seq4.jeton', d.jeton); ecrire('seq4.eleve', JSON.stringify(d.eleve));
+    $('carte-connexion').hidden = true; $('carte-mode').hidden = false;
+    $('m-nom').textContent = d.eleve.prenom + ' ' + d.eleve.nom + ' (' + d.eleve.classe + ')';
+  }
+  $('b-connexion').addEventListener('click', () => {
+    const classe = $('c-classe').value.trim(), nom = $('c-nom').value.trim(), code = $('c-code').value;
+    const st = $('st-connexion'); st.className = 'status';
+    if (!classe || !nom || !code) { st.className += ' err'; st.textContent = 'Remplis les trois cases : classe, nom et code.'; return; }
+    if (!RELIEE) { st.className += ' err'; st.textContent = 'Cette page n’est pas encore reliée au Google Sheet : préviens ton professeur.'; return; }
+    if (FICHIER_LOCAL) { st.className += ' err'; st.textContent = 'Tu as ouvert un fichier téléchargé : ouvre plutôt le LIEN de la page donné par ton professeur.'; return; }
+    ecrireL('seq4.classe', classe);
+    $('b-connexion').disabled = true; st.textContent = 'Vérification…';
+    appel({ action: 'connexion', classe: classe, nom: nom, code: code, appareil: navigator.userAgent.slice(0, 120) }).then((d) => {
+      $('b-connexion').disabled = false;
+      if (d && d.ok) { st.textContent = ''; $('c-code').value = ''; ouvrirSession(d); }
+      else { st.className += ' err'; st.textContent = (d && d.msg) || 'Classe, nom ou code incorrect.'; }
+    }).catch(() => { $('b-connexion').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Vérifie ta connexion et réessaie.'; });
+  });
+  $('b-deco').addEventListener('click', () => { S.jeton = null; S.eleve = null; ecrire('seq4.jeton', null); ecrire('seq4.eleve', null); $('carte-mode').hidden = true; $('carte-connexion').hidden = false; });
+  $('b-apercu').addEventListener('click', () => { S.apercu = true; S.eleve = null; demarrer('entrainement', BANQUE_ENTR); });
+  $('t-entr').addEventListener('click', () => { $('t-entr').classList.add('active'); $('t-eval').classList.remove('active'); $('p-entr').hidden = false; $('p-eval').hidden = true; $('st-mode').textContent = ''; });
+  $('t-eval').addEventListener('click', () => { $('t-eval').classList.add('active'); $('t-entr').classList.remove('active'); $('p-eval').hidden = false; $('p-entr').hidden = true; $('st-mode').textContent = ''; });
+  $('b-entr').addEventListener('click', () => { S.ticket = null; demarrer('entrainement', BANQUE_ENTR); });
+  $('b-eval').addEventListener('click', () => {
+    const code = $('c-jour').value.replace(/[\s-]/g, '').toUpperCase(), st = $('st-mode');
+    st.className = 'status';
+    if (!code) { st.className += ' err'; st.textContent = 'Tape le code du jour.'; return; }
+    $('b-eval').disabled = true; st.textContent = 'Ouverture…';
+    appel({ action: 'ouvrirEval', jeton: S.jeton, codeJour: code }).then((d) => {
+      $('b-eval').disabled = false;
+      if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg === 'SESSION') ? 'Session expirée : reconnecte-toi.' : ((d && d.msg) || 'Code du jour incorrect.'); if (d && d.msg === 'SESSION') $('b-deco').click(); return; }
+      let banque;
+      try { banque = new Function('K', d.banque)(K); } catch (e) { st.className += ' err'; st.textContent = 'Sujet illisible : préviens ton professeur.'; return; }
+      st.textContent = ''; S.ticket = d.ticket; demarrer('evaluation', banque, { graine: d.graine, brouillon: d.brouillon, reprise: d.reprise });
+    }).catch(() => { $('b-eval').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Réessaie.'; });
+  });
+  $('b-envoi').addEventListener('click', envoyer);
+  $('quiz').addEventListener('input', majProgression); $('quiz').addEventListener('change', majProgression);
+  window.addEventListener('beforeunload', (e) => { if (S.questions.length && !S.envoye && S.mode === 'evaluation') { e.preventDefault(); e.returnValue = ''; } });
+
+  /* =======================================================================
+     ESPACE ENSEIGNANT : tableau de bord (consultations, entraînements, évaluations, erreurs)
+     ======================================================================= */
+  $('b-ens').addEventListener('click', () => { $('carte-ens').hidden = false; $('carte-ens-lien').hidden = true; $('c-mdp').focus(); });
+  $('b-ens-ok').addEventListener('click', () => {
+    const st = $('st-ens'); st.className = 'status';
+    if (!RELIEE) { st.className += ' err'; st.textContent = 'La page n’est pas encore reliée au Google Sheet.'; return; }
+    st.textContent = 'Vérification…';
+    appel({ action: 'ensConnexion', mdp: $('c-mdp').value }).then((d) => {
+      if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg) || 'Mot de passe incorrect.'; return; }
+      S.ens = d.jeton; $('c-mdp').value = ''; st.textContent = ''; $('ens-login').hidden = true; chargerTB();
+    }).catch(() => { st.className += ' err'; st.textContent = 'Le serveur ne répond pas.'; });
+  });
+  let TB = null, ongletTB = 'eleves', EP = null;
+  function chargerEpreuve(op, id) {
+    return appel({ action: 'epreuve', jeton: S.ens, op: op || 'etat', id: id || '' }).then((d) => {
+      if (d && d.ok) { EP = d; EP.msg = op === 'fermer' ? `Épreuve terminée : ${d.ramassees} copie${d.ramassees > 1 ? 's' : ''} ramassée${d.ramassees > 1 ? 's' : ''}.` : op === 'ouvrir' ? 'Épreuve rouverte.' : op === 'autoriser' ? 'Reprise autorisée : l’élève peut se reconnecter avec le code du jour.' : ''; }
+      else EP = { erreur: (d && d.msg) || 'Erreur' };
+      rendreTB();
+    }).catch(() => { EP = { erreur: 'Le serveur ne répond pas.' }; rendreTB(); });
+  }
+  function carteEpreuve() {
+    if (!EP) return '<div class="card"><div class="label">Épreuve du jour</div><p class="small muted">Chargement…</p></div>';
+    if (EP.erreur) return `<div class="card"><div class="label">Épreuve du jour</div><p class="status err">${esc(EP.erreur)}</p></div>`;
+    const fermee = EP.etat === 'fermee', n = (st) => EP.eleves.filter((e) => e.statut === st).length;
+    const lignes = EP.eleves.map((e) => `<tr><td><b>${esc(e.prenom)} ${esc(e.nom)}</b><br><span class="small muted">${esc(e.classe)}</span></td><td>${esc(e.statut)}</td><td class="small">${date(e.maj)}</td><td>${e.statut === 'ramassée' ? `<button type="button" class="btn sec" data-aut="${esc(e.id)}">Autoriser la reprise</button>` : ''}${EP.autorises.indexOf(e.id) >= 0 ? ' <span class="pastille">reprise autorisée</span>' : ''}</td></tr>`).join('');
+    return `<div class="card"><div class="label">Épreuve du jour · ${fermee ? '<span class="pastille">terminée</span>' : '<span class="pastille" style="background:#dff3e4;color:#1d6b3a">ouverte</span>'}</div>
+      <div class="kpis"><div><b>${n('en cours')}</b><span>copies en cours</span></div><div><b>${n('rendue')}</b><span>rendues par les élèves</span></div><div><b>${n('ramassée')}</b><span>ramassées</span></div></div>
+      ${EP.msg ? `<p class="status">${esc(EP.msg)}</p>` : ''}
+      <div class="actions">${fermee ? '<button type="button" class="btn sec" data-ep="ouvrir">Rouvrir l’épreuve (autre classe)</button>' : '<button type="button" class="btn" data-ep="fermer">Terminer l’épreuve et ramasser les copies</button>'}<button type="button" class="btn sec" data-ep="etat">Actualiser</button></div>
+      <p class="small muted">Tant que l’épreuve est ouverte, un élève qui ferme la page peut revenir (avec le code du jour) et retrouver sa copie. « Terminer » rend toutes les copies non envoyées avec les réponses enregistrées, et plus rien ne peut être repris sauf autorisation individuelle ci-dessous. L’état se remet à « ouverte » le lendemain.</p>
+      ${lignes ? `<div class="scroll"><table class="tb"><tr><th>Élève</th><th>Copie</th><th>Dernière sauvegarde</th><th></th></tr>${lignes}</table></div>` : '<p class="small muted">Aucun élève n’a ouvert le sujet aujourd’hui.</p>'}</div>`;
+  }
+  function chargerTB() {
+    $('ens-tb').hidden = false; $('ens-tb').innerHTML = '<p class="status">Chargement du tableau de bord…</p>';
+    appel({ action: 'tableauBord', jeton: S.ens }).then((d) => {
+      if (!d || !d.ok) { $('ens-tb').innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; if (d && d.msg === 'SESSION') { $('ens-login').hidden = false; $('ens-tb').hidden = true; } return; }
+      TB = d; rendreTB(); chargerEpreuve('etat');
+    }).catch(() => { $('ens-tb').innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
+  }
+  const barre = (pc) => `<div class="barre"><i style="width:${Math.max(0, Math.min(100, pc || 0))}%"></i></div>`;
+  const date = (t) => (t ? new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
+  const nb = (x) => (x == null || x === '' ? '—' : v2(x));
+  function rendreTB() {
+    const d = TB, k = d.synthese;
+    let h = carteEpreuve() + `<div class="kpis"><div><b>${k.eleves}</b><span>élèves connectés</span></div><div><b>${k.entrainements}</b><span>entraînements corrigés</span></div>
+      <div><b>${nb(k.moyEntr)}</b><span>moyenne entraînement /20</span></div><div><b>${k.copies}</b><span>copies notées</span></div><div><b>${nb(k.moyEval)}</b><span>moyenne évaluation /20</span></div></div>
+      <div class="tabs" style="margin-top:14px">${[['eleves', 'Élèves'], ['questions', 'Questions'], ['erreurs', 'Erreurs'], ['activite', 'Consultations']].map(([c, t]) => `<button type="button" class="tab${ongletTB === c ? ' active' : ''}" data-tb="${c}">${t}</button>`).join('')}</div><div id="tb-contenu"></div>
+      <div class="actions"><button type="button" class="btn sec" id="b-tb-maj">Actualiser</button></div><p class="small muted" style="text-align:center">Mis à jour : ${date(d.genere)}. Les mêmes informations sont dans le Google Sheet (onglets « Tableau de bord », « Erreurs », « Consultations »).</p>`;
+    $('ens-tb').innerHTML = h;
+    $('ens-tb').querySelectorAll('[data-tb]').forEach((b) => b.addEventListener('click', () => { ongletTB = b.dataset.tb; rendreTB(); }));
+    $('b-tb-maj').addEventListener('click', chargerTB);
+    $('ens-tb').querySelectorAll('[data-ep]').forEach((b) => b.addEventListener('click', () => {
+      const op = b.dataset.ep;
+      if (op === 'fermer' && !confirm('Terminer l’épreuve ? Toutes les copies non envoyées seront rendues avec les réponses enregistrées, et les élèves ne pourront plus rien modifier.')) return;
+      b.disabled = true; chargerEpreuve(op);
+    }));
+    $('ens-tb').querySelectorAll('[data-aut]').forEach((b) => b.addEventListener('click', () => {
+      if (!confirm('Autoriser cet élève à reprendre sa copie ? La copie ramassée sera retirée des résultats et il pourra continuer à partir de ses réponses enregistrées.')) return;
+      b.disabled = true; chargerEpreuve('autoriser', b.dataset.aut);
+    }));
+    const c = $('tb-contenu');
+    if (ongletTB === 'eleves') {
+      c.innerHTML = `<p class="small muted">Clique sur un élève pour voir ses tentatives et ses erreurs.</p><div class="scroll"><table class="tb"><tr><th>Élève</th><th>Connexions</th><th>Entraînements</th><th>Moy. entr.</th><th>Meilleure</th><th>Temps entr.</th><th>Évaluation</th><th>Sorties</th><th>Erreur la plus fréquente</th></tr>
+        ${d.eleves.map((e, i) => `<tr class="clic" data-i="${i}"><td><b>${esc(e.prenom)} ${esc(e.nom)}</b><br><span class="small muted">${esc(e.classe)} · vu ${date(e.derniere)}</span></td><td>${e.connexions}</td><td>${e.nbEntr}</td><td>${nb(e.moyEntr)}</td><td>${nb(e.meilleure)}</td><td>${e.tempsEntrMin} min</td><td>${e.noteEval != null ? '<b>' + v2(e.noteEval) + '</b>' : '<span class="muted">—</span>'}</td><td>${e.sortiesEval != null ? e.sortiesEval : '—'}</td><td class="small">${esc(e.erreurFreq || '—')}</td></tr>`).join('')}</table></div><div id="tb-detail"></div>`;
+      c.querySelectorAll('tr.clic').forEach((tr) => tr.addEventListener('click', () => detailEleve(d.eleves[+tr.dataset.i])));
+    }
+    if (ongletTB === 'questions') {
+      c.innerHTML = `<div class="scroll"><table class="tb"><tr><th>Question</th><th>Entraînement</th><th></th><th>Évaluation</th><th></th><th>Variantes les plus ratées</th></tr>
+        ${d.questions.map((q) => `<tr><td><b>${q.slot}</b> ${esc(q.titre)}</td><td>${nb(q.pcEntr)} %<br><span class="small muted">${q.nEntr} rép.</span></td><td>${barre(q.pcEntr)}</td><td>${nb(q.pcEval)} %<br><span class="small muted">${q.nEval} rép.</span></td><td>${barre(q.pcEval)}</td><td class="small">${q.pires.map((p) => esc(p.v) + ' (' + p.pc + ' %)').join('<br>') || '—'}</td></tr>`).join('')}</table></div>`;
+    }
+    if (ongletTB === 'erreurs') {
+      const max = Math.max(1, ...d.natures.map((n) => n.n));
+      c.innerHTML = `<div class="label">Nature des erreurs (toutes tentatives)</div><div class="scroll"><table class="tb"><tr><th>Nature</th><th>Nombre</th><th></th><th>Questions les plus touchées</th></tr>
+        ${d.natures.map((n) => `<tr><td>${esc(n.nature)}</td><td>${n.n}</td><td style="width:30%">${barre(100 * n.n / max)}</td><td class="small">${esc(n.questions)}</td></tr>`).join('')}</table></div>
+        <div class="label" style="margin-top:16px">Dernières erreurs</div><div class="scroll"><table class="tb"><tr><th>Date</th><th>Élève</th><th>Question</th><th>Nature</th><th>Réponse → attendu</th></tr>
+        ${d.dernieresErreurs.map((e) => `<tr><td class="small">${date(e.date)}<br><span class="pastille">${esc(e.mode)}</span></td><td>${esc(e.eleve)}</td><td>${esc(e.question)}<br><span class="small muted">${esc(e.champ)}</span></td><td>${esc(e.nature)}</td><td class="small">${esc(e.reponse)} → <b>${esc(e.attendu)}</b></td></tr>`).join('')}</table></div>`;
+    }
+    if (ongletTB === 'activite') {
+      c.innerHTML = `<div class="scroll"><table class="tb"><tr><th>Date</th><th>Élève</th><th>Événement</th><th>Détail</th></tr>
+        ${d.activite.map((a) => `<tr><td class="small">${date(a.date)}</td><td>${esc(a.eleve)}</td><td>${esc(a.evenement)}</td><td class="small">${esc(a.detail)}</td></tr>`).join('')}</table></div>`;
+    }
+  }
+  function detailEleve(e) {
+    const z = $('tb-detail'); z.innerHTML = '<p class="status">Chargement…</p>';
+    appel({ action: 'detailEleve', jeton: S.ens, id: e.id }).then((d) => {
+      if (!d || !d.ok) { z.innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; return; }
+      z.innerHTML = `<div class="card"><div class="label">${esc(e.prenom)} ${esc(e.nom)} · ${esc(e.classe)}</div>
+        <div class="scroll"><table class="tb"><tr><th>Date</th><th>Mode</th><th>Note /20</th><th>Durée</th><th>Sorties</th><th>Erreurs</th></tr>
+        ${d.tentatives.map((t) => `<tr><td class="small">${date(t.date)}</td><td>${esc(t.mode)}</td><td><b>${v2(t.note)}</b></td><td>${nb(t.duree)} min</td><td>${t.sorties}</td><td>${t.nbErreurs}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Aucune tentative</td></tr>'}</table></div>
+        <div class="label" style="margin-top:12px">Erreurs</div><div class="scroll"><table class="tb"><tr><th>Date</th><th>Question</th><th>Nature</th><th>Réponse → attendu</th></tr>
+        ${d.erreurs.map((x) => `<tr><td class="small">${date(x.date)}<br><span class="pastille">${esc(x.mode)}</span></td><td>${esc(x.question)}<br><span class="small muted">${esc(x.champ)}</span></td><td>${esc(x.nature)}</td><td class="small">${esc(x.reponse)} → <b>${esc(x.attendu)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="muted">Aucune erreur enregistrée</td></tr>'}</table></div></div>`;
+      z.scrollIntoView({ behavior: 'smooth' });
+    }).catch(() => { z.innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
+  }
+
+  /* ---------- au chargement ---------- */
+  const cl = lireL('seq4.classe'); if (cl) $('c-classe').value = cl;
+  if (!RELIEE) $('zone-apercu').hidden = false;
+  const j = lire('seq4.jeton'), el = lire('seq4.eleve');
+  if (RELIEE && j && el) { try { ouvrirSession({ jeton: j, eleve: JSON.parse(el) }); } catch (e) { /* on redemande */ } }
+  if (FICHIER_LOCAL && RELIEE) { $('st-connexion').className = 'status err'; $('st-connexion').textContent = 'Page ouverte comme fichier téléchargé : certains navigateurs (iPhone, Brave) bloquent alors la connexion. Ouvre le LIEN donné par ton professeur.'; }
+
+  window.__seq4 = { K: K, S: S, corrigerTout: corrigerTout, demarrer: demarrer, BANQUE_ENTR: BANQUE_ENTR };
+})();
+</script>
+</body>
+</html>

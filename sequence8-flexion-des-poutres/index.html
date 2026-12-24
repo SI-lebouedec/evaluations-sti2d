@@ -288,7 +288,7 @@ main.wrap{background-color:var(--fond);background-image:linear-gradient(var(--qu
    CONFIGURATION — URL du script Google (Application Web) de cette évaluation
    ========================================================================= */
 const SHEET_WEBAPP_URL = "COLLE_ICI_A_REMPLIR_APRES_DEPLOIEMENT";
-const PAGE_VERSION = "v1 - 2026-12-24";
+const PAGE_VERSION = "v2 - 2026-12-24";
 
 /* =========================================================================
    NOYAU — outils partagés par les deux banques (entraînement et évaluation)
@@ -1167,6 +1167,7 @@ return {
     return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('chargement')); document.head.appendChild(sc); });
   }
   function pdfCopie(res, total, note, parties) {
+    if (S.mode === 'entrainement') return;   /* 24/12 : le PDF n'existe que pour l'évaluation rendue */
     const st = $('st-pdf'); st.textContent = 'Préparation du PDF…';
     chargerPdf().then(() => {
       const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 16; let y = 0;
@@ -1220,10 +1221,10 @@ return {
       <div class="parts">${Object.keys(PARTIES).map((p) => `<div><span>${ORDRE_PARTIES.indexOf(p) + 1} · ${esc(PARTIES[p])}</span><b>${v2(parties[p].pts)} / ${v2(parties[p].max)}</b></div>`).join('')}</div>
       <p>${nbErr ? `La correction est affichée sous les ${nbErr} question${nbErr > 1 ? 's' : ''} où il y a une erreur.` : 'Aucune erreur, bravo !'} ${entr ? '' : 'Ta copie est enregistrée.'}</p>
       ${entr ? '<div class="actions"><button type="button" class="btn" id="b-refaire">Nouvel entraînement (autres situations)</button></div>' : ''}
-      <div class="actions"><button type="button" class="btn" id="b-pdf">Télécharger ma copie en PDF</button></div><p class="muted" id="st-pdf"></p></div>
+      ${entr ? '' : '<div class="actions"><button type="button" class="btn" id="b-pdf">Télécharger ma copie en PDF</button></div><p class="muted" id="st-pdf"></p>'}</div>
       <div class="scroll"><table class="tb">${lignes}</table></div>`;
     $('resultat').hidden = false; $('zone-envoi').hidden = true;
-    $('b-pdf').addEventListener('click', () => pdfCopie(res, total, note, parties));
+    if (!entr) $('b-pdf').addEventListener('click', () => pdfCopie(res, total, note, parties));   /* 24/12 : pas de PDF de la copie d'entraînement (demande de l'enseignant) */
     if (entr) $('b-refaire').addEventListener('click', () => { window.scrollTo(0, 0); demarrer('entrainement', BANQUE_ENTR); });
     $('resultat').scrollIntoView({ behavior: 'smooth' });
   }
