@@ -1,0 +1,1547 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Évaluation Séquence 6 – Topographie</title>
+<style>
+/* Même construction que le carnet de chantier et le jeu (bandeau de plan quadrillé, cartes à cartouche).
+   Couleurs : celles de la séquence 6 (couleur choisie, à valider : couleur de la séquence 6 du carnet de chantier (DESIGN.md) : vert #7BE08A), #8BE098 / #45784d), demande du 04/12/2026. */
+:root{
+  color-scheme: light;
+  --fond:#f1f9f2; --quadrillage:rgba(69,120,77,.07); --carte:#ffffff; --champ:#ffffff; --trait:#cfe5d2;
+  --encre:#162618; --encre-2:#4b6b50;
+  --brique:#45784d; --brique-fonce:#315937; --brique-clair:#e1f2e4; --sur-brique:#ffffff;
+  --entete:#1b361f; --entete-fin:#45784d; --entete-2:#dcefdf;
+  --accent:#589a62; --accent-clair:#eaf6ec; --accent-texte:#3a6e42;
+  --good:#24683f; --good-bg:#e2f2e8; --bad:#b3261e; --bad-bg:#fbe6e4; --warn:#8a5000; --warn-bg:#fdefd6;
+  --repondu:#eef7ee; --repondu-trait:#2f7d4a;
+  --r:12px; --font:Arial, Calibri, "Helvetica Neue", Helvetica, sans-serif; --mono:Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --fond:#102012; --quadrillage:rgba(139,224,152,.06); --carte:#172c1a; --champ:#122415; --trait:#2b4a30;
+    --encre:#e9f8eb; --encre-2:#b0d3b5; --brique:#a8e6b1; --brique-fonce:#c6f2cd; --brique-clair:#1f3c23; --sur-brique:#0e2011;
+    --entete:#0a1a0c; --entete-fin:#45784d; --entete-2:#d3f1d8; --accent:#8be098; --accent-clair:#18331c; --accent-texte:#bef0c6;
+    --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+    --repondu:#16291f; --repondu-trait:#7fd39a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+    --fond:#102012; --quadrillage:rgba(139,224,152,.06); --carte:#172c1a; --champ:#122415; --trait:#2b4a30;
+  --encre:#e9f8eb; --encre-2:#b0d3b5; --brique:#a8e6b1; --brique-fonce:#c6f2cd; --brique-clair:#1f3c23; --sur-brique:#0e2011;
+  --entete:#0a1a0c; --entete-fin:#45784d; --entete-2:#d3f1d8; --accent:#8be098; --accent-clair:#18331c; --accent-texte:#bef0c6;
+  --good:#7fd39a; --good-bg:#183324; --bad:#ff8a80; --bad-bg:#3a1714; --warn:#f0b45a; --warn-bg:#35270f;
+  --repondu:#16291f; --repondu-trait:#7fd39a;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background-color:var(--fond);background-image:linear-gradient(var(--quadrillage) 1px,transparent 1px),linear-gradient(90deg,var(--quadrillage) 1px,transparent 1px);background-size:24px 24px;
+  color:var(--encre);font-family:var(--font);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;padding-bottom:60px;}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px;}
+h1,h2,h3{font-weight:700;line-height:1.25;margin:0;}
+h2{font-size:19px;margin:28px 0 10px;color:var(--brique);display:flex;gap:10px;align-items:baseline;}
+h2 .lettre{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:6px;background:var(--brique);color:var(--sur-brique);font-size:17px;flex:none;}
+p{margin:0 0 10px;}
+.muted{color:var(--encre-2);} .small{font-size:15px;}
+.label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--brique);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.label::before{content:"";width:9px;height:9px;background:var(--accent);flex:none;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;}
+
+.top{background-color:var(--entete);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(120deg,var(--entete) 0%,var(--entete-fin) 100%);
+  background-size:16px 16px,16px 16px,auto;color:#fff;padding:18px 0 16px;padding-top:calc(18px + env(safe-area-inset-top));border-bottom:4px solid var(--accent);}
+.top .wrap{display:flex;align-items:center;gap:14px;}
+.top .logo{width:44px;height:44px;flex:none;}
+.top h1{font-size:21px;color:#fff;}
+.top .sub{font-size:15px;color:var(--entete-2);margin-top:2px;}
+.bandeau{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.bandeau span{font-size:13px;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:3px 10px;color:var(--entete-2);}
+
+.card{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:16px;margin:14px 0;}
+.card.cle{background-image:linear-gradient(150deg,var(--carte) 45%,var(--accent-clair) 100%);border-top:3px solid var(--accent);}
+.card.plat{background:transparent;border-style:dashed;}
+label.lab{display:block;font-size:15px;font-weight:700;margin:12px 0 5px;}
+input[type=text],input[type=password],select{font-family:inherit;font-size:17px;padding:10px 12px;min-height:46px;border:2px solid var(--trait);border-radius:8px;background:var(--champ);color:var(--encre);max-width:100%;}
+input.large{width:100%;}
+input:focus,select:focus{outline:none;border-color:var(--accent);}
+button{font-family:inherit;font-size:inherit;color:inherit;}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:var(--r);border:2px solid var(--brique);background:var(--brique);color:var(--sur-brique);font-weight:700;cursor:pointer;}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn.sec{background:transparent;color:var(--brique);}
+.btn.vert{background:var(--accent);border-color:var(--accent);color:#fff;}
+.lien{background:none;border:none;color:var(--brique);text-decoration:underline;cursor:pointer;font-size:15px;padding:6px 2px;}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px;}
+#attente{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:10px;width:min(92vw,440px);box-sizing:border-box;padding:12px 18px;border-radius:12px;background:var(--brique);color:#fff;font-size:16px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.35);}
+#attente[hidden]{display:none;}
+.tourne{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:tourne .9s linear infinite;flex:none;}
+@keyframes tourne{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.tourne{animation:none;}}
+.status{font-size:15px;color:var(--encre-2);margin-top:8px;min-height:1.2em;text-align:center;}
+.status.err{color:var(--bad);}
+ul.regles{margin:0;padding-left:20px;font-size:15px;color:var(--encre-2);} ul.regles li{margin:3px 0;}
+
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+.tab{flex:1 1 140px;min-height:44px;padding:8px 10px;border-radius:8px;border:2px solid var(--trait);background:var(--champ);color:var(--encre-2);cursor:pointer;font-weight:700;font-size:15px;}
+.tab.active{border-color:var(--brique);background:var(--brique-clair);color:var(--brique);}
+
+.progress-bar{position:sticky;top:0;z-index:5;background:var(--entete);color:var(--entete-2);padding:8px 16px;display:flex;align-items:center;gap:10px;font-size:14px;border-bottom:3px solid var(--accent);}
+#pb-eleve{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%;}
+.track{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s;}
+
+.q .q-head{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;}
+.q-num{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--brique);font-weight:700;}
+.q-pts{font-size:14px;color:var(--encre-2);white-space:nowrap;font-weight:700;}
+.q-enonce{margin:0 0 10px;}
+.tab-aciers{display:inline-block;margin-top:6px;font-family:var(--mono);font-size:14px;background:var(--brique-clair);padding:4px 8px;border-radius:6px;}
+figure.fig{margin:8px 0 12px;}
+svg.schema{max-width:100%;height:auto;display:block;border:1px solid var(--trait);border-radius:8px;}
+.champ{margin:12px 0;}
+.champ .lbl{font-weight:700;margin-right:6px;}
+.ligne-rep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px;}
+.ligne-rep input[type=text]{width:170px;}
+.qcm{display:flex;flex-direction:column;gap:7px;margin-top:6px;}
+.qcm label{display:flex;gap:10px;align-items:flex-start;background:var(--champ);border:2px solid var(--trait);border-radius:8px;padding:10px 12px;cursor:pointer;}
+.qcm input{accent-color:var(--brique);margin-top:5px;flex:none;width:18px;height:18px;}
+.qcm label:has(input:checked){border-color:var(--brique);background:var(--brique-clair);}
+.formule{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:10px 12px;margin:10px 0;}
+.formule .titre{font-size:15px;color:var(--encre-2);margin-bottom:6px;}
+.toks{display:flex;flex-wrap:wrap;gap:5px;align-items:center;}
+.tok{display:inline-flex;flex-direction:column;gap:3px;align-items:center;}
+.tok .sym-fixe{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;padding:2px 6px;}
+.tok select{font-size:16px;padding:6px 2px;min-height:40px;width:68px;}
+.tok select.o{width:50px;}
+.tok select.u{font-size:12px;padding:3px 1px;min-height:32px;width:auto;min-width:68px;max-width:96px;color:var(--encre-2);}
+.tok.txt{font-family:Georgia,"Times New Roman",serif;font-size:19px;}
+.fb{margin-top:10px;font-size:15px;padding:8px 12px;border-radius:8px;display:none;font-weight:700;}
+.fb.ok{display:block;background:var(--good-bg);color:var(--good);}
+.fb.mid{display:block;background:var(--warn-bg);color:var(--warn);}
+.fb.ko{display:block;background:var(--bad-bg);color:var(--bad);}
+.corr{display:none;margin-top:8px;font-size:15px;border-left:4px solid var(--accent);background:var(--accent-clair);border-radius:0 8px 8px 0;padding:8px 12px;}
+.corr p{margin:4px 0;}
+.corr .inut{color:var(--encre-2);font-style:italic;}
+.corr .err{color:var(--bad);}
+/* 04/12/2026 : fractions à barre horizontale et rédaction en étapes dans les corrections */
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.2;}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px 1px;}
+.frac>span:last-child{padding:1px 3px 0;}
+.etape{display:inline-block;min-width:7.5em;font-weight:700;color:var(--accent-texte);}
+.corr p.idee{border-top:1px dashed var(--trait);padding-top:6px;}
+/* 05/12/2026 : case remplie en bleu ; après la correction, verte si juste, rouge si fausse */
+#quiz input.rempli, #quiz select.rempli{background:var(--accent-clair);border-color:var(--accent);}
+#quiz .qcm label.rempli{background:var(--accent-clair);outline:2px solid var(--accent);}
+#quiz input.juste, #quiz select.juste, #quiz .qcm label.juste, #quiz .formule.juste{background:var(--good-bg);border-color:var(--good);outline-color:var(--good);}
+#quiz input.faux, #quiz select.faux, #quiz .qcm label.faux, #quiz .formule.faux{background:var(--bad-bg);border-color:var(--bad);outline-color:var(--bad);}
+#quiz .qcm label.juste{outline:2px solid var(--good);} #quiz .qcm label.faux{outline:2px solid var(--bad);}
+#quiz .qcm label.attendu{outline:2px dashed var(--good);}
+#quiz .qcm label.juste::after{content:" ✓";color:var(--good);font-weight:700;} #quiz .qcm label.faux::after{content:" ✗";color:var(--bad);font-weight:700;}
+#quiz .formule.juste{border:2px solid var(--good);border-radius:10px;padding:6px;} #quiz .formule.faux{border:2px solid var(--bad);border-radius:10px;padding:6px;}
+/* aperçu de la formule composée (fraction horizontale, unités à côté) */
+.apercu{margin-top:6px;font-size:1.1em;min-height:1.4em;}
+.apercu .ap-u{font-size:.8em;color:var(--encre-2);margin-left:2px;}
+.apercu .ap-o{margin:0 4px;}
+.ok-mark{color:var(--good);font-weight:700;} .ko-mark{color:var(--bad);font-weight:700;}
+.score{text-align:center;}
+.score .big{font-size:56px;font-weight:700;color:var(--brique);line-height:1.1;margin:6px 0;}
+.score .big small{font-size:24px;color:var(--encre-2);}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0;}
+.parts div{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;text-align:left;}
+.parts span{display:block;font-size:13px;color:var(--encre-2);}
+.parts b{font-size:20px;color:var(--brique);}
+table.tb{width:100%;border-collapse:collapse;font-size:14px;}
+table.tb th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--encre-2);border-bottom:2px solid var(--trait);padding:6px 4px;}
+table.tb td{border-bottom:1px solid var(--trait);padding:6px 4px;vertical-align:top;}
+table.tb tr.clic{cursor:pointer;} table.tb tr.clic:hover td{background:var(--brique-clair);}
+.scroll{overflow-x:auto;}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;}
+.kpis div{background:var(--fond);border:1px solid var(--trait);border-radius:10px;padding:8px 12px;}
+.kpis b{display:block;font-size:24px;color:var(--brique);} .kpis span{font-size:13px;color:var(--encre-2);}
+.barre{height:10px;background:var(--trait);border-radius:99px;overflow:hidden;min-width:60px;}
+.barre i{display:block;height:100%;background:var(--accent);}
+.pastille{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--brique-clair);color:var(--brique);font-weight:700;}
+.card,.q-enonce,.corr,.formule .titre{user-select:none;-webkit-user-select:none;}
+[hidden]{display:none !important;}
+@media (max-width:520px){ .ligne-rep input[type=text]{width:140px;} .actions .btn{width:100%;} body{font-size:16px;} }
+/* 09/12/2026 (v5) : filigrane, alerte de sortie, confirmation d'envoi, version, impression bloquée */
+#filigrane{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;transform:rotate(-24deg) scale(1.4);opacity:.4;color:#9aa4ad;font-size:26px;font-weight:700;user-select:none;}
+#filigrane span{padding:34px 40px;white-space:nowrap;}
+/* 10/12/2026 (v8) : le filigrane reste sur le fond de page, derrière les cartes : il ne couvre jamais le texte lu par l'élève */
+header.top,main.wrap{position:relative;z-index:1;}
+/* 15/12/2026 (v9) : colonne centrale pleine (fond opaque + quadrillage) : le filigrane n'apparait que sur les bords */
+main.wrap{background-color:var(--fond);background-image:linear-gradient(var(--quadrillage) 1px,transparent 1px),linear-gradient(90deg,var(--quadrillage) 1px,transparent 1px);background-size:24px 24px;min-height:70vh;box-shadow:0 0 0 1px var(--trait);padding-top:1px;padding-bottom:30px;}
+.btn-pdf{margin-top:10px;}
+#alerte-fin{position:fixed;left:0;right:0;top:0;z-index:62;background:var(--bad-bg);color:var(--bad);border-bottom:3px solid var(--bad);padding:14px 16px;font-size:18px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.3);}
+#alerte-sortie{position:fixed;left:0;right:0;top:0;z-index:60;background:var(--warn-bg);color:var(--warn);border-bottom:3px solid var(--warn);padding:12px 16px;font-size:17px;font-weight:700;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.25);}
+#retour-sortie{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:61;width:min(92vw,460px);box-sizing:border-box;background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);border-radius:12px;padding:12px 16px;font-size:16px;font-weight:700;text-align:center;box-shadow:0 4px 18px rgba(0,0,0,.3);}
+#confirm-envoi{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;}
+#confirm-envoi .boite{background:var(--carte);color:var(--encre);border-radius:14px;max-width:460px;width:100%;padding:20px;box-shadow:0 6px 24px rgba(0,0,0,.4);font-size:17px;line-height:1.45;}
+#confirm-envoi .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.version-page{font-size:12px;color:var(--encre-2);text-align:center;margin:18px 0 8px;}
+@media print{ body *{visibility:hidden !important;} body::after{content:"Impression désactivée pour cette évaluation.";visibility:visible;display:block;font:20px Arial;padding:40px;} }
+.doc-t{border-collapse:collapse;margin:6px 0 10px;font-size:14px}.doc-t th,.doc-t td{border:1px solid var(--trait);padding:4px 10px;text-align:left}.doc-t th{background:var(--accent-clair);color:var(--accent-texte)}
+.small{font-size:13px;color:var(--encre-2)}
+</style>
+</head>
+<body>
+<div id="filigrane" aria-hidden="true" hidden></div>
+
+
+<div class="progress-bar" id="pb" hidden>
+  <span id="pb-eleve"></span><span id="pb-txt">0 / 14</span>
+  <div class="track"><div class="fill" id="pb-fill"></div></div>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="8" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)"/><rect x="8" y="10" width="28" height="5" fill="#fff"/><rect x="11" y="15" width="4" height="18" fill="#fff"/><rect x="29" y="15" width="4" height="18" fill="#fff"/><path d="M6 33h32" stroke="#5cb59c" stroke-width="3"/><path d="M8 37l4-4M14 37l4-4M20 37l4-4M26 37l4-4M32 37l4-4" stroke="#5cb59c" stroke-width="1.5"/></svg>
+    <div style="flex:1;min-width:0">
+      <h1>Séquence 6 — Mesurer et représenter le terrain (topographie)</h1>
+      <div class="sub">Évaluation intermédiaire · Terminale STI2D AC</div>
+      <div class="bandeau"><span>14 questions</span><span>note sur 20</span><span>25 à 35 min</span><span>brouillon + calculatrice</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="card" id="rules">
+  <div class="label">Avant de commencer</div>
+  <ul class="regles">
+    <li>Pose tes calculs au brouillon : ce que l’on cherche, la formule, la formule isolée, l’application numérique, puis le résultat avec son unité.</li>
+    <li>Chaque réponse chiffrée se note sur la valeur <b>et</b> sur l’unité choisie dans le menu. Tu peux écrire 0,000308, 3,08e-4 ou 3,08×10^-4.</li>
+    <li>Certaines données ne servent à rien : à toi de trier.</li>
+    <li>Le copier-coller est désactivé. Les sorties de la page sont comptées et transmises à ton professeur.</li>
+  </ul>
+</div>
+
+<div class="card cle" id="carte-connexion">
+  <div class="label">Connexion</div>
+  <p class="small muted">Utilise les mêmes informations que sur le carnet de chantier et le jeu.</p>
+  <label class="lab" for="c-classe">Code de ta classe</label>
+  <input type="text" class="large" id="c-classe" autocomplete="off" autocapitalize="none" spellcheck="false">
+  <label class="lab" for="c-nom">Ton nom de famille</label>
+  <input type="text" class="large" id="c-nom" autocomplete="username" autocapitalize="none" spellcheck="false">
+  <label class="lab" for="c-code">Ton code personnel</label>
+  <input type="password" class="large" id="c-code" autocomplete="current-password">
+  <div class="actions"><button type="button" class="btn" id="b-connexion">Se connecter</button></div>
+  <p class="status" id="st-connexion"></p>
+  <div id="zone-apercu" hidden>
+    <p class="status">Page pas encore reliée au Google Sheet : tu peux tester l’entraînement en mode aperçu (rien n’est enregistré).</p>
+    <div class="actions"><button type="button" class="btn sec" id="b-apercu">Tester l’entraînement (aperçu)</button></div>
+  </div>
+</div>
+
+<div class="card cle" id="carte-mode" hidden>
+  <div class="label">Bonjour <span id="m-nom" style="margin-left:4px"></span></div>
+  <div class="tabs">
+    <button type="button" class="tab active" id="t-entr">Entraînement</button>
+    <button type="button" class="tab" id="t-eval">Évaluation intermédiaire</button>
+  </div>
+  <div id="p-entr">
+    <p>Un sujet tiré au hasard dans la banque d’entraînement. Tu peux recommencer autant de fois que tu veux : les situations et les valeurs changent. La correction s’affiche à la fin.</p>
+    <div class="actions"><button type="button" class="btn" id="b-entr">Commencer un entraînement</button></div>
+  </div>
+  <div id="p-eval" hidden>
+    <p>Évaluation notée, une seule copie. Elle ne s’ouvre qu’avec le <b>code du jour</b> donné par ton professeur : 4 chiffres et 2 lettres, le même que pour le jeu.</p>
+    <label class="lab" for="c-jour">Code du jour</label>
+    <input type="text" id="c-jour" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ex. 4821KR" style="text-transform:uppercase;width:210px;">
+    <div class="actions"><button type="button" class="btn" id="b-eval">Ouvrir l’évaluation</button></div>
+  </div>
+  <p class="status" id="st-mode"></p>
+  <div class="actions"><button type="button" class="lien" id="b-deco">Ce n’est pas moi / se déconnecter</button></div>
+</div>
+
+<div id="quiz" hidden></div>
+<div class="actions" id="zone-envoi" hidden><button type="button" class="btn" id="b-envoi">Envoyer ma copie</button></div>
+<p class="status" id="st-envoi" role="status" aria-live="polite"></p>
+<div id="attente" role="status" aria-live="polite" hidden><span class="tourne" aria-hidden="true"></span><span id="attente-txt">Traitement en cours…</span></div>
+<div class="card cle" id="resultat" hidden></div>
+<div id="alerte-fin" role="alert" hidden></div>
+<div id="alerte-sortie" role="alert" hidden>⚠ Attention : si tu quittes cette page, ta sortie est enregistrée et transmise à ton professeur.</div>
+<div id="retour-sortie" role="alert" hidden></div>
+<div id="confirm-envoi" role="dialog" aria-modal="true" aria-labelledby="ce-titre" hidden><div class="boite">
+  <p id="ce-titre"><b>As-tu bien terminé ton devoir ?</b></p>
+  <p id="ce-texte"></p>
+  <div class="actions"><button type="button" class="btn" id="ce-oui">Oui, j’ai fini : j’envoie ma copie</button><button type="button" class="btn sec" id="ce-non">Non, je continue</button></div>
+</div></div>
+
+<!-- Espace enseignant -->
+<div class="card plat" id="carte-ens-lien"><button type="button" class="lien" id="b-ens">Espace enseignant</button></div>
+<div class="card" id="carte-ens" hidden>
+  <div class="label">Espace enseignant</div>
+  <div id="ens-login">
+    <label class="lab" for="c-mdp">Mot de passe enseignant</label>
+    <input type="password" class="large" id="c-mdp" autocomplete="current-password">
+    <div class="actions"><button type="button" class="btn" id="b-ens-ok">Ouvrir le tableau de bord</button></div>
+    <p class="status" id="st-ens"></p>
+  </div>
+  <div id="ens-tb" hidden></div>
+</div>
+
+<p class="version-page" id="version-page"></p>
+</main>
+
+<script>
+/* =========================================================================
+   CONFIGURATION — URL du script Google (Application Web) de cette évaluation
+   ========================================================================= */
+const SHEET_WEBAPP_URL = "COLLE_ICI_A_REMPLIR_APRES_DEPLOIEMENT";
+const PAGE_VERSION = "v1 - 2026-12-24";
+
+/* =========================================================================
+   NOYAU — outils partagés par les deux banques (entraînement et évaluation)
+   Séquence 6 « Mesurer et représenter le terrain (topographie) » — AC Terminale STI2D
+   ========================================================================= */
+const K = (function () {
+  'use strict';
+
+  /* ---------- Aléatoire (r) : Math.random sur la page, graine fixe pour la relecture ---------- */
+  function rng(seed) {
+    let s = seed == null ? null : (seed >>> 0) || 1;
+    const rnd = s == null ? Math.random : function () {
+      s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0;
+      return (s % 1000000) / 1000000;
+    };
+    return {
+      rnd: rnd,
+      int(a, b, step) { step = step || 1; const n = Math.floor(rnd() * (Math.floor((b - a) / step + 1e-9) + 1)); return +(a + n * step).toFixed(6); },
+      pick(arr) { return arr[Math.floor(rnd() * arr.length)]; },
+      shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; },
+    };
+  }
+
+  /* ---------- Format français ---------- */
+  const NBSP = ' ';
+  function grp(intStr) { return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, NBSP); }
+  /** d : donnée de l'énoncé, jusqu'à 3 décimales, zéros inutiles retirés */
+  function d(x, dec) {
+    dec = dec == null ? 3 : dec;
+    const neg = x < 0; x = Math.abs(x);
+    let s = (+x.toFixed(dec)).toString();
+    if (s.indexOf('e') >= 0) s = x.toFixed(dec);
+    let [i, f] = s.split('.');
+    return (neg ? '−' : '') + grp(i) + (f ? ',' + f : '');
+  }
+  /** f : résultat arrondi à 3 chiffres significatifs (écriture scientifique si très petit) */
+  function f(x, sig) {
+    sig = sig || 3;
+    if (x === 0) return '0';
+    const a = Math.abs(x);
+    if (a < 1e-2) return sci(x, sig);
+    const p = Math.floor(Math.log10(a));
+    const dec = Math.max(0, sig - 1 - p);
+    return d(+x.toFixed(dec), dec);
+  }
+  const SUP = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  function sci(x, sig) {
+    sig = sig || 3;
+    const p = Math.floor(Math.log10(Math.abs(x)));
+    const m = x / Math.pow(10, p);
+    return d(+m.toFixed(sig - 1), sig - 1) + ' × 10' + String(p).split('').map((c) => SUP[c] || c).join('');
+  }
+  const PI = Math.PI;
+  const aireRond = (D) => (PI * D * D) / 4;
+  const aireTube = (D, di) => (PI * (D * D - di * di)) / 4;
+
+  /* ---------- Unités (séquence 6, 24/12/2026) : degré, gon et radian sont des grandeurs distinctes (une conversion demandée doit être faite) ---------- */
+  const U = {
+    '°': ['angleDeg', 1], 'gon': ['angleGon', 1], 'rad': ['angleRad', 1],
+    'mm': ['longueur', 1e-3], 'cm': ['longueur', 1e-2], 'm': ['longueur', 1], 'km': ['longueur', 1e3],
+    'cm²': ['surface', 1e-4], 'm²': ['surface', 1], 'are': ['surfAre', 100], 'ha': ['surfHa', 1e4],
+    '%': ['sans', 0.01], 'sans unité': ['sans', 1],
+  };
+  const MENUS = {
+    angleDeg: ['°', 'gon', 'rad', '%', 'm'], angleGon: ['gon', '°', 'rad', '%', 'm'], angleRad: ['rad', '°', 'gon', '%', 'm'],
+    longueur: ['m', 'cm', 'mm', 'km', 'm²'], surface: ['m²', 'cm²', 'are', 'ha', 'm'], surfAre: ['are', 'm²', 'ha', 'cm²', 'gon'], surfHa: ['ha', 'are', 'm²', 'cm²', 'km'],
+    sans: ['%', 'sans unité', 'm', 'gon', '°'],
+  };
+
+  /* ---------- Fabriques de champs de réponse ---------- */
+  /** Réponse numérique : valeur attendue exprimée dans « unite » ; toute unité équivalente est acceptée */
+  function num(label, valeur, unite, opts) {
+    opts = opts || {};
+    const u = U[unite];
+    const dim = u[0];
+    return { kind: 'num', label: label, dim: dim, attendu: valeur, unite: unite, si: valeur * u[1],
+      menu: opts.menu || MENUS[opts.menuKey || dim], tol: opts.tol || 0.03, w: opts.w || 1,
+      pieges: (opts.pieges || []).filter((p) => Math.abs(p[0] - valeur) > 0.06 * Math.abs(valeur)).map((p) => [p[0] * u[1], p[1]]) };
+  }
+  /** Nature d'une erreur sur une réponse chiffrée (enregistrée dans le Google Sheet) */
+  function natureNum(f, v, uLabel) {
+    if (isNaN(v) || !uLabel) return 'sans réponse';
+    const u = U[uLabel];
+    const vSI = v * u[1];
+    const proche = (a, b, t) => Math.abs(a - b) <= t * Math.abs(b);
+    for (const p of f.pieges || []) if (proche(vSI, p[0], 0.03)) return 'piège : ' + p[1];
+    if (proche(vSI, f.si, f.tol)) return u[0] === f.dim ? 'juste' : 'unité';
+    if (proche(v, f.attendu, f.tol)) return 'unité';
+    if (u[0] !== f.dim) return 'unité et valeur';
+    const k = Math.log10(Math.abs(vSI / f.si));
+    if (vSI / f.si > 0 && Math.abs(k - Math.round(k)) < 0.015 && Math.round(k) !== 0) return 'conversion (×10^' + Math.round(k) + ')';
+    if (proche(vSI, f.si, 0.12)) return 'arrondi trop grossier';
+    return 'valeur fausse';
+  }
+  /** Choix unique : options = [bonne, piège1, piège2, piège3] (mélangées à l'affichage) */
+  function qcm(label, options, opts) {
+    opts = opts || {};
+    return { kind: 'qcm', label: label, options: options.slice(), w: opts.w || 1 };
+  }
+
+  /* ---------- Formules à compléter (menus déroulants) ---------- */
+  const SYMBOLES = ['α°', 'αgon', 'αrad', 'dp', 'dr', 'E', 'n', 'Sp', 'Sr', 'p', 'Δh', 'dH', 'ZA', 'ZB', 'LAR', 'LAV', 'A', 'B', 'C', 'a', 'b', 'c', 'S'];
+  const SYM_UNITES = {
+    'α°': ['°'], 'αgon': ['gon'], 'αrad': ['rad'], 'dp': ['m', 'cm', 'mm'], 'dr': ['m', 'cm', 'mm', 'km'], 'E': ['sans unité'], 'n': ['sans unité'],
+    'Sp': ['m²', 'cm²'], 'Sr': ['m²', 'cm²', 'are', 'ha'], 'p': ['%', 'sans unité'], 'Δh': ['m'], 'dH': ['m'], 'ZA': ['m'], 'ZB': ['m'], 'LAR': ['m'], 'LAV': ['m'],
+    'A': ['m'], 'B': ['m'], 'C': ['m'], 'a': ['gon'], 'b': ['gon'], 'c': ['gon'], 'S': ['m²'],
+  };
+  const MENU_UNITES_FORMULE = ['sans unité', 'm', 'cm', 'mm', 'km', 'm²', 'cm²', 'are', 'ha', '°', 'gon', 'rad', '%'];
+  const COEFS = ['1', '2', '10', '100', '180', '200', '360', '400', '0,9', 'π'];
+  const OPS = ['×', '÷', '+', '−'];
+  const RELS = ['=', '≤', '≥'];
+  /* Jetons d'une ligne : {fixe:'λ'} (symbole imposé, unité demandée) ; {sym:'c'} (symbole à choisir + unité) ;
+     {op:'÷'} ; {rel:'≤'} ; {coef:'10'} ; {txt:'= '} (texte imposé). comm : paires de jetons interchangeables (a × b = b × a). */
+  const L = {
+    gD: { titre: 'Gon à partir des degrés', t: [{ fixe: 'αgon' }, { txt: '=' }, { sym: 'α°' }, { op: '×' }, { coef: '400' }, { op: '÷' }, { coef: '360' }] },
+    dG: { titre: 'Degrés à partir des gon', t: [{ fixe: 'α°' }, { txt: '=' }, { sym: 'αgon' }, { op: '×' }, { coef: '0,9' }] },
+    rD: { titre: 'Radians à partir des degrés', t: [{ fixe: 'αrad' }, { txt: '=' }, { sym: 'α°' }, { op: '×' }, { coef: 'π' }, { op: '÷' }, { coef: '180' }] },
+    dR: { titre: 'Degrés à partir des radians', t: [{ fixe: 'α°' }, { txt: '=' }, { sym: 'αrad' }, { op: '×' }, { coef: '180' }, { op: '÷' }, { coef: 'π' }] },
+    rG: { titre: 'Radians à partir des gon', t: [{ fixe: 'αrad' }, { txt: '=' }, { sym: 'αgon' }, { op: '×' }, { coef: 'π' }, { op: '÷' }, { coef: '200' }] },
+    gR: { titre: 'Gon à partir des radians', t: [{ fixe: 'αgon' }, { txt: '=' }, { sym: 'αrad' }, { op: '×' }, { coef: '200' }, { op: '÷' }, { coef: 'π' }] },
+    Ee: { titre: 'Échelle', t: [{ fixe: 'E' }, { txt: '=' }, { sym: 'dp' }, { op: '÷' }, { sym: 'dr' }] },
+    dpE: { titre: 'Cote sur le plan à partir de l’échelle E', t: [{ fixe: 'dp' }, { txt: '=' }, { sym: 'dr' }, { op: '×' }, { sym: 'E' }], comm: [[2, 4]] },
+    drE: { titre: 'Cote réelle à partir de l’échelle E', t: [{ fixe: 'dr' }, { txt: '=' }, { sym: 'dp' }, { op: '÷' }, { sym: 'E' }] },
+    drn: { titre: 'Cote réelle avec le dénominateur n de l’échelle 1/n', t: [{ fixe: 'dr' }, { txt: '=' }, { sym: 'dp' }, { op: '×' }, { sym: 'n' }], comm: [[2, 4]] },
+    nn: { titre: 'Dénominateur n de l’échelle 1/n', t: [{ fixe: 'n' }, { txt: '=' }, { sym: 'dr' }, { op: '÷' }, { sym: 'dp' }] },
+    Sr: { titre: 'Aire réelle à partir de l’aire sur le plan (échelle 1/n)', t: [{ fixe: 'Sr' }, { txt: '=' }, { sym: 'Sp' }, { op: '×' }, { sym: 'n' }, { op: '×' }, { sym: 'n' }], comm: [[2, 4], [2, 6]] },
+    Sp: { titre: 'Aire sur le plan à partir de l’aire réelle (échelle 1/n)', t: [{ fixe: 'Sp' }, { txt: '=' }, { sym: 'Sr' }, { op: '÷' }, { sym: 'n' }, { op: '÷' }, { sym: 'n' }] },
+    pp: { titre: 'Pente en pourcentage', t: [{ fixe: 'p' }, { txt: '=' }, { sym: 'Δh' }, { op: '÷' }, { sym: 'dH' }, { op: '×' }, { coef: '100' }] },
+    dhp: { titre: 'Dénivelé à partir de la pente', t: [{ fixe: 'Δh' }, { txt: '=' }, { sym: 'p' }, { op: '×' }, { sym: 'dH' }, { op: '÷' }, { coef: '100' }] },
+    dZ: { titre: 'Dénivelé de A vers B à partir des altitudes', t: [{ fixe: 'Δh' }, { txt: '=' }, { sym: 'ZB' }, { op: '−' }, { sym: 'ZA' }] },
+    ZB: { titre: 'Altitude du point B (nivellement)', t: [{ fixe: 'ZB' }, { txt: '=' }, { sym: 'ZA' }, { op: '+' }, { sym: 'LAR' }, { op: '−' }, { sym: 'LAV' }], comm: [[2, 4]] },
+    dL: { titre: 'Dénivelé à partir des lectures sur la mire', t: [{ fixe: 'Δh' }, { txt: '=' }, { sym: 'LAR' }, { op: '−' }, { sym: 'LAV' }] },
+    sin: { titre: 'Loi des sinus (côtés A et B)', t: [{ fixe: 'A' }, { txt: '÷ sin (' }, { fixe: 'a' }, { txt: ') =' }, { sym: 'B' }, { txt: '÷ sin (' }, { sym: 'b' }, { txt: ')' }] },
+    sinB: { titre: 'Côté B à partir du côté A (loi des sinus)', t: [{ fixe: 'B' }, { txt: '=' }, { sym: 'A' }, { op: '×' }, { txt: 'sin (' }, { sym: 'b' }, { txt: ') ÷ sin (' }, { sym: 'a' }, { txt: ')' }] },
+    ang: { titre: 'Somme des angles d’un triangle', t: [{ fixe: 'a' }, { op: '+' }, { sym: 'b' }, { op: '+' }, { sym: 'c' }, { txt: '= 200 gon' }], comm: [[2, 4]] },
+    alk: { titre: 'Théorème d’Al-Kashi', t: [{ fixe: 'A' }, { txt: '² =' }, { sym: 'B' }, { txt: '² +' }, { sym: 'C' }, { txt: '² −' }, { coef: '2' }, { op: '×' }, { sym: 'B' }, { op: '×' }, { sym: 'C' }, { txt: '× cos (' }, { sym: 'a' }, { txt: ')' }], comm: [[2, 4], [8, 10]] },
+    aire: { titre: 'Aire d’un triangle (côtés B et C et angle compris)', t: [{ fixe: 'S' }, { txt: '=' }, { coef: '1' }, { op: '÷' }, { coef: '2' }, { op: '×' }, { sym: 'B' }, { op: '×' }, { sym: 'C' }, { op: '×' }, { txt: 'sin (' }, { sym: 'a' }, { txt: ')' }], comm: [[6, 8]] },
+  };
+  function formules(cles) { return { kind: 'formule', lignes: cles.map((k) => ({ cle: k, titre: L[k].titre, t: L[k].t, comm: L[k].comm || [] })), w: 1 }; }
+
+  /** Correction d'une ligne de formule : rep = tableau aligné sur les jetons {v, u} */
+  function corrigerLigne(ligne, rep) {
+    const t = ligne.t;
+    const attendu = t.map((j) => (j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : null));
+    // affectations possibles (échanges autorisés)
+    const variantes = [attendu.slice()];
+    (ligne.comm || []).forEach(([a, b]) => { variantes.slice().forEach((v) => { const w = v.slice(); const x = w[a]; w[a] = w[b]; w[b] = x; variantes.push(w); }); });
+    let best = null;
+    variantes.forEach((att) => {
+      let ok = true; const symOk = {};
+      t.forEach((j, i) => {
+        if (att[i] == null) return;
+        const bon = rep[i] && rep[i].v === att[i];
+        if (!bon) ok = false;
+        if (j.sym != null) symOk[i] = bon;
+      });
+      const score = (ok ? 100 : 0) + Object.values(symOk).filter(Boolean).length;
+      if (!best || score > best.score) best = { score: score, ok: ok, symOk: symOk, att: att };
+    });
+    // unités : symbole imposé, ou symbole choisi juste
+    let uTot = 0;
+    const bons = [];   // jetons dont l'unité convient à la grandeur
+    t.forEach((j, i) => {
+      if (j.fixe != null && !j.sansUnite) { uTot++; if (rep[i] && (SYM_UNITES[j.fixe] || []).indexOf(rep[i].u) >= 0) bons.push({ i: i, u: rep[i].u }); }
+      if (j.sym != null) { uTot++; if (best.symOk[i] && rep[i] && (SYM_UNITES[rep[i].v] || []).indexOf(rep[i].u) >= 0) bons.push({ i: i, u: rep[i].u }); }
+    });
+    return { formuleOk: best.ok, uOk: coherents(bons).length, uTot: uTot };
+  }
+  /* Cohérence des unités dans une même formule (04/12/2026, demande de l'enseignant) :
+     MPa (= N·mm⁻²) va avec N, mm et mm² ; Pa va avec N, m et m². Le système majoritaire l'emporte
+     (à égalité, celui de la première grandeur) ; un effort en kN ou MN n'est accepté que si la formule
+     ne contient que des efforts (ex. Nu = 1,35 × ΣG + …). */
+  const SYSTEME = {};   // séquence 4 : pas de systèmes d'unités couplés (MPa/mm, Pa/m) comme en séquence 3
+  const FORCES = ['N', 'kN', 'MN'];
+  function coherents(bons) {
+    const nb = { mm: 0, m: 0 };
+    bons.forEach((b) => { if (SYSTEME[b.u]) nb[SYSTEME[b.u]]++; });
+    const premier = bons.find((b) => SYSTEME[b.u]);
+    const sys = nb.mm > nb.m ? 'mm' : nb.m > nb.mm ? 'm' : premier ? SYSTEME[premier.u] : null;
+    const autres = bons.some((b) => FORCES.indexOf(b.u) < 0 && b.u !== 'sans unité');
+    return bons.filter((b) => (!SYSTEME[b.u] || SYSTEME[b.u] === sys) && !(autres && (b.u === 'kN' || b.u === 'MN')));
+  }
+  function texteLigne(ligne) {
+    return ligne.t.map((j) => (j.fixe != null ? j.fixe : j.sym != null ? j.sym : j.op != null ? j.op : j.rel != null ? j.rel : j.coef != null ? j.coef : j.txt)).join(' ');
+  }
+  /* Unités attendues, présentées en jeux cohérents : « σ en MPa, N en N, S en mm² (ou : σ en Pa, N en N, S en m²) » */
+  function unitesLigne(ligne) {
+    const syms = ligne.t.filter((j) => (j.fixe != null && !j.sansUnite) || j.sym != null).map((j) => (j.fixe != null ? j.fixe : j.sym));
+    const aSysteme = syms.some((s) => (SYM_UNITES[s] || []).some((u) => SYSTEME[u]));
+    const autres = syms.some((s) => (SYM_UNITES[s] || []).every((u) => FORCES.indexOf(u) < 0));
+    const jeu = (sys) => syms.map((s) => {
+      const l = SYM_UNITES[s] || [];
+      const u = FORCES.indexOf(l[0]) >= 0 ? (autres ? 'N' : l.slice(0, 2).join(' ou ')) : (l.find((x) => SYSTEME[x] === sys) || l[0]);
+      return u === 'sans unité' ? s + ' sans unité' : s + ' en ' + u;
+    }).join(', ');
+    return aSysteme ? jeu('mm') + ' (ou : ' + jeu('m') + ')' : jeu(null);
+  }
+
+  /* ---------- Schémas SVG (fond clair intégré : lisibles en mode sombre) ---------- */
+  const C = { trait: '#1c2620', cote: '#2e4d5e', accent: '#b3401f', beton: '#d9d4c7', acier: '#9fb0bd', bois: '#d8b47c', sol: '#b89f7a', fond: '#fbf9f3' };
+  const T = (x, y, s, o) => `<text x="${x}" y="${y}" font-family="Arial, sans-serif" font-size="${(o && o.fs) || 12}" fill="${(o && o.c) || C.cote}" text-anchor="${(o && o.a) || 'middle'}"${o && o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : ''}${o && o.b ? ' font-weight="700"' : ''}>${s}</text>`;
+  function coteH(x1, x2, y, s) { return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${C.cote}" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T((x1 + x2) / 2, y - 5, s); }
+  function coteV(x, y1, y2, s, gauche) { return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${C.cote}" stroke-width="1" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T(gauche ? x - 6 : x + 6, (y1 + y2) / 2 + 4, s, { a: gauche ? 'end' : 'start' }); }
+  const DEFS = `<defs><marker id="fl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="${C.cote}"/></marker><pattern id="hach" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#8a7350" stroke-width="1.2"/></pattern></defs>`;
+  const svg = (w, h, inner, label) => `<svg class="schema" viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label || 'schéma'}"><rect x="0" y="0" width="${w}" height="${h}" rx="8" fill="${C.fond}"/>${DEFS}${inner}</svg>`;
+
+  /** Plan de structure (vue de dessus) : xs, ys = longueurs des travées (m) ; cible = {type:'poteau', i, j} ou {type:'poutre', j}
+      poutres : 'x' = poutres parallèles à x sur chaque file j (la dalle porte entre elles) */
+  function plan(xs, ys, cible, o) {
+    o = o || {};
+    const W = 360, H = 270, m = 44;
+    const Lx = xs.reduce((a, b) => a + b, 0), Ly = ys.reduce((a, b) => a + b, 0);
+    const k = Math.min((W - 2 * m - 18) / Lx,   // 04/12 : place pour la cote de droite sur téléphone
+      (H - 2 * m - 10) / Ly);
+    const X = [m]; xs.forEach((a) => X.push(X[X.length - 1] + a * k));
+    const Y = [m]; ys.forEach((b) => Y.push(Y[Y.length - 1] + b * k));
+    let s = `<rect x="${X[0]}" y="${Y[0]}" width="${X[X.length - 1] - X[0]}" height="${Y[Y.length - 1] - Y[0]}" fill="${C.beton}" opacity=".45" stroke="${C.trait}" stroke-width="1"/>`;
+    s += T((X[0] + X[X.length - 1]) / 2, Y[0] - 26, o.titre || 'Plancher (vue de dessus)', { fs: 11, c: C.trait });
+    if (o.poutres === 'x') Y.forEach((y, j) => {
+      const cib = cible.type === 'poutre' && cible.j === j;
+      s += `<line x1="${X[0]}" y1="${y}" x2="${X[X.length - 1]}" y2="${y}" stroke="${cib ? C.accent : C.trait}" stroke-width="${cib ? 6 : 4}"/>`;
+      if (cib) s += T(X[X.length - 1] - 30, y - 8, o.nomCible || 'poutre B', { c: C.accent, b: 1 });
+    });
+    else { // trame de poutres dans les deux sens (traits fins)
+      Y.forEach((y) => { s += `<line x1="${X[0]}" y1="${y}" x2="${X[X.length - 1]}" y2="${y}" stroke="${C.trait}" stroke-width="1.6"/>`; });
+      X.forEach((x) => { s += `<line x1="${x}" y1="${Y[0]}" x2="${x}" y2="${Y[Y.length - 1]}" stroke="${C.trait}" stroke-width="1.6"/>`; });
+    }
+    X.forEach((x, i) => Y.forEach((y, j) => {
+      if (o.poutres === 'x' && !(i === 0 || i === X.length - 1)) return;
+      const cib = cible.type === 'poteau' && cible.i === i && cible.j === j;
+      s += `<rect x="${x - 6}" y="${y - 6}" width="12" height="12" fill="${cib ? C.accent : C.trait}"/>`;
+      if (cib) s += T(x + 14, y - 9, o.nomCible || 'P1', { c: C.accent, b: 1, a: 'start' });
+    }));
+    xs.forEach((a, i) => { s += coteH(X[i], X[i + 1], Y[Y.length - 1] + 26, d(a) + ' m'); });
+    ys.forEach((b, j) => { s += coteV(X[X.length - 1] + 22, Y[j], Y[j + 1], d(b) + ' m'); });
+    return svg(W, H, s, 'Plan de structure');
+  }
+
+  /** Élément prismatique en perspective cavalière : long (profondeur), larg, haut + libellés */
+  function prisme(o) {
+    const W = 380, H = 215;
+    const kx = 0.62, ky = 0.36;
+    const sc = Math.min(1, 205 / (o.lx + o.lz * kx), 140 / (o.ly + o.lz * ky));
+    const lx = o.lx * sc, ly = o.ly * sc, lz = o.lz * sc; // largeur (écran x), hauteur (écran y), profondeur (fuyante)
+    const x0 = 84, y0 = 178;
+    const P = (x, y, z) => [x0 + x + z * kx, y0 - y - z * ky];
+    const pts = (a) => a.map((p) => p.join(',')).join(' ');
+    const A = P(0, 0, 0), B = P(lx, 0, 0), Cc = P(lx, ly, 0), D = P(0, ly, 0);
+    const E = P(0, ly, lz), F = P(lx, ly, lz), G = P(lx, 0, lz);
+    const fill = o.fill || C.beton;
+    let s = `<polygon points="${pts([A, B, Cc, D])}" fill="${fill}" stroke="${C.trait}"/>`;
+    s += `<polygon points="${pts([D, Cc, F, E])}" fill="${fill}" stroke="${C.trait}" opacity=".85"/>`;
+    s += `<polygon points="${pts([B, G, F, Cc])}" fill="${fill}" stroke="${C.trait}" opacity=".7"/>`;
+    s += coteH(A[0], B[0], A[1] + 18, o.tx);
+    s += coteV(A[0] - 14, D[1], A[1], o.ty, true);
+    s += `<line x1="${G[0] + 10}" y1="${G[1] + 6}" x2="${B[0] + 10}" y2="${B[1] + 6}" stroke="${C.cote}" marker-start="url(#fl)" marker-end="url(#fl)"/>` + T((G[0] + B[0]) / 2 + 16, (G[1] + B[1]) / 2 + 14, o.tz, { a: 'start' });
+    if (o.titre) s += T(W / 2, 18, o.titre, { fs: 11, c: C.trait });
+    return svg(W, H, s, o.titre || 'élément');
+  }
+
+  /** Section 2D composée de rectangles [{x,y,w,h}] en mm + cotes données sous forme de libellés */
+  function section(rects, cotes, o) {
+    o = o || {};
+    const W = 320, H = 232;
+    const minx = Math.min(...rects.map((r) => r.x)), maxx = Math.max(...rects.map((r) => r.x + r.w));
+    const miny = Math.min(...rects.map((r) => r.y)), maxy = Math.max(...rects.map((r) => r.y + r.h));
+    const k = Math.min(200 / (maxx - minx), 130 / (maxy - miny));
+    const ox = (W - (maxx - minx) * k) / 2 - minx * k, oy = 62 - miny * k;
+    let s = rects.map((r) => `<rect x="${ox + r.x * k}" y="${oy + r.y * k}" width="${r.w * k}" height="${r.h * k}" fill="${o.fill || C.beton}" stroke="${C.trait}"/>`).join('');
+    cotes.forEach((c) => {
+      if (c.h) s += coteH(ox + c.x1 * k, ox + c.x2 * k, oy + c.y * k + (c.dy || 0), c.s);
+      else s += coteV(ox + c.x * k + (c.dx || 0), oy + c.y1 * k, oy + c.y2 * k, c.s, c.gauche);
+    });
+    if (o.titre) s += T(W / 2, 20, o.titre, { fs: 11, c: C.trait });
+    return svg(W, H, s, o.titre || 'section');
+  }
+
+  /** Sections usuelles : rond plein, tube, rectangle */
+  function sectionRonde(D, di, o) {
+    o = o || {};
+    const W = 220, H = 170, cx = 110, cy = 92, R = 52, r = di ? (52 * di) / D : 0;
+    let s = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${o.fill || C.acier}" stroke="${C.trait}"/>`;
+    if (r) s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${C.fond}" stroke="${C.trait}"/>`;
+    s += coteH(cx - R, cx + R, cy + R + 16, (di ? 'D = ' : 'd = ') + d(D) + ' mm');
+    if (r) s += coteH(cx - r, cx + r, cy, 'd = ' + d(di) + ' mm');
+    s += T(cx, 20, o.titre || 'Section', { fs: 11, c: C.trait });
+    return svg(W, H, s, 'section circulaire');
+  }
+  function sectionRect(b, h, ub, o) {
+    o = o || {};
+    const W = 270, H = 180, k = Math.min(120 / b, 110 / h)   /* 05/12 : 270 au lieu de 230, la cote verticale était coupée */, w = b * k, hh = h * k, x = (W - w) / 2, y = 36;
+    let s = `<rect x="${x}" y="${y}" width="${w}" height="${hh}" fill="${o.fill || C.bois}" stroke="${C.trait}"/>`;
+    s += coteH(x, x + w, y + hh + 18, d(b) + ' ' + ub) + coteV(x + w + 14, y, y + hh, d(h) + ' ' + ub);
+    s += T(W / 2, 20, o.titre || 'Section', { fs: 11, c: C.trait });
+    return svg(W, H, s, 'section rectangulaire');
+  }
+
+  /** Semelle isolée sous poteau (coupe) */
+  function semelle(o) {
+    const W = 330, H = 210;
+    let s = `<rect x="0" y="150" width="${W}" height="60" fill="url(#hach)" opacity=".7"/><line x1="0" y1="150" x2="${W}" y2="150" stroke="#8a7350" stroke-width="2"/>`;
+    s += `<rect x="150" y="30" width="30" height="95" fill="${C.beton}" stroke="${C.trait}"/>`;
+    s += `<rect x="100" y="125" width="130" height="25" fill="${C.beton}" stroke="${C.trait}"/>`;
+    s += `<line x1="165" y1="2" x2="165" y2="28" stroke="${C.accent}" stroke-width="3" marker-end="url(#fl)"/>` + T(178, 16, o.charge || 'Nu', { c: C.accent, a: 'start', b: 1 });
+    s += `<line x1="100" y1="125" x2="100" y2="172" stroke="${C.cote}" stroke-dasharray="3 2"/><line x1="230" y1="125" x2="230" y2="172" stroke="${C.cote}" stroke-dasharray="3 2"/>`;
+    s += `<rect x="100" y="160" width="130" height="34" fill="${C.fond}" opacity=".92"/>` + coteH(100, 230, 184, o.cote || 'a');
+    s += `<rect x="236" y="176" width="92" height="22" fill="${C.fond}" opacity=".92"/>` + T(240, 192, o.sol || 'sol : q', { c: C.trait, a: 'start', fs: 11 });
+    return svg(W, H, s, 'semelle sous poteau');
+  }
+
+  /* ---------- Rédaction des corrections (04/12/2026, demande de l'enseignant) ----------
+     frac(a, b) : fraction à barre horizontale. redac({...}) : lignes de correction dans l'ordre de la méthode :
+     ce qu'on cherche, formule initiale, terme isolé (explicitement), application numérique, résultat avec unité.
+     idee : « idée à déconstruire » (raccourci fréquent des élèves), facultative. */
+  function frac(a, b) { return `<span class="frac"><span>${a}</span><span>${b}</span></span>`; }
+  function redac(o) {
+    const l = [];
+    if (o.cherche) l.push(`<span class="etape">On cherche</span> ${o.cherche}`);
+    if (o.formule) l.push(`<span class="etape">Formule</span> ${o.formule}`);
+    if (o.isole) l.push(`<span class="etape">On isole ${o.terme || ''}</span> ${o.isole}`);
+    if (o.unites) l.push(`<span class="etape">Unités</span> ${o.unites}`);
+    if (o.an) l.push(`<span class="etape">Calcul</span> ${o.an}`);
+    if (o.resultat) l.push(`<span class="etape">Résultat</span> <b>${o.resultat}</b>`);
+    (o.suite || []).forEach((x) => l.push(x));
+    if (o.idee) l.push(`<span class="idee-txt"><b>Idée à déconstruire :</b> ${o.idee}</span>`);
+    return l;
+  }
+
+  return { rng, d, f, sci, PI, aireRond, aireTube, U, MENUS, num, natureNum, qcm, formules, corrigerLigne, texteLigne, unitesLigne, frac, redac,
+    SYMBOLES, SYM_UNITES, MENU_UNITES_FORMULE, COEFS, OPS, RELS, plan, prisme, section, sectionRonde, sectionRect, semelle, svg, T, C, coteH, coteV, DEFS };
+})();
+
+/* Les 14 emplacements de l'évaluation (barème sur 24 points, ramené sur 20) */
+const SLOTS = [
+  { id: 'A1', partie: 'A', pts: 2, titre: 'Formules : conversions d’angles' },
+  { id: 'A2', partie: 'A', pts: 2, titre: 'Formules : échelle et plan' },
+  { id: 'A3', partie: 'A', pts: 2, titre: 'Formules : pente et nivellement' },
+  { id: 'A4', partie: 'A', pts: 2, titre: 'Formules : triangles' },
+  { id: 'B1', partie: 'B', pts: 1, titre: 'Conversion d’un angle' },
+  { id: 'B2', partie: 'B', pts: 2, titre: 'Échelle : du terrain au plan et du plan au terrain' },
+  { id: 'B3', partie: 'B', pts: 2, titre: 'Aire réelle à partir d’un plan' },
+  { id: 'C1', partie: 'C', pts: 2, titre: 'Pente entre deux courbes de niveau' },
+  { id: 'C2', partie: 'C', pts: 2, titre: 'Nivellement : altitude d’un point' },
+  { id: 'C3', partie: 'C', pts: 2, titre: 'Loi des sinus' },
+  { id: 'C4', partie: 'C', pts: 2, titre: 'Al-Kashi et aire d’un triangle' },
+  { id: 'D1', partie: 'D', pts: 1, titre: 'Cours : unités et angles' },
+  { id: 'D2', partie: 'D', pts: 1, titre: 'Cours : plans et échelles' },
+  { id: 'D3', partie: 'D', pts: 1, titre: 'Cours : cartes, nivellement et triangles' },
+];
+const TOTAL_BAREME = SLOTS.reduce((a, s) => a + s.pts, 0);
+const PARTIES = {   // ordre des clés = ordre d'affichage
+  D: 'Questions de cours', A: 'Formules et unités', B: 'Calculs : angles, échelles et surfaces', C: 'Calculs : pente, nivellement et triangles',
+};
+
+
+/* Pot d'entraînement (le pot d'évaluation n'est PAS dans cette page : le script l'envoie après le code du jour) */
+const BANQUE_ENTR = (function (K) {
+/* POT D'ENTRAÎNEMENT — Séquence 6 (tout est à relire par l'enseignant). Corps de fonction exécuté avec K (noyau).
+   Les valeurs numériques sont retirées au hasard à chaque tirage. */
+/* ---------- Outils communs (séquence 6, 24/12/2026, tout est « à relire ») ---------- */
+const { d, f, sci, num, qcm, formules, frac, redac, svg, T, C } = K;
+const V = (id, fn) => ({ id: id, fn: fn });
+const Qc = (id, label, bon, faux) => V(id, () => ({ fields: [qcm(label, [bon].concat(faux))] }));
+const avecInutile = (e, ph) => { if (!ph) return e; const m = e.match(/^(.*?\.)(\s|<br>)/); return m ? m[1] + ' ' + ph + e.slice(m[1].length) : e + ' ' + ph; };
+const Qn = (o) => ({ enonce: avecInutile(o.enonce, o.inut && o.inut[0]), schema: o.schema, fields: o.champs, corr: o.corr, inutiles: o.inut ? o.inut[1] : o.inutiles });
+const TB = (titre, ent, rows) => `<b>${titre}</b><table class="doc-t"><tr>${ent.map((h) => `<th>${h}</th>`).join('')}</tr>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const PI = Math.PI;
+const sinG = (g) => Math.sin(g * PI / 200), cosG = (g) => Math.cos(g * PI / 200);
+const sinD = (g) => Math.sin(g * PI / 180), cosD = (g) => Math.cos(g * PI / 180);   // piège : calculatrice en degrés au lieu de gon
+const ARR = (x, dec) => +x.toFixed(dec);
+const RAPPEL_GON = '';
+/* Triangle légendé : côtés A, B, C ; angles a, b, c (a est opposé à A, etc.). g = valeurs données (texte) ; inc = grandeurs cherchées */
+const tri = (g, inc) => {
+  g = g || {}; inc = inc || [];
+  const P = { a: [52, 168], b: [308, 168], c: [196, 38] };
+  const lab = (k, x, y, o) => T(x, y, g[k] ? k + ' = ' + g[k] : inc.indexOf(k) >= 0 ? k + ' = ?' : k, Object.assign({ c: g[k] || inc.indexOf(k) >= 0 ? C.accent : C.cote, b: !!(g[k] || inc.indexOf(k) >= 0) }, o || {}));
+  let s = `<polygon points="${P.a.join(',')} ${P.b.join(',')} ${P.c.join(',')}" fill="#e6efe9" stroke="${C.trait}" stroke-width="2"/>`;
+  s += lab('a', 82, 160, { a: 'start' }) + lab('b', 280, 160, { a: 'end' }) + lab('c', 196, 74);
+  s += lab('C', 180, 190) + lab('A', 270, 100, { a: 'start' }) + lab('B', 122, 100, { a: 'end' });
+  return svg(360, 205, s, 'triangle avec les côtés A, B, C et les angles a, b, c opposés');
+};
+
+/* ---------- Fabriques de questions de calcul (à relire) ---------- */
+const NOTE_TRI = 'On note A, B, C les côtés du triangle et a, b, c les angles opposés (A est opposé à a). ';
+
+/* B1 — conversion d’un angle. mode : 'dg' (° → gon), 'gd' (gon → °), 'dr' (° → rad), 'rd' (π/k rad → °), 'gr' (gon → rad), 'rg' (π/k rad → gon) */
+const fB1 = (id, mode, ctx, inut) => V(id, (r) => {
+  if (mode === 'dg') { const dg = r.pick([18, 27, 36, 45, 54, 63, 72, 81, 99, 117, 126, 135]), g = dg * 10 / 9;
+    return Qn({ enonce: `${ctx} Un angle mesure ${d(dg)}°. Exprime cet angle en gon.`, champs: [num('angle', g, 'gon', { pieges: [[dg * 0.9, 'on multiplie par 0,9 au lieu de 10 ÷ 9'], [dg, 'aucune conversion']] })],
+      corr: redac({ cherche: 'l’angle en gon', formule: 'αgon = α° × 400 ÷ 360 = α° × 10 ÷ 9', unites: '360° = 400 gon', an: `${d(dg)} × 10 ÷ 9`, resultat: `${f(g)} gon`, idee: '« Un angle en degrés et en gon, c’est le même nombre. » Non : un tour fait 360° mais 400 gon.' }), inut: inut }); }
+  if (mode === 'gd') { const g = r.pick([20, 30, 40, 60, 70, 80, 90, 120, 140, 150, 160]), dg = g * 0.9;
+    return Qn({ enonce: `${ctx} Un angle mesure ${d(g)} gon. Exprime cet angle en degrés.`, champs: [num('angle', dg, '°', { pieges: [[g * 10 / 9, 'on multiplie par 10 ÷ 9 au lieu de 0,9'], [g, 'aucune conversion']] })],
+      corr: redac({ cherche: 'l’angle en degrés', formule: 'α° = αgon × 360 ÷ 400 = αgon × 0,9', unites: '400 gon = 360°', an: `${d(g)} × 0,9`, resultat: `${f(dg)} °` }), inut: inut }); }
+  if (mode === 'dr') { const dg = r.pick([30, 45, 60, 90, 120, 135, 150]), rd = dg * PI / 180;
+    return Qn({ enonce: `${ctx} Un angle mesure ${d(dg)}°. Exprime cet angle en radians (valeur décimale).`, champs: [num('angle', rd, 'rad', { pieges: [[dg * PI / 200, 'on divise par 200 (gon) au lieu de 180'], [dg, 'aucune conversion']] })],
+      corr: redac({ cherche: 'l’angle en radians', formule: 'αrad = α° × π ÷ 180', unites: '180° = π rad', an: `${d(dg)} × π ÷ 180`, resultat: `${f(rd)} rad` }), inut: inut }); }
+  if (mode === 'rd') { const k = r.pick([2, 3, 4, 6]), dg = 180 / k;
+    return Qn({ enonce: `${ctx} Un angle vaut π ÷ ${k} rad. Exprime cet angle en degrés.`, champs: [num('angle', dg, '°', { pieges: [[200 / k, 'on utilise 200 (gon) au lieu de 180'], [PI / k, 'aucune conversion']] })],
+      corr: redac({ cherche: 'l’angle en degrés', formule: 'α° = αrad × 180 ÷ π', unites: 'π rad = 180°', an: `(π ÷ ${k}) × 180 ÷ π = 180 ÷ ${k}`, resultat: `${f(dg)} °` }), inut: inut }); }
+  if (mode === 'gr') { const g = r.pick([50, 100, 150, 200, 300]), rd = g * PI / 200;
+    return Qn({ enonce: `${ctx} Un angle mesure ${d(g)} gon. Exprime cet angle en radians (valeur décimale).`, champs: [num('angle', rd, 'rad', { pieges: [[g * PI / 180, 'on divise par 180 (degrés) au lieu de 200'], [g, 'aucune conversion']] })],
+      corr: redac({ cherche: 'l’angle en radians', formule: 'αrad = αgon × π ÷ 200', unites: '200 gon = π rad', an: `${d(g)} × π ÷ 200`, resultat: `${f(rd)} rad` }), inut: inut }); }
+  const k = r.pick([2, 4, 5, 10]), g = 200 / k;
+  return Qn({ enonce: `${ctx} Un angle vaut π ÷ ${k} rad. Exprime cet angle en gon.`, champs: [num('angle', g, 'gon', { pieges: [[180 / k, 'on utilise 180 (degrés) au lieu de 200'], [PI / k, 'aucune conversion']] })],
+    corr: redac({ cherche: 'l’angle en gon', formule: 'αgon = αrad × 200 ÷ π', unites: 'π rad = 200 gon', an: `(π ÷ ${k}) × 200 ÷ π = 200 ÷ ${k}`, resultat: `${f(g)} gon` }), inut: inut });
+});
+
+/* B2 — échelle. mode : 'plan' (cote réelle → cote plan), 'reel' (cote plan → cote réelle), 'n' (dénominateur), 'prec' (1 mm sur le plan) */
+const fB2 = (id, mode, ctx, inut, ns) => V(id, (r) => {
+  const n = r.pick(ns || [50, 100, 200, 250, 500, 1000, 2000]);   // ns : échelles plausibles pour le contexte
+  if (mode === 'plan') { const p = r.pick([2, 4, 5, 8, 12, 15, 20, 25]), real = p * n / 100;
+    return Qn({ enonce: `${ctx} Une longueur réelle de ${d(real)} m est dessinée à l’échelle 1/${d(n)}. Calcule la cote correspondante sur le plan, en cm.`, champs: [num('cote sur le plan', p, 'cm', { pieges: [[real * n, 'on multiplie par n au lieu de diviser'], [real / n, 'cote en m non convertie en cm']] })],
+      corr: redac({ cherche: 'la cote sur le plan', formule: 'cote plan = cote réelle ÷ n', unites: `${d(real)} m = ${d(real * 100)} cm`, an: `${d(real * 100)} ÷ ${d(n)}`, resultat: `${f(p)} cm`, idee: '« Sur un plan, tout est plus grand. » Non : à 1/n le dessin est n fois plus petit que la réalité.' }), inut: inut }); }
+  if (mode === 'reel') { const p = r.pick([2.5, 4, 5, 6, 7.5, 8, 12, 15]), real = p * n / 100;
+    return Qn({ enonce: `${ctx} Sur un plan à l’échelle 1/${d(n)}, une cote mesure ${d(p)} cm. Calcule la cote réelle, en m.`, champs: [num('cote réelle', real, 'm', { pieges: [[p * n, 'résultat laissé en cm'], [p / n, 'on divise par n au lieu de multiplier']] })],
+      corr: redac({ cherche: 'la cote réelle', formule: 'cote réelle = cote plan × n', unites: 'cote plan en cm → cote réelle en cm, puis conversion en m', an: `${d(p)} × ${d(n)} = ${d(p * n)} cm = ${d(real)} m`, resultat: `${f(real)} m` }), inut: inut }); }
+  if (mode === 'n') { const p = r.pick([2, 4, 5, 8, 10]), real = p * n / 100;
+    return Qn({ enonce: `${ctx} Une longueur de ${d(real)} m sur le terrain mesure ${d(p)} cm sur le plan. L’échelle s’écrit 1/n. Calcule n.`, champs: [num('n', n, 'sans unité', { pieges: [[real / p, 'cotes en unités différentes (m et cm)'], [p / real / 100, 'quotient inversé']] })],
+      corr: redac({ cherche: 'le dénominateur n de l’échelle', formule: 'échelle = cote plan ÷ cote réelle, donc n = cote réelle ÷ cote plan (même unité)', unites: `${d(real)} m = ${d(real * 100)} cm`, an: `n = ${d(real * 100)} ÷ ${d(p)}`, resultat: `n = ${f(n)}`, idee: '« 25 m et 5 cm : 25 ÷ 5 = 5. » Non : les deux cotes doivent être dans la même unité avant de diviser.' }), inut: inut }); }
+  const n2 = r.pick([200, 500, 1000, 2000, 5000]), real = n2 / 1000;   // 1 mm sur le plan = n mm sur le terrain
+  return Qn({ enonce: `${ctx} On lit le plan à 1 mm près. L’échelle du plan est 1/${d(n2)}. Calcule la longueur réelle représentée par 1 mm sur le plan, en m.`, champs: [num('longueur réelle', real, 'm', { pieges: [[n2, 'résultat laissé en mm'], [real / n2, 'on divise par n au lieu de multiplier']] })],
+    corr: redac({ cherche: 'la longueur réelle représentée par 1 mm', formule: 'cote réelle = cote plan × n', unites: 'cote plan en mm → cote réelle en mm, puis conversion en m', an: `1 × ${d(n2)} = ${d(n2)} mm = ${d(real)} m`, resultat: `${f(real)} m` }), inut: inut });
+});
+
+/* B3 — aire. mode : 'm2' (aire plan en cm² → m²), 'are', 'ha', 'rect' (dimensions sur le plan), 'inv' (aire réelle → aire sur le plan) */
+const fB3 = (id, mode, ctx, inut) => V(id, (r) => {
+  if (mode === 'm2' || mode === 'are') { const n = r.pick([500, 1000, 2000]), sp = r.pick([4, 6, 8, 12, 15, 20]), sr = sp * n * n / 1e4, u = mode === 'm2' ? 'm²' : 'are', val = mode === 'm2' ? sr : sr / 100;
+    return Qn({ enonce: `${ctx} Sur un plan à l’échelle 1/${d(n)}, une parcelle a une aire de ${d(sp)} cm². Calcule l’aire réelle de la parcelle, en ${mode === 'm2' ? 'm²' : 'ares'}.`,
+      champs: [num('aire réelle', val, u, { pieges: [[sp * n / 1e4 * (mode === 'm2' ? 1 : 0.01), 'on multiplie par n au lieu de n × n'], [sp * n * n * (mode === 'm2' ? 1 : 0.01), 'aire laissée en cm²']] })],
+      corr: redac({ cherche: 'l’aire réelle', formule: 'aire réelle = aire sur le plan × n × n', unites: '1 m² = 10 000 cm²', an: `${d(sp)} × ${d(n)} × ${d(n)} = ${d(sp * n * n)} cm² = ${d(sr)} m²${mode === 'are' ? ` = ${d(sr / 100)} ares (1 are = 100 m²)` : ''}`, resultat: `${f(val)} ${u}`, idee: '« Une aire se multiplie par n. » Non : une aire se multiplie par n × n.' }), inut: inut }); }
+  if (mode === 'ha') { const n = r.pick([2000, 5000]), sp = r.pick([2, 4, 8, 10]), sr = sp * n * n / 1e4, val = sr / 1e4;
+    return Qn({ enonce: `${ctx} Sur un plan à l’échelle 1/${d(n)}, un champ a une aire de ${d(sp)} cm². Calcule l’aire réelle du champ, en hectares.`,
+      champs: [num('aire réelle', val, 'ha', { pieges: [[sp * n / 1e4 / 1e4, 'on multiplie par n au lieu de n × n'], [sr, 'aire laissée en m²']] })],
+      corr: redac({ cherche: 'l’aire réelle', formule: 'aire réelle = aire sur le plan × n × n', unites: '1 m² = 10 000 cm² ; 1 ha = 10 000 m²', an: `${d(sp)} × ${d(n)} × ${d(n)} = ${d(sp * n * n)} cm² = ${d(sr)} m² = ${d(val)} ha`, resultat: `${f(val)} ha` }), inut: inut }); }
+  if (mode === 'rect') { const n = r.pick([200, 500, 1000]), a = r.pick([5, 6, 8, 10]), b = r.pick([2, 2.5, 3, 4]), A = a * n / 100, B = b * n / 100;
+    return Qn({ enonce: `${ctx} Sur un plan à l’échelle 1/${d(n)}, un terrain rectangulaire mesure ${d(a)} cm sur ${d(b)} cm. Calcule les dimensions réelles du terrain, puis son aire réelle.`,
+      champs: [num('longueur réelle', A, 'm', { pieges: [[a * n, 'résultat laissé en cm']] }), num('largeur réelle', B, 'm', { pieges: [[b * n, 'résultat laissé en cm']] }), num('aire réelle', A * B, 'm²', { pieges: [[a * b * n / 100, 'aire × n (au lieu de n × n)']] })],
+      corr: [...redac({ cherche: 'la longueur réelle', formule: 'cote réelle = cote plan × n', unites: 'cm → m : on divise par 100', an: `${d(a)} × ${d(n)} ÷ 100`, resultat: `${f(A)} m` }),
+        ...redac({ cherche: 'la largeur réelle', formule: 'cote réelle = cote plan × n', unites: 'cm → m : on divise par 100', an: `${d(b)} × ${d(n)} ÷ 100`, resultat: `${f(B)} m` }),
+        ...redac({ cherche: 'l’aire réelle', formule: 'aire = longueur × largeur', unites: 'm × m → m²', an: `${d(A)} × ${d(B)}`, resultat: `${f(A * B)} m²` })], inut: inut }); }
+  const n = r.pick([200, 500, 1000]), sp = r.pick([4, 6, 8, 12, 20]), sr = sp * n * n / 1e4;
+  return Qn({ enonce: `${ctx} Une parcelle a une aire réelle de ${d(sr)} m². On la dessine à l’échelle 1/${d(n)}. Calcule son aire sur le plan, en cm².`,
+    champs: [num('aire sur le plan', sp, 'cm²', { pieges: [[sr * 1e4 / n, 'on divise par n au lieu de n × n'], [sr / (n * n), 'aire en m² non convertie en cm²']] })],
+    corr: redac({ cherche: 'l’aire sur le plan', formule: 'aire sur le plan = aire réelle ÷ n ÷ n', unites: `${d(sr)} m² = ${d(sr * 1e4)} cm²`, an: `${d(sr * 1e4)} ÷ ${d(n)} ÷ ${d(n)}`, resultat: `${f(sp)} cm²` }), inut: inut });
+});
+
+/* C1 — pente. mode : 'pente' (écartement lu sur la carte), 'alt' (deux altitudes), 'dh' (dénivelé), 'dist' (distance) */
+const fC1 = (id, mode, ctx, inut) => V(id, (r) => {
+  if (mode === 'pente') { const n = r.pick([5000, 25000]), e = n === 5000 ? r.pick([5, 10]) : r.pick([10, 20]), x = n === 5000 ? r.pick([1, 2, 2.5, 4]) : r.pick([0.4, 0.5, 1, 2]), dd = x * n / 100, p = e / dd * 100;
+    return Qn({ enonce: `${ctx} Deux courbes de niveau voisines ont une équidistance de ${d(e)} m. Sur la carte à l’échelle 1/${d(n)}, elles sont écartées de ${d(x)} cm.<br>Calcule l’écartement réel, puis la pente entre les deux courbes, en %.`,
+      champs: [num('écartement réel', dd, 'm', { pieges: [[x * n, 'résultat laissé en cm']] }), num('pente', p, '%', { pieges: [[e / x * 100, 'écartement non converti avec l’échelle'], [e / dd, 'pente laissée en m par m (sans × 100)']] })],
+      corr: [...redac({ cherche: 'l’écartement réel', formule: 'cote réelle = cote plan × n', unites: 'cm → m : on divise par 100', an: `${d(x)} × ${d(n)} ÷ 100`, resultat: `${f(dd)} m` }),
+        ...redac({ cherche: 'la pente en %', formule: 'pente = équidistance ÷ écartement, puis × 100', unites: 'équidistance et écartement en m', an: `${d(e)} ÷ ${f(dd)} × 100`, resultat: `${f(p)} %`, idee: '« La pente, c’est l’équidistance divisée par l’écartement lu sur la carte. » Non : l’écartement lu en cm doit d’abord être converti avec l’échelle.' })], inut: inut }); }
+  if (mode === 'alt') { const n = r.pick([5000, 25000]), z1 = r.pick([120, 160, 200, 320]), e = r.pick([5, 10, 20]), x = r.pick([2, 2.5, 4]), dd = x * n / 100, p = e / dd * 100;
+    return Qn({ enonce: `${ctx} Sur une carte à l’échelle 1/${d(n)}, les courbes de niveau de ${d(z1)} m et de ${d(z1 + e)} m sont voisines. Elles sont écartées de ${d(x)} cm sur la carte.<br>Calcule le dénivelé entre ces deux courbes, puis la pente, en %.`,
+      champs: [num('dénivelé', e, 'm'), num('pente', p, '%', { pieges: [[e / x * 100, 'écartement non converti avec l’échelle']] })],
+      corr: [...redac({ cherche: 'le dénivelé', formule: 'dénivelé = altitude haute − altitude basse', an: `${d(z1 + e)} − ${d(z1)}`, resultat: `${f(e)} m` }),
+        ...redac({ cherche: 'la pente en %', formule: 'pente = dénivelé ÷ écartement réel × 100', unites: `écartement réel = ${d(x)} × ${d(n)} ÷ 100 = ${f(dd)} m`, an: `${d(e)} ÷ ${f(dd)} × 100`, resultat: `${f(p)} %` })], inut: inut }); }
+  if (mode === 'dh') { const p = r.pick([2, 4, 5, 8, 10]), dH = r.pick([50, 80, 120, 200, 250]), dz = p * dH / 100;
+    return Qn({ enonce: `${ctx} Une voie a une pente de ${d(p)} % sur une distance horizontale de ${d(dH)} m. Calcule le dénivelé entre le début et la fin de cette voie.`,
+      champs: [num('dénivelé', dz, 'm', { pieges: [[p * dH, 'pente en % non convertie'], [dH / p * 100, 'quotient inversé']] })],
+      corr: redac({ cherche: 'le dénivelé', formule: 'pente = dénivelé ÷ distance horizontale × 100', terme: 'dénivelé', isole: 'dénivelé = pente × distance ÷ 100', unites: 'distance en m → dénivelé en m', an: `${d(p)} × ${d(dH)} ÷ 100`, resultat: `${f(dz)} m` }), inut: inut }); }
+  const p = r.pick([2, 4, 5, 8, 10]), dz = r.pick([1, 2, 3, 4, 6]), dH = dz * 100 / p;
+  return Qn({ enonce: `${ctx} Une rampe doit monter de ${d(dz)} m avec une pente de ${d(p)} %. Calcule la distance horizontale nécessaire.`,
+    champs: [num('distance horizontale', dH, 'm', { pieges: [[dz * p / 100, 'produit au lieu du quotient'], [dz / p, 'pente en % non convertie']] })],
+    corr: redac({ cherche: 'la distance horizontale', formule: 'pente = dénivelé ÷ distance × 100', terme: 'distance', isole: 'distance = dénivelé × 100 ÷ pente', unites: 'dénivelé en m → distance en m', an: `${d(dz)} × 100 ÷ ${d(p)}`, resultat: `${f(dH)} m` }), inut: inut });
+});
+
+/* C2 — nivellement. mode : 'ZB' (ZA + LAR − LAV), 'bas' (B plus bas que A), 'ZA' (altitude de départ), 'mm' (lectures en mm), 'chem' (deux stations) */
+const lec = (r, a, b) => ARR(r.int(Math.round(a * 200), Math.round(b * 200)) / 200, 3);
+const docLec = (rows) => TB('Document : carnet de nivellement', ['Station', 'LAR (m)', 'LAV (m)'], rows);
+const fC2 = (id, mode, ctx, inut) => V(id, (r) => {
+  const ZA = ARR(r.int(400, 1200) / 10 + r.pick([0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875]), 3);
+  if (mode === 'ZB' || mode === 'mm') { const LAR = lec(r, 1.6, 2.9), LAV = lec(r, 0.6, 1.4), dz = ARR(LAR - LAV, 3), ZB = ARR(ZA + dz, 3), mm = mode === 'mm', t = (x) => mm ? d(Math.round(x * 1000)) + ' mm' : d(x) + ' m';
+    return Qn({ enonce: `${ctx} Le point A a pour altitude ZA = ${d(ZA)} m (NGF). Depuis une station entre A et B, on lit LAR = ${t(LAR)} sur la mire en A et LAV = ${t(LAV)} sur la mire en B.<br>Calcule le dénivelé de A vers B, puis l’altitude ZB du point B.`,
+      champs: [num('dénivelé', dz, 'm', { pieges: [[LAR + LAV, 'somme des lectures'], [mm ? LAR * 1000 - LAV * 1000 : dz, 'lectures en mm non converties']] }), num('altitude ZB', ZB, 'm', { tol: 0.0004, pieges: [[ZA - LAR + LAV, 'formule inversée : ZA − LAR + LAV'], [ZA + LAR + LAV, 'lectures additionnées']] })],
+      corr: [...redac({ cherche: 'le dénivelé de A vers B', formule: 'dénivelé = LAR − LAV', unites: mm ? `${t(LAR)} = ${d(LAR)} m ; ${t(LAV)} = ${d(LAV)} m` : 'lectures en m', an: `${d(LAR)} − ${d(LAV)}`, resultat: `${f(dz)} m` }),
+        ...redac({ cherche: 'l’altitude de B', formule: 'ZB = ZA + LAR − LAV', unites: 'tout en m', an: `ZB = ${d(ZA)} + ${d(LAR)} − ${d(LAV)}`, resultat: `ZB = ${d(ZB)} m`, idee: '« Je soustrais la lecture arrière. » Non : le plan de visée est à ZA + LAR ; on retire ensuite la lecture avant LAV.' })], inut: inut }); }
+  if (mode === 'bas') { const LAR = lec(r, 0.6, 1.2), LAV = lec(r, 1.6, 2.6), ZB = ARR(ZA + LAR - LAV, 3);
+    return Qn({ enonce: `${ctx} Le point A a pour altitude ZA = ${d(ZA)} m (NGF). On lit LAR = ${d(LAR)} m sur la mire en A et LAV = ${d(LAV)} m sur la mire en B. Le point B est plus bas que A.<br>Calcule l’altitude ZB du point B.`,
+      champs: [num('altitude ZB', ZB, 'm', { tol: 0.0004, pieges: [[ZA - LAR + LAV, 'formule inversée : ZA − LAR + LAV'], [ZA + LAR + LAV, 'lectures additionnées']] })],
+      corr: redac({ cherche: 'l’altitude de B', formule: 'ZB = ZA + LAR − LAV', unites: 'tout en m', an: `ZB = ${d(ZA)} + ${d(LAR)} − ${d(LAV)}`, resultat: `ZB = ${d(ZB)} m` }), inut: inut }); }
+  if (mode === 'ZA') { const LAR = lec(r, 1.4, 2.4), LAV = lec(r, 0.7, 1.3), ZB = ARR(ZA + LAR - LAV, 3);
+    return Qn({ enonce: `${ctx} Le point B a pour altitude ZB = ${d(ZB)} m (NGF). On lit LAR = ${d(LAR)} m sur la mire en A et LAV = ${d(LAV)} m sur la mire en B.<br>Isole ZA dans la formule du nivellement, puis calcule l’altitude ZA du point A.`,
+      champs: [num('altitude ZA', ZA, 'm', { tol: 0.0004, pieges: [[ZB + LAR - LAV, 'même signe que pour ZB'], [ZB + LAR + LAV, 'lectures additionnées']] })],
+      corr: redac({ cherche: 'l’altitude de A', formule: 'ZB = ZA + LAR − LAV', terme: 'ZA', isole: 'ZA = ZB − LAR + LAV', unites: 'tout en m', an: `ZA = ${d(ZB)} − ${d(LAR)} + ${d(LAV)}`, resultat: `ZA = ${d(ZA)} m` }), inut: inut }); }
+  const L1 = lec(r, 1.4, 2.6), V1 = lec(r, 0.7, 1.5), L2 = lec(r, 1.4, 2.6), V2 = lec(r, 0.7, 1.5), ZB = ARR(ZA + L1 - V1, 3), ZC = ARR(ZB + L2 - V2, 3);
+  return Qn({ enonce: `${ctx} Le point A a pour altitude ZA = ${d(ZA)} m (NGF). On fait un cheminement ouvert de A à C avec deux stations : le point B sert de point avant à la station 1 et de point arrière à la station 2. Lis les lectures dans le document.<br>Calcule les altitudes ZB et ZC.`,
+    schema: docLec([['1 (de A vers B)', d(L1), d(V1)], ['2 (de B vers C)', d(L2), d(V2)]]),
+    champs: [num('altitude ZB', ZB, 'm', { tol: 0.0004 }), num('altitude ZC', ZC, 'm', { tol: 0.0004, pieges: [[ZA + L2 - V2, 'station 2 appliquée à ZA']] })],
+    corr: [...redac({ cherche: 'l’altitude de B', formule: 'ZB = ZA + LAR − LAV (station 1)', an: `ZB = ${d(ZA)} + ${d(L1)} − ${d(V1)}`, resultat: `ZB = ${d(ZB)} m` }),
+      ...redac({ cherche: 'l’altitude de C', formule: 'ZC = ZB + LAR − LAV (station 2)', an: `ZC = ${d(ZB)} + ${d(L2)} − ${d(V2)}`, resultat: `ZC = ${d(ZC)} m` })], inut: inut });
+});
+
+/* C3 — loi des sinus. mode : 'B' (côté B), 'c' (3e angle puis côté C) */
+const fC3 = (id, mode, ctx, inut) => V(id, (r) => {
+  let a, b, c;   // tirage refusé si la calculatrice en degrés donnerait un résultat à moins de 8 % du bon
+  for (let k = 0; k < 200; k++) { a = r.pick([40, 60, 70, 80, 120, 130]); b = r.pick([30, 45, 55, 65, 75, 85]); c = 200 - a - b;
+    if (c >= 25 && Math.abs(sinD(b) / sinD(a) / (sinG(b) / sinG(a)) - 1) > 0.08 && Math.abs(sinD(c) / sinD(a) / (sinG(c) / sinG(a)) - 1) > 0.08) break; }
+  const A = r.pick([25, 30, 40, 45, 60, 75, 90, 120]), B = A * sinG(b) / sinG(a), Cc = A * sinG(c) / sinG(a);
+  if (mode === 'B') {
+    return Qn({ enonce: `${ctx} ${NOTE_TRI}On donne A = ${d(A)} m, a = ${d(a)} gon et b = ${d(b)} gon. Calcule le côté B.${RAPPEL_GON}`, schema: tri({ A: d(A) + ' m', a: d(a) + ' gon', b: d(b) + ' gon' }, ['B']),
+      champs: [num('côté B', B, 'm', { pieges: [[A * sinD(b) / sinD(a), 'calculatrice en degrés au lieu des gon'], [A * sinG(a) / sinG(b), 'quotient des sinus inversé']] })],
+      corr: redac({ cherche: 'le côté B', formule: `${frac('A', 'sin(a)')} = ${frac('B', 'sin(b)')}`, terme: 'B', isole: `B = ${frac('A × sin(b)', 'sin(a)')}`, unites: 'A en m, angles en gon (mode GRAD) → B en m', an: `B = ${frac(d(A) + ' × sin(' + d(b) + ')', 'sin(' + d(a) + ')')}`, resultat: `B = ${f(B)} m`, idee: '« La calculatrice donne le bon sinus quel que soit son mode. » Non : un angle en gon se calcule en mode GRAD.' }), inut: inut }); }
+  return Qn({ enonce: `${ctx} ${NOTE_TRI}On donne A = ${d(A)} m, a = ${d(a)} gon et b = ${d(b)} gon. Calcule l’angle c, puis le côté C.${RAPPEL_GON}`, schema: tri({ A: d(A) + ' m', a: d(a) + ' gon', b: d(b) + ' gon' }, ['c', 'C']),
+    champs: [num('angle c', c, 'gon', { pieges: [[180 - a - b, 'somme prise égale à 180 au lieu de 200 gon']] }), num('côté C', Cc, 'm', { pieges: [[A * sinD(c) / sinD(a), 'calculatrice en degrés au lieu des gon']] })],
+    corr: [...redac({ cherche: 'l’angle c', formule: 'a + b + c = 200 gon', terme: 'c', isole: 'c = 200 − a − b', an: `c = 200 − ${d(a)} − ${d(b)}`, resultat: `c = ${d(c)} gon` }),
+      ...redac({ cherche: 'le côté C', formule: `${frac('A', 'sin(a)')} = ${frac('C', 'sin(c)')}`, terme: 'C', isole: `C = ${frac('A × sin(c)', 'sin(a)')}`, unites: 'angles en gon (mode GRAD)', an: `C = ${frac(d(A) + ' × sin(' + d(c) + ')', 'sin(' + d(a) + ')')}`, resultat: `C = ${f(Cc)} m` })], inut: inut });
+});
+
+/* C4 — Al-Kashi et aire. mode : 'alk' (côté A), 'alkP' (côté A et périmètre), 'aire' (aire en m² et en ares) */
+const fC4 = (id, mode, ctx, inut) => V(id, (r) => {
+  let a, B, Cc, A;   // tirage refusé si degrés ou signe + donnent un résultat à moins de 8 % du bon
+  for (let k = 0; k < 200; k++) { a = r.pick([40, 60, 70, 80, 120, 130, 140]); B = r.pick([30, 40, 50, 60, 80]); Cc = r.pick([35, 45, 55, 70, 90]); A = Math.sqrt(B * B + Cc * Cc - 2 * B * Cc * cosG(a));
+    if (Math.abs(Math.sqrt(B * B + Cc * Cc - 2 * B * Cc * cosD(a)) / A - 1) > 0.08 && Math.abs(Math.sqrt(B * B + Cc * Cc + 2 * B * Cc * cosG(a)) / A - 1) > 0.08) break; }
+  const pg = [[Math.sqrt(B * B + Cc * Cc - 2 * B * Cc * cosD(a)), 'calculatrice en degrés au lieu des gon'], [Math.sqrt(B * B + Cc * Cc + 2 * B * Cc * cosG(a)), 'signe + devant 2·B·C·cos(a)'], [B * B + Cc * Cc - 2 * B * Cc * cosG(a), 'racine carrée oubliée']];
+  const sch = tri({ B: d(B) + ' m', C: d(Cc) + ' m', a: d(a) + ' gon' }, ['A']);
+  if (mode === 'alk') {
+    return Qn({ enonce: `${ctx} ${NOTE_TRI}On donne B = ${d(B)} m, C = ${d(Cc)} m et a = ${d(a)} gon (angle compris entre B et C). Calcule le côté A.${RAPPEL_GON}`, schema: sch,
+      champs: [num('côté A', A, 'm', { pieges: pg })],
+      corr: redac({ cherche: 'le côté A', formule: 'A² = B² + C² − 2 × B × C × cos(a)', unites: 'B et C en m, a en gon (mode GRAD)', an: `A² = ${d(B)}² + ${d(Cc)}² − 2 × ${d(B)} × ${d(Cc)} × cos(${d(a)}) = ${f(A * A)} m², donc A = √${f(A * A)}`, resultat: `A = ${f(A)} m`, idee: '« A² donne A : je n’ai pas besoin de racine. » Non : la formule donne A², il faut prendre la racine carrée.' }), inut: inut }); }
+  if (mode === 'alkP') {
+    return Qn({ enonce: `${ctx} ${NOTE_TRI}On donne B = ${d(B)} m, C = ${d(Cc)} m et a = ${d(a)} gon (angle compris entre B et C). Calcule le côté A, puis le périmètre du triangle.${RAPPEL_GON}`, schema: sch,
+      champs: [num('côté A', A, 'm', { pieges: pg }), num('périmètre', A + B + Cc, 'm', { pieges: [[B + Cc, 'côté A oublié']] })],
+      corr: [...redac({ cherche: 'le côté A', formule: 'A² = B² + C² − 2 × B × C × cos(a)', unites: 'a en gon (mode GRAD)', an: `A² = ${d(B)}² + ${d(Cc)}² − 2 × ${d(B)} × ${d(Cc)} × cos(${d(a)}) = ${f(A * A)} m²`, resultat: `A = ${f(A)} m` }),
+        ...redac({ cherche: 'le périmètre', formule: 'périmètre = A + B + C', an: `${f(A)} + ${d(B)} + ${d(Cc)}`, resultat: `${f(A + B + Cc)} m` })], inut: inut }); }
+  const S = 0.5 * B * Cc * sinG(a);
+  return Qn({ enonce: `${ctx} ${NOTE_TRI}Un terrain triangulaire a deux côtés B = ${d(B)} m et C = ${d(Cc)} m, et l’angle compris entre eux a = ${d(a)} gon. Calcule son aire en m², puis en ares.${RAPPEL_GON}`, schema: tri({ B: d(B) + ' m', C: d(Cc) + ' m', a: d(a) + ' gon' }, []),
+    champs: [num('aire (en m²)', S, 'm²', { pieges: [[B * Cc * sinG(a), 'facteur ½ oublié'], [0.5 * B * Cc * sinD(a), 'calculatrice en degrés au lieu des gon']] }), num('aire (en ares)', S / 100, 'are', { pieges: [[S, 'aire laissée en m²']] })],
+    corr: redac({ cherche: 'l’aire du terrain', formule: 'S = ½ × B × C × sin(a)', unites: 'B et C en m, a en gon (mode GRAD) → S en m² ; 1 are = 100 m²', an: `S = 0,5 × ${d(B)} × ${d(Cc)} × sin(${d(a)}) = ${f(S)} m²`, resultat: `${f(S)} m²`, suite: [`<span class="etape">Conversion</span> 1 are = 100 m², donc S = <b>${f(S / 100)} ares</b>`], idee: '« Pour l’aire d’un triangle, je multiplie les deux côtés. » Non : on prend la moitié du produit des côtés par le sinus de l’angle compris.' }), inut: inut });
+});
+
+return {
+  A1: [ V('A1-e1', () => ({ fields: [formules(['gD', 'dG'])] })), V('A1-e2', () => ({ fields: [formules(['rD', 'dR'])] })), V('A1-e3', () => ({ fields: [formules(['rG', 'gR'])] })),
+    V('A1-e4', () => ({ fields: [formules(['gD', 'rD'])] })), V('A1-e5', () => ({ fields: [formules(['dG', 'gR'])] })), V('A1-e6', () => ({ fields: [formules(['dR', 'rG'])] })) ],
+  A2: [ V('A2-e1', () => ({ fields: [formules(['Ee', 'drn'])] })), V('A2-e2', () => ({ fields: [formules(['dpE', 'Sr'])] })), V('A2-e3', () => ({ fields: [formules(['drE', 'Sp'])] })),
+    V('A2-e4', () => ({ fields: [formules(['nn', 'dpE'])] })), V('A2-e5', () => ({ fields: [formules(['Ee', 'Sp'])] })), V('A2-e6', () => ({ fields: [formules(['drn', 'Sr'])] })) ],
+  A3: [ V('A3-e1', () => ({ fields: [formules(['pp', 'dZ'])] })), V('A3-e2', () => ({ fields: [formules(['ZB', 'dhp'])] })), V('A3-e3', () => ({ fields: [formules(['dL', 'pp'])] })),
+    V('A3-e4', () => ({ fields: [formules(['dZ', 'ZB'])] })), V('A3-e5', () => ({ fields: [formules(['dhp', 'dL'])] })), V('A3-e6', () => ({ fields: [formules(['ZB', 'pp'])] })) ],
+  A4: [ V('A4-e1', () => ({ fields: [formules(['sin', 'ang'])] })), V('A4-e2', () => ({ fields: [formules(['alk', 'ang'])] })), V('A4-e3', () => ({ fields: [formules(['sinB', 'aire'])] })),
+    V('A4-e4', () => ({ fields: [formules(['alk', 'aire'])] })), V('A4-e5', () => ({ fields: [formules(['sin', 'aire'])] })), V('A4-e6', () => ({ fields: [formules(['sinB', 'ang'])] })) ],
+  B1: [
+    fB1('B1-gon', 'dg', 'Sur un chantier.', ['Le chantier se trouve en périphérie de la ville.', 'la localisation du chantier']),
+    fB1('B1-deg', 'gd', 'Un topographe règle son appareil.', ['L’appareil est posé sur un trépied.', 'le support de l’appareil']),
+    fB1('B1-rad', 'dr', 'Sur un plan de masse.', ['Le plan est imprimé en format A3.', 'le format du plan']),
+    fB1('B1-rd', 'rd', 'Un logiciel donne un angle.', ['Le logiciel date de 2019.', 'la date du logiciel']),
+    fB1('B1-gr', 'gr', 'Dans une notice d’appareil.', ['La notice compte 40 pages.', 'le nombre de pages de la notice']),
+    fB1('B1-rg', 'rg', 'Un angle est donné par une application.', ['L’application est gratuite.', 'le prix de l’application']) ],
+  B2: [
+    fB2('B2-plan', 'plan', 'Pour dessiner une façade.', ['La façade est enduite en blanc.', 'la couleur de la façade'], [50, 100, 200]),
+    fB2('B2-reel', 'reel', 'Sur le plan d’une rue.', ['La rue est à sens unique.', 'le sens de circulation de la rue'], [200, 250, 500, 1000]),
+    fB2('B2-n', 'n', 'Sur un plan de lotissement.', ['Le lotissement compte douze lots.', 'le nombre de lots'], [200, 250, 500, 1000, 2000]),
+    fB2('B2-prec', 'prec', 'Avant de choisir une échelle.', ['Le plan sera imprimé sur du papier épais.', 'le type de papier']),
+    fB2('B2-plan2', 'plan', 'Pour dessiner une pièce.', ['La pièce a un parquet en chêne.', 'le revêtement du sol'], [20, 25, 50]),
+    fB2('B2-reel2', 'reel', 'Sur un plan de cadastre.', ['Le plan a été dessiné en 2015.', 'la date du plan'], [500, 1000, 2000]) ],
+  B3: [
+    fB3('B3-m2', 'm2', 'Sur un plan de lotissement.', ['La parcelle est bordée d’une haie.', 'la haie']),
+    fB3('B3-are', 'are', 'Sur un plan de vente.', ['La parcelle est vendue en avril.', 'la date de vente']),
+    fB3('B3-ha', 'ha', 'Sur un plan d’aménagement.', ['Le champ est cultivé en blé.', 'la culture du champ']),
+    fB3('B3-rect', 'rect', 'Sur un plan de terrain.', ['Le terrain est entouré d’un grillage.', 'le grillage']),
+    fB3('B3-inv', 'inv', 'Pour dessiner un jardin.', ['Le jardin comporte trois arbres.', 'le nombre d’arbres']),
+    fB3('B3-m2b', 'm2', 'Sur un plan de zone d’activités.', ['La zone est desservie par un bus.', 'la desserte en bus']) ],
+  C1: [
+    fC1('C1-pente', 'pente', 'Sur une carte de randonnée.', ['La randonnée dure trois heures.', 'la durée de la randonnée']),
+    fC1('C1-alt', 'alt', 'Sur la carte d’un terrain à bâtir.', ['Le terrain est orienté au sud.', 'l’orientation du terrain']),
+    fC1('C1-dh', 'dh', 'Pour une voie d’accès.', ['La voie sera goudronnée.', 'le revêtement de la voie']),
+    fC1('C1-dist', 'dist', 'Pour une rampe d’accès.', ['La rampe sera bordée d’une rambarde.', 'la rambarde']),
+    fC1('C1-pente2', 'pente', 'Sur une carte de montagne.', ['La carte est pliée en quatre.', 'le pliage de la carte']),
+    fC1('C1-alt2', 'alt', 'Sur la carte d’un chemin rural.', ['Le chemin est bordé de peupliers.', 'les peupliers']) ],
+  C2: [
+    fC2('C2-ZB', 'ZB', 'Sur un chantier de terrassement.', ['Il a plu la veille.', 'la météo de la veille']),
+    fC2('C2-bas', 'bas', 'Pour implanter une dalle.', ['La dalle mesure 20 cm d’épaisseur.', 'l’épaisseur de la dalle']),
+    fC2('C2-ZA', 'ZA', 'Pour retrouver un repère.', ['Le repère est un clou en laiton.', 'la nature du repère']),
+    fC2('C2-mm', 'mm', 'Sur un chantier de voirie.', ['La mire est en aluminium.', 'la matière de la mire']),
+    fC2('C2-chem', 'chem', 'Pour reporter une altitude.', ['Le cheminement dure une demi-heure.', 'la durée du cheminement']),
+    fC2('C2-ZB2', 'ZB', 'Au pied d’un bâtiment.', ['Le bâtiment compte quatre étages.', 'le nombre d’étages']) ],
+  C3: [
+    fC3('C3-B', 'B', 'On veut connaître la largeur d’une rivière.', ['La rivière coule vers l’ouest.', 'le sens d’écoulement']),
+    fC3('C3-c', 'c', 'On veut mesurer la distance à un pylône.', ['Le pylône est peint en rouge et blanc.', 'la couleur du pylône']),
+    fC3('C3-B2', 'B', 'Un point est inaccessible, de l’autre côté d’un étang.', ['L’étang est entouré de roseaux.', 'les roseaux']),
+    fC3('C3-c2', 'c', 'On veut mesurer la distance à un clocher.', ['Le clocher date du XIXe siècle.', 'l’époque du clocher']),
+    fC3('C3-B3', 'B', 'On veut connaître la distance entre deux bornes.', ['Les bornes sont en granit.', 'le matériau des bornes']),
+    fC3('C3-c3', 'c', 'On veut mesurer la distance à un arbre isolé.', ['L’arbre est un chêne.', 'l’essence de l’arbre']) ],
+  C4: [
+    fC4('C4-alk', 'alk', 'On veut mesurer une distance entre deux repères.', ['Les repères sont des piquets en bois.', 'les piquets']),
+    fC4('C4-aire', 'aire', 'On veut connaître la surface d’un terrain.', ['Le terrain est clôturé.', 'la clôture']),
+    fC4('C4-alkP', 'alkP', 'On veut clôturer un terrain triangulaire.', ['Le grillage est vendu au rouleau.', 'le conditionnement du grillage']),
+    fC4('C4-alk2', 'alk', 'On veut mesurer la largeur d’un étang.', ['L’étang est peu profond.', 'la profondeur de l’étang']),
+    fC4('C4-aire2', 'aire', 'Un terrain triangulaire est à vendre.', ['Le terrain est planté de pommiers.', 'les pommiers']),
+    fC4('C4-alkP2', 'alkP', 'On veut tracer le contour d’un parking triangulaire.', ['Le parking est en enrobé.', 'le revêtement du parking']) ],
+  D1: [
+    Qc('D1-tour', 'Un tour complet est égal à :', '360° = 400 gon = 2π rad', ['360° = 360 gon = 2π rad', '180° = 400 gon = π rad', '360° = 200 gon = 4π rad']),
+    Qc('D1-droit', 'Un angle droit vaut :', '90° = 100 gon', ['90° = 90 gon', '90° = 200 gon', '100° = 100 gon']),
+    Qc('D1-gd', 'Pour passer des gon aux degrés, on multiplie par :', '0,9', ['10 ÷ 9', 'π ÷ 180', '180 ÷ π']),
+    Qc('D1-ha', 'Un hectare (ha) vaut :', '10 000 m²', ['100 m²', '1 000 m²', '1 000 000 m²']),
+    Qc('D1-are', 'Un are vaut :', '100 m²', ['10 m²', '1 000 m²', '10 000 m²']),
+    Qc('D1-somme', 'Dans un triangle, la somme des trois angles vaut :', '200 gon', ['100 gon', '400 gon', '360 gon']) ],
+  D2: [
+    Qc('D2-1500', 'Une échelle de 1/500 signifie que :', '1 cm sur le plan représente 500 cm sur le terrain', ['1 cm sur le terrain représente 500 cm sur le plan', '1 cm sur le plan représente 50 cm sur le terrain', '500 cm sur le plan représentent 1 cm sur le terrain']),
+    Qc('D2-grand', 'Entre l’échelle 1/50 et l’échelle 1/500, le dessin le plus grand est celui à :', '1/50', ['1/500', 'la même taille dans les deux cas', 'on ne peut pas le savoir sans les cotes']),
+    Qc('D2-calcul', 'L’échelle d’un plan se calcule avec :', 'cote sur le plan ÷ cote réelle (dans la même unité)', ['cote réelle ÷ cote sur le plan (dans la même unité)', 'cote sur le plan × cote réelle (dans la même unité)', 'cote réelle − cote sur le plan (dans la même unité)']),
+    Qc('D2-reel', 'À l’échelle 1/n, on obtient la cote réelle à partir de la cote sur le plan en :', 'multipliant par n', ['divisant par n', 'ajoutant n', 'multipliant par n × n']),
+    Qc('D2-200', 'Un même terrain est dessiné à 1/200 puis à 1/100. Les cotes sur le plan sont :', 'multipliées par 2', ['divisées par 2', 'multipliées par 100', 'les mêmes dans les deux cas']),
+    Qc('D2-aire', 'Pour obtenir l’aire réelle à partir de l’aire sur un plan à 1/n, on multiplie par :', 'n × n', ['n', '1 ÷ n', '2 × n']) ],
+  D3: [
+    Qc('D3-cn', 'Une courbe de niveau relie tous les points qui ont :', 'la même altitude', ['la même pente', 'la même distance au sommet', 'le même éloignement du nord']),
+    Qc('D3-serre', 'Quand les courbes de niveau sont serrées, la pente est :', 'forte', ['faible', 'nulle', 'impossible à connaître']),
+    Qc('D3-equi', 'L’équidistance est :', 'la différence d’altitude entre deux courbes voisines', ['la distance horizontale entre deux courbes voisines', 'l’altitude de la courbe la plus haute', 'la longueur d’une courbe de niveau']),
+    Qc('D3-lar', 'Dans un nivellement, la lecture arrière (LAR) est faite sur :', 'le point dont l’altitude est connue', ['le point dont on cherche l’altitude', 'le point le plus haut du terrain', 'le sommet de l’appareil de mesure']),
+    Qc('D3-ZB', 'Quelle formule donne l’altitude du point B ?', 'ZB = ZA + LAR − LAV', ['ZB = ZA − LAR + LAV', 'ZB = ZA + LAR + LAV', 'ZB = ZA − LAR − LAV']),
+    Qc('D3-opp', 'Dans un triangle, le côté A est :', 'opposé à l’angle a', ['compris entre les angles a et b', 'opposé à l’angle b', 'toujours le plus long des côtés']) ],
+};
+
+})(K);
+
+/* ========================================================================= */
+(function () {
+  'use strict';
+  const $ = (id) => document.getElementById(id);
+  const RELIEE = SHEET_WEBAPP_URL.indexOf('COLLE_ICI') === -1;
+  const FICHIER_LOCAL = location.protocol === 'file:';
+  const R0 = K.rng(null);
+  const S = { jeton: null, eleve: null, mode: null, ticket: null, questions: [], debut: 0, envoye: false, apercu: false, ens: null };
+  const v2 = (x) => String(Math.round(x * 100) / 100).replace('.', ',');
+
+  /* ---------- dissuasion anti-copie / sorties de page ---------- */
+  document.addEventListener('copy', (e) => e.preventDefault());
+  document.addEventListener('paste', (e) => { if (S.mode === 'evaluation' && !S.envoye) e.preventDefault(); });
+  document.addEventListener('contextmenu', (e) => e.preventDefault());
+  let sorties = 0, horsMs = 0, horsDebut = null;
+  const sortir = () => { if (S.questions.length && !S.envoye && !horsDebut) { horsDebut = Date.now(); sorties++; } };
+  const enEval = () => S.mode === 'evaluation' && S.questions.length && !S.envoye;
+  let minuteRetour = null;
+  const montrerRetour = (txt) => { const r = $('retour-sortie'); r.textContent = txt; r.hidden = false; clearTimeout(minuteRetour); minuteRetour = setTimeout(() => { r.hidden = true; }, 6000); };
+  const revenir = () => {
+    if (horsDebut) {
+      const d = Date.now() - horsDebut; horsMs += d; horsDebut = null;
+      if (enEval()) montrerRetour(`Sortie n° ${sorties} enregistrée (${Math.max(1, Math.round(d / 1000))} s hors de la page) et transmise à ton professeur.`);
+    }
+  };
+  /* 09/12 : alerte visuelle quand la souris quitte la page (ordinateur) */
+  document.addEventListener('mouseout', (e) => { if (!e.relatedTarget && e.clientY <= 5 && enEval()) $('alerte-sortie').hidden = false; });
+  document.addEventListener('mouseover', () => { $('alerte-sortie').hidden = true; });
+  /* 09/12 : la touche « Impr. écran » est comptée comme une sortie (ordinateur ; impossible à bloquer depuis une page web) */
+  document.addEventListener('keyup', (e) => { if (e.key === 'PrintScreen' && enEval()) { sorties++; try { navigator.clipboard.writeText(''); } catch (x) {} montrerRetour(`Capture d’écran repérée : comptée comme sortie n° ${sorties} et transmise à ton professeur.`); } });
+  /* 09/12 : impression (Ctrl+P) : page vide, comptée comme une sortie */
+  window.addEventListener('beforeprint', () => { if (enEval()) sorties++; });
+  document.addEventListener('visibilitychange', () => (document.hidden ? sortir() : revenir()));
+  window.addEventListener('blur', sortir); window.addEventListener('focus', revenir);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target && e.target.tagName === 'INPUT' && S.questions.length) e.preventDefault(); });
+
+  /* ---------- stockage léger (confort seulement) ---------- */
+  const lire = (k) => { try { return sessionStorage.getItem(k); } catch (e) { return null; } };
+  const ecrire = (k, v) => { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch (e) { /* indisponible */ } };
+  const lireL = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const ecrireL = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* indisponible */ } };
+
+  /* ---------- échanges avec le script Google ---------- */
+  function appel(corps) {
+    return fetch(SHEET_WEBAPP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(corps) }).then((res) => res.json());
+  }
+  /** Journal de consultation (sans attendre la réponse) */
+  function journal(evenement, detail) {
+    if (!RELIEE || S.apercu || !S.jeton) return;
+    appel({ action: 'journal', jeton: S.jeton, evenement: evenement, detail: detail || '', appareil: navigator.userAgent.slice(0, 120) }).catch(() => {});
+  }
+
+  /* ---------- nombres ---------- */
+  function lireNombre(raw) {
+    if (raw == null) return NaN;
+    let s = String(raw).trim().replace(/[\s  ]/g, '').replace(/−/g, '-');
+    if (!s) return NaN;
+    const sci = s.match(/^([+-]?[0-9]*[.,]?[0-9]+)(?:[x×*]10\^?|e)([+-]?[0-9]+)$/i);
+    if (sci) return parseFloat(sci[1].replace(',', '.')) * Math.pow(10, parseInt(sci[2], 10));
+    if (!/^[+-]?[0-9]*[.,]?[0-9]+$/.test(s)) return NaN;
+    return parseFloat(s.replace(',', '.'));
+  }
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  /* ---------- tirage d'un sujet ---------- */
+  function tirer(banque, mode) {
+    /* 15/12/2026 : en évaluation, le tirage suit la « graine » donnée par le serveur : l'élève retrouve le même sujet s'il revient */
+    const r = (mode === 'evaluation' && S.graine) ? K.rng(S.graine) : R0;
+    return SLOTS.map((slot) => {
+      const pot = banque[slot.id];
+      let idx = Math.floor(r.rnd() * pot.length);
+      if (mode === 'entrainement' && pot.length > 1) {
+        const cle = 'seq6.dernier.' + slot.id, prec = lireL(cle);
+        let essais = 0;
+        while (pot[idx].id === prec && essais++ < 20) idx = Math.floor(r.rnd() * pot.length);
+        ecrireL(cle, pot[idx].id);
+      }
+      const v = pot[idx];
+      const q = v.fn(r);
+      q.fields.forEach((f) => {
+        if (f.kind === 'qcm') { f.bonne = f.options[0]; f.ordre = r.shuffle(f.options); }
+        if (f.kind === 'num') f.menuOrdre = r.shuffle(f.menu);
+      });
+      return { slot: slot, variante: v.id, q: q };
+    });
+  }
+
+  /* ---------- affichage du sujet ---------- */
+  function optionsHtml(liste, vide) { return `<option value="">${vide}</option>` + liste.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join(''); }
+  function rendreFormule(f, qi, fi) {
+    return f.lignes.map((l, li) => {
+      const toks = l.t.map((j, ti) => {
+        const base = `q${qi}f${fi}l${li}t${ti}`;
+        const menuU = j.sansUnite ? '' : `<select class="u" id="${base}u" aria-label="unité">${optionsHtml(K.MENU_UNITES_FORMULE, 'unité')}</select>`;
+        if (j.fixe != null) return `<span class="tok"><span class="sym-fixe">${esc(j.fixe)}</span>${menuU}</span>`;
+        if (j.sym != null) return `<span class="tok"><select id="${base}v" aria-label="symbole">${optionsHtml(K.SYMBOLES, '…')}</select>${menuU}</span>`;
+        if (j.op != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="opération">${optionsHtml(K.OPS, '?')}</select></span>`;
+        if (j.rel != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="relation">${optionsHtml(K.RELS, '?')}</select></span>`;
+        if (j.coef != null) return `<span class="tok"><select class="o" id="${base}v" aria-label="coefficient">${optionsHtml(K.COEFS, '?')}</select></span>`;
+        return `<span class="tok txt">${esc(j.txt)}</span>`;
+      }).join('');
+      return `<div class="formule" id="q${qi}f${fi}l${li}"><div class="titre">${esc(l.titre)}</div><div class="toks">${toks}</div><div class="apercu" id="q${qi}f${fi}l${li}ap" aria-live="polite"></div></div>`;
+    }).join('');
+  }
+  /* Ordre d'affichage (05/12/2026, demande de l'enseignant) : cours, puis formules, puis traction, puis descente de charges.
+     L'ordre des questions dans le sujet (et donc des colonnes du Sheet) ne change pas : seul l'affichage suit ORDRE_PARTIES. */
+  const ORDRE_PARTIES = ['D', 'A', 'B', 'C'];
+  function ordreAffichage() {
+    const idx = S.questions.map((_, i) => i);
+    idx.sort((a, b) => ORDRE_PARTIES.indexOf(S.questions[a].slot.partie) - ORDRE_PARTIES.indexOf(S.questions[b].slot.partie) || a - b);
+    S.num = {}; idx.forEach((qi, k) => { S.num[qi] = k + 1; });
+    return idx;
+  }
+  function rendre() {
+    let html = '', partie = null;
+    ordreAffichage().forEach((qi) => {
+      const it = S.questions[qi];
+      const sl = it.slot, q = it.q;
+      if (sl.partie !== partie) { partie = sl.partie; html += `<h2><span class="lettre">${ORDRE_PARTIES.indexOf(partie) + 1}</span>${esc(PARTIES[partie])}</h2>`; }   // parties numérotées 1 à 4 dans l'ordre d'affichage
+      let corps = '';
+      if (q.enonce) corps += `<p class="q-enonce">${q.enonce}</p>`;
+      else if (q.fields[0].kind === 'formule') corps += `<p class="q-enonce">Complète chaque formule avec les menus (symboles, opération, coefficient ou signe), puis choisis l’<b>unité</b> sous chaque grandeur.</p>`;
+      if (q.schema) corps += `<figure class="fig">${q.schema}</figure>`;
+      q.fields.forEach((f, fi) => {
+        const id = `q${qi}f${fi}`;
+        if (f.kind === 'num') corps += `<div class="champ"><span class="lbl">${esc(f.label)} =</span><div class="ligne-rep"><input type="text" id="${id}v" inputmode="decimal" autocomplete="off" aria-label="valeur de ${esc(f.label)}"><select id="${id}u" aria-label="unité de ${esc(f.label)}">${optionsHtml(f.menuOrdre, 'unité ?')}</select></div></div>`;
+        if (f.kind === 'qcm') corps += `<div class="champ">${q.enonce ? `<span class="lbl">${esc(f.label)}</span>` : `<p class="q-enonce" style="margin:0"><b>${esc(f.label)}</b></p>`}<div class="qcm">${f.ordre.map((o, oi) => `<label><input type="radio" name="${id}" value="${oi}"> <span>${esc(o)}</span></label>`).join('')}</div></div>`;
+        if (f.kind === 'formule') corps += rendreFormule(f, qi, fi);
+      });
+      html += `<div class="card q" id="q${qi}"><div class="q-head"><span class="q-num">Question ${S.num[qi]} · ${esc(sl.titre)}</span><span class="q-pts">${v2(sl.pts)} pt${sl.pts > 1 ? 's' : ''}</span></div>${corps}<div class="fb" id="q${qi}fb"></div><div id="q${qi}voir"></div><div class="corr" id="q${qi}corr"></div></div>`;
+    });
+    $('quiz').innerHTML = html;
+    $('quiz').hidden = false; $('zone-envoi').hidden = false; $('pb').hidden = false;
+    majProgression();
+  }
+
+  /* ---------- lecture des réponses ---------- */
+  function reponses(qi) {
+    const q = S.questions[qi].q;
+    return q.fields.map((f, fi) => {
+      const id = `q${qi}f${fi}`;
+      if (f.kind === 'num') return { v: $(id + 'v').value, u: $(id + 'u').value };
+      if (f.kind === 'qcm') { const c = document.querySelector(`input[name="${id}"]:checked`); return { v: c ? f.ordre[+c.value] : '' }; }
+      return f.lignes.map((l, li) => l.t.map((j, ti) => {
+        const base = `${id}l${li}t${ti}`, ev = $(base + 'v'), eu = $(base + 'u');
+        return { v: ev ? ev.value : null, u: eu ? eu.value : null };
+      }));
+    });
+  }
+  function repondu(qi) {
+    return reponses(qi).every((rep, fi) => {
+      const f = S.questions[qi].q.fields[fi];
+      if (f.kind === 'num') return rep.v.trim() !== '' && !isNaN(lireNombre(rep.v)) && rep.u !== '';   // 05/12 : une valeur illisible (« abc », « 12 kN ») ne compte pas comme remplie
+      if (f.kind === 'qcm') return rep.v !== '';
+      return rep.every((ligne) => ligne.every((t) => (t.v === null || t.v !== '') && (t.u === null || t.u !== '')));
+    });
+  }
+  /* 10/12/2026 : progression en direct (évaluation notée seulement) : questions répondues et points sur ces questions,
+     envoyés au plus toutes les 5 s. Le professeur les voit dans son tableau de bord ; l'élève ne voit rien. */
+  let progT = null, progDernier = '';
+  /* 15/12/2026 : brouillon. Toutes les réponses saisies sont envoyées avec la progression, pour que l'élève reprenne sa copie
+     s'il ferme la page, et pour que le professeur ait une copie ramassée à la fermeture de l'épreuve. */
+  function instantane() {
+    const m = {};
+    document.querySelectorAll('#quiz input[type=text], #quiz select').forEach((el) => { if (/^q\d/.test(el.id) && el.value !== '') m[el.id] = el.value; });
+    document.querySelectorAll('#quiz input[type=radio]:checked').forEach((el) => { m['@' + el.name] = el.value; });
+    return m;
+  }
+  function copieCalculee(res) {
+    const total = res.reduce((a, c) => a + c.pts, 0), note = Math.round(10 * 20 * total / TOTAL_BAREME) / 10;
+    const parties = {}; Object.keys(PARTIES).forEach((p) => { parties[p] = { pts: 0, max: 0 }; });
+    res.forEach((c) => { parties[c.it.slot.partie].pts += c.pts; parties[c.it.slot.partie].max += c.max; });
+    return { mode: 'evaluation', note: note, total: total, parties: parties,
+      questions: res.map((c) => ({ slot: c.it.slot.id, variante: c.it.variante, pts: c.pts, max: c.max,
+        detail: c.champs.map((x, i) => `${c.it.q.fields[i].label || 'formules'} : ${x.reponse} (attendu ${x.attendu})${x.nature ? ' [' + x.nature + ']' : ''}`).join(' || ').slice(0, 600),
+        erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: String(x.reponse).slice(0, 80), attendu: String(x.attendu).slice(0, 80) })).filter((x) => x.nature).slice(0, 4) })),
+      dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
+  }
+  function finEpreuve(ramassee) {
+    if (S.fin) return;
+    S.fin = true; S.envoye = true;
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });
+    $('b-envoi').disabled = true;
+    $('alerte-fin').textContent = ramassee ? 'L’épreuve est terminée : ta copie a été ramassée et enregistrée telle quelle. Elle ne peut plus être modifiée.' : 'L’épreuve est terminée : tu ne peux plus envoyer ta copie. Vois ton professeur.';
+    $('alerte-fin').hidden = false; window.scrollTo(0, 0);
+  }
+  function restaurer(txt) {
+    let o; try { o = JSON.parse(txt); } catch (e) { return; }
+    const m = o.m || {};
+    Object.keys(m).forEach((k) => {
+      if (k[0] === '@') { const rb = Array.from(document.querySelectorAll('#quiz input[type=radio]')).find((x) => x.name === k.slice(1) && x.value === m[k]); if (rb) rb.checked = true; }
+      else if (/^q\d/.test(k)) { const el = document.getElementById(k); if (el) el.value = m[k]; }
+    });
+    S.debut = Date.now() - (Number(o.t) || 0) * 1000; sorties = Number(o.s) || 0; horsMs = Number(o.h) || 0;
+    majProgression();
+    montrerRetour('Ta copie a été retrouvée : tu reprends là où tu en étais.');
+  }
+  function envoyerProgression(force) {
+    progT = null;
+    if (S.mode !== 'evaluation' || S.envoye || S.apercu || !RELIEE || !S.jeton || !S.questions.length) return;
+    const res = corrigerTout();
+    let nq = 0, pts = 0, max = 0;
+    res.forEach((c, qi) => { if (repondu(qi)) { nq++; pts += c.pts; max += c.max; } });
+    const m = instantane(), cle = JSON.stringify(m) + '|' + sorties, change = cle !== progDernier;
+    if (!change && force !== true) return;
+    progDernier = cle;
+    const corps = { action: 'progression', jeton: S.jeton, nq: nq, pts: pts, max: max, sorties: sorties };
+    if (change) { corps.brouillon = JSON.stringify({ m: m, t: Math.round((Date.now() - S.debut) / 1000), s: sorties, h: Math.round(horsMs) }); corps.copie = JSON.stringify(copieCalculee(res)); }
+    appel(corps).then((d) => { if (d && (d.rendue || d.ferme) && S.mode === 'evaluation' && !S.fin && !S.copieEnvoyee) finEpreuve(!!d.rendue); }).catch(() => {});
+  }
+  /* sauvegarde dès que l'élève quitte la page, et toutes les 20 s pour savoir si le professeur a terminé l'épreuve */
+  document.addEventListener('visibilitychange', () => { if (document.hidden && enEval()) envoyerProgression(true); });
+  setInterval(() => { if (enEval()) envoyerProgression(true); }, 20000);
+  function planifierProgression() { if (S.mode === 'evaluation' && !progT) progT = setTimeout(() => envoyerProgression(false), 5000); }
+  function majProgression() {
+    if (!S.questions.length) return;
+    planifierProgression();
+    let n = 0;
+    S.questions.forEach((_, i) => { if (repondu(i)) n++; });
+    // 05/12/2026 : chaque case remplie passe en bleu (et non la question entière en vert, qui laissait croire que tout était juste)
+    if (!S.envoye) {
+      document.querySelectorAll('#quiz input[type=text], #quiz select').forEach((el) => { el.classList.toggle('rempli', el.value.trim() !== ''); });
+      document.querySelectorAll('#quiz .qcm label').forEach((lb) => { const r = lb.querySelector('input'); lb.classList.toggle('rempli', !!(r && r.checked)); });
+    }
+    majApercus();
+    $('pb-txt').textContent = `${n} / ${S.questions.length}`;
+    $('pb-fill').style.width = (100 * n / S.questions.length) + '%';
+  }
+
+  /* Aperçu de la formule composée, comme dans le carnet : fraction à barre horizontale, unité à côté de chaque grandeur (05/12/2026) */
+  function majApercus() {
+    S.questions.forEach((it, qi) => it.q.fields.forEach((f, fi) => {
+      if (f.kind !== 'formule') return;
+      f.lignes.forEach((l, li) => {
+        const ap = $(`q${qi}f${fi}l${li}ap`); if (!ap) return;
+        const base = `q${qi}f${fi}l${li}`;
+        const termes = []; let vide = true;
+        l.t.forEach((j, ti) => {
+          const ev = $(`${base}t${ti}v`), eu = $(`${base}t${ti}u`);
+          const v = j.fixe != null ? j.fixe : j.txt != null ? j.txt : ev ? ev.value : '';
+          if (ev && ev.value) vide = false;
+          const u = eu && eu.value ? `<span class="ap-u">(${esc(eu.value)})</span>` : '';
+          termes.push({ op: j.op != null || j.rel != null || j.coef != null, v: v || '…', html: `<span class="ap-s">${esc(v || '…')}</span>${u}` });
+        });
+        // regroupe « a ÷ b » en fraction (de gauche à droite)
+        const out = [];
+        for (let k = 0; k < termes.length; k++) {
+          const tk = termes[k];
+          if (tk.op && tk.v === '÷' && out.length && termes[k + 1]) { const a = out.pop(); out.push({ html: K.frac(a.html, termes[k + 1].html) }); k++; }
+          else out.push({ html: tk.op ? `<span class="ap-o">${esc(tk.v)}</span>` : tk.html });
+        }
+        ap.innerHTML = vide ? '' : out.map((x) => x.html).join(' ');
+      });
+    }));
+  }
+
+  /* ---------- correction + nature des erreurs ---------- */
+  function corrigerChamp(f, rep) {
+    if (f.kind === 'num') {
+      const v = lireNombre(rep.v), u = K.U[rep.u];
+      const ok = !isNaN(v) && !!u && u[0] === f.dim && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si);
+      const nature = ok ? '' : K.natureNum(f, v, rep.u);
+      /* 05/12/2026 : valeur et unité sont jugées séparément pour les couleurs.
+         Valeur fausse mais unité de la bonne grandeur : 0,25 (un quart du champ) au lieu de 0. */
+      const valeurOk = ok || (!isNaN(v) && ((!!u && Math.abs(v * u[1] - f.si) <= f.tol * Math.abs(f.si)) || Math.abs(v - f.attendu) <= f.tol * Math.abs(f.attendu)));
+      const uniteDim = !!u && u[0] === f.dim;
+      const partiel = !ok && !valeurOk && uniteDim && !isNaN(v);
+      return { score: ok ? 1 : partiel ? 0.25 : 0, partiel: partiel, vCl: valeurOk ? 'juste' : 'faux', uCl: ok ? 'juste' : valeurOk ? 'faux' : uniteDim ? 'juste' : 'faux',
+        nature: nature, reponse: `${rep.v || '—'} ${rep.u || ''}`.trim(), attendu: `${K.f(f.attendu)} ${f.unite}` };
+    }
+    if (f.kind === 'qcm') {
+      const ok = rep.v === f.bonne;
+      return { score: ok ? 1 : 0, nature: ok ? '' : (rep.v ? 'notion de cours' : 'sans réponse'), reponse: rep.v || '—', attendu: f.bonne };
+    }
+    let lignesOk = 0, uOk = 0, uTot = 0;
+    const saisies = [], attendus = [];
+    f.lignes.forEach((l, li) => {
+      const c = K.corrigerLigne(l, rep[li]); if (c.formuleOk) lignesOk++; uOk += c.uOk; uTot += c.uTot;
+      saisies.push(l.t.map((j, ti) => (j.fixe != null ? j.fixe : j.txt != null ? j.txt : (rep[li][ti].v || '…')) + (rep[li][ti].u ? ' [' + rep[li][ti].u + ']' : '')).join(' '));
+      attendus.push(K.texteLigne(l));
+    });
+    const score = 0.5 * lignesOk / f.lignes.length + 0.5 * (uTot ? uOk / uTot : 1);
+    const natures = [];
+    if (lignesOk < f.lignes.length) natures.push('formule');
+    if (uOk < uTot) natures.push('unités des grandeurs');
+    return { score: score, nature: natures.join(' + '), reponse: saisies.join(' | '), attendu: attendus.join(' | '), lignesOk: lignesOk, uOk: uOk, uTot: uTot };
+  }
+  function corrigerTout() {
+    return S.questions.map((it, qi) => {
+      const reps = reponses(qi), q = it.q;
+      const totW = q.fields.reduce((a, f) => a + f.w, 0);
+      const champs = q.fields.map((f, fi) => corrigerChamp(f, reps[fi]));
+      const pts = Math.round(4 * it.slot.pts * champs.reduce((a, c, i) => a + c.score * q.fields[i].w, 0) / totW) / 4;
+      return { it: it, champs: champs, pts: pts, max: it.slot.pts };
+    });
+  }
+
+  /* ---------- correction affichée après l'envoi ---------- */
+  function htmlCorrection(c) {
+    const q = c.it.q;
+    let h = '';
+    q.fields.forEach((f, fi) => {
+      const ch = c.champs[fi], m = ch.score >= 1 ? '<span class="ok-mark">✓</span>' : '<span class="ko-mark">✗</span>';
+      const tienne = ch.score >= 1 ? '' : `<br><span class="err">Ta réponse : ${esc(ch.reponse)}${ch.nature ? ' — ' + esc(ch.nature) : ''}${ch.partiel ? ' (unité juste : un quart du point)' : ''}</span>`;
+      if (f.kind === 'num') h += `<p>${m} ${esc(f.label)} = <b>${K.f(f.attendu)} ${f.unite}</b>${tienne}</p>`;
+      if (f.kind === 'qcm') h += `<p>${m} ${esc(f.label)} → <b>${esc(f.bonne)}</b>${tienne}</p>`;
+      if (f.kind === 'formule') {
+        f.lignes.forEach((l) => { h += `<p>${esc(l.titre)} : <b>${esc(K.texteLigne(l))}</b><br><span class="inut">Unités : ${esc(K.unitesLigne(l))}</span></p>`; });
+        if (ch.score < 1) h += `<p class="err">${ch.lignesOk < f.lignes.length ? 'Au moins une formule est fausse. ' : ''}${ch.uOk < ch.uTot ? `Unités justes : ${ch.uOk} sur ${ch.uTot}.` : ''}</p>`;
+      }
+    });
+    (q.corr || []).forEach((l) => { h += /^<span class="idee-txt">/.test(l) ? `<p class="idee">${l}</p>` : `<p>${l}</p>`; });
+    if (q.inutiles) h += `<p class="inut">Données inutiles : ${q.inutiles}.</p>`;
+    return h;
+  }
+  /* 05/12/2026 : après la correction, case verte si juste, rouge si fausse (champ par champ, ligne par ligne pour les formules) */
+  function colorierChamps(res) {
+    document.querySelectorAll('#quiz .rempli').forEach((el) => el.classList.remove('rempli'));
+    res.forEach((c, qi) => c.it.q.fields.forEach((f, fi) => {
+      const ch = c.champs[fi], id = `q${qi}f${fi}`, cl = ch.score >= 1 ? 'juste' : 'faux';
+      if (f.kind === 'num') { $(id + 'v').classList.add(ch.vCl); $(id + 'u').classList.add(ch.uCl); }
+      if (f.kind === 'qcm') document.querySelectorAll(`input[name="${id}"]`).forEach((r) => {
+        if (r.checked) r.closest('label').classList.add(cl);
+        else if (r.value === f.bonne) r.closest('label').classList.add('attendu');   // bonne réponse montrée en vert pointillé
+      });
+      if (f.kind === 'formule') {
+        const reps = reponses(qi)[fi];
+        f.lignes.forEach((l, li) => { const r = K.corrigerLigne(l, reps[li]); const el = $(`${id}l${li}`); if (el) el.classList.add(r.formuleOk && r.uOk === r.uTot ? 'juste' : 'faux'); });
+      }
+    }));
+  }
+
+  /* ---------- PDF de la copie (10/12/2026) : généré dans le navigateur, uniquement après l'envoi ---------- */
+  function pdfT(x) { return String(x == null ? '' : x).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—−‑]/g, '-').replace(/→/g, '->').replace(/[·•]/g, '-').replace(/≤/g, '<=').replace(/≥/g, '>=').replace(/⁻/g, '-').replace(/[⁰⁴-⁹]/g, (c) => c === '⁰' ? '0' : String(c.charCodeAt(0) - 0x2070)).replace(/σ/g, 'sigma').replace(/ε/g, 'epsilon').replace(/Δ/g, 'Delta').replace(/ | /g, ' ').replace(/[^\x09\x0A\x0D\x20-\x7E¡-ÿ]/g, ''); }
+  function chargerPdf() {
+    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
+    return new Promise((ok, ko) => { const sc = document.createElement('script'); sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'; sc.onload = ok; sc.onerror = () => ko(new Error('chargement')); document.head.appendChild(sc); });
+  }
+  function pdfCopie(res, total, note, parties) {
+    const st = $('st-pdf'); st.textContent = 'Préparation du PDF…';
+    chargerPdf().then(() => {
+      const doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 16; let y = 0;
+      const besoin = (hh) => { if (y + hh > 285) { doc.addPage(); y = 18; } };
+      const ligne = (t, size, gras, col, ind) => { doc.setFont('helvetica', gras ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, col || [30, 30, 30]);
+        doc.splitTextToSize(pdfT(t), W - 2 * M - (ind || 0)).forEach((p) => { besoin(size * 0.45); doc.text(p, M + (ind || 0), y); y += size * 0.42 + 1.2; }); };
+      const brut = (h) => String(h || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\n{2,}/g, '\n').trim();
+      const entr = S.mode === 'entrainement', nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
+      doc.setFillColor(176, 74, 43); doc.rect(0, 0, W, 12, 'F'); y = 21;
+      ligne((entr ? 'Entraînement' : 'Évaluation intermédiaire') + ' - Séquence 6 : topographie', 16, true);
+      ligne(nom + (S.eleve && S.eleve.classe ? ' - ' + S.eleve.classe : '') + ' - ' + new Date().toLocaleDateString('fr-FR') + ' à ' + new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }), 10, false, [90, 90, 90]);
+      y += 2; ligne('Note : ' + v2(note) + ' / 20   (' + v2(total) + ' points sur ' + v2(TOTAL_BAREME) + ')', 14, true, [176, 74, 43]);
+      ligne(Object.keys(PARTIES).map((p) => ORDRE_PARTIES.indexOf(p) + 1 + ' ' + PARTIES[p] + ' : ' + v2(parties[p].pts) + ' / ' + v2(parties[p].max)).join('   |   '), 9, false); y += 3;
+      res.map((c, i) => [c, i]).sort((a, b) => S.num[a[1]] - S.num[b[1]]).forEach(([c, qi]) => {
+        besoin(16); doc.setDrawColor(200, 200, 200); doc.line(M, y - 2, W - M, y - 2);
+        const etat = c.pts >= c.max ? 'juste' : c.pts > 0 ? 'en partie juste' : 'faux', col = c.pts >= c.max ? [30, 120, 60] : c.pts > 0 ? [170, 110, 0] : [180, 40, 30];
+        ligne('Question ' + S.num[qi] + ' - ' + c.it.slot.titre + ' : ' + v2(c.pts) + ' / ' + v2(c.max) + ' (' + etat + ')', 11, true, col);
+        const en = document.querySelector('#q' + qi + ' .q-enonce'); if (en) ligne(brut(en.innerHTML), 9, false, [70, 70, 70], 3);
+        c.champs.forEach((x, fi) => { const f = c.it.q.fields[fi]; ligne((x.score >= 1 ? '[juste] ' : '[faux] ') + (f.label || 'Formules') + ' : ta réponse = ' + x.reponse + (x.score >= 1 ? '' : '   |   attendu = ' + x.attendu + (x.nature ? '   (' + x.nature + ')' : '')), 9, false, x.score >= 1 ? [30, 120, 60] : [180, 40, 30], 3); });
+        if (c.pts < c.max) ligne('Correction : ' + brut(htmlCorrection(c)), 8.5, false, [90, 90, 90], 3);
+        y += 1.5;
+      });
+      doc.setFontSize(8); doc.setTextColor(130, 130, 130); doc.text('Copie générée par la page d’évaluation - ' + PAGE_VERSION, M, 291);
+      const nomf = ('copie-' + (entr ? 'entrainement' : 'evaluation') + '-' + nom).replace(/[^A-Za-z0-9À-ÿ]+/g, '-') + '.pdf';
+      const url = URL.createObjectURL(doc.output('blob')), a = document.createElement('a'); a.href = url; a.download = nomf; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 60000); st.textContent = 'PDF téléchargé : ' + nomf;
+    }).catch(() => { st.textContent = 'Le PDF n’a pas pu être créé (réseau ?). Réessaie dans un instant.'; });
+  }
+
+  function afficherResultat(res, total, note, parties) {
+    const entr = S.mode === 'entrainement';
+    majProgression();   // 04/12 : retire la teinte « répondu ✓ » une fois la copie envoyée
+    res.forEach((c, qi) => {
+      const fb = $(`q${qi}fb`);
+      const etat = c.pts >= c.max ? 'ok' : c.pts > 0 ? 'mid' : 'ko';
+      fb.className = 'fb ' + etat;
+      fb.textContent = `${etat === 'ok' ? '✓ Juste' : etat === 'mid' ? '◐ En partie juste' : '✗ Faux'} — ${v2(c.pts)} / ${v2(c.max)}`;
+      const co = $(`q${qi}corr`); co.innerHTML = htmlCorrection(c);
+      if (etat === 'ok') {
+        $(`q${qi}voir`).innerHTML = `<button type="button" class="lien">Voir la correction</button>`;
+        $(`q${qi}voir`).firstChild.addEventListener('click', (e) => { co.style.display = 'block'; e.target.remove(); journal('Correction consultée', c.it.slot.id + ' ' + c.it.variante); });
+      } else co.style.display = 'block';
+    });
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });
+    colorierChamps(res);
+    const lignes = res.map((c, i) => [c, i]).sort((x, y) => S.num[x[1]] - S.num[y[1]]).map(([c, i]) => `<tr><td>Q${S.num[i]}</td><td>${esc(c.it.slot.titre)}</td><td style="text-align:right;white-space:nowrap">${c.pts >= c.max ? '✓' : c.pts > 0 ? '◐' : '✗'} ${v2(c.pts)} / ${v2(c.max)}</td></tr>`).join('');
+    const nbErr = res.filter((c) => c.pts < c.max).length;
+    $('resultat').innerHTML = `<div class="score"><div class="label" style="justify-content:center">${entr ? 'Entraînement' : 'Évaluation intermédiaire'}${S.apercu ? ' · aperçu, non enregistré' : ''}</div>
+      <div class="big">${v2(note)}<small> / 20</small></div>
+      <p class="muted">${v2(total)} points sur ${v2(TOTAL_BAREME)}, ramenés sur 20</p>
+      <div class="parts">${Object.keys(PARTIES).map((p) => `<div><span>${ORDRE_PARTIES.indexOf(p) + 1} · ${esc(PARTIES[p])}</span><b>${v2(parties[p].pts)} / ${v2(parties[p].max)}</b></div>`).join('')}</div>
+      <p>${nbErr ? `La correction est affichée sous les ${nbErr} question${nbErr > 1 ? 's' : ''} où il y a une erreur.` : 'Aucune erreur, bravo !'} ${entr ? '' : 'Ta copie est enregistrée.'}</p>
+      ${entr ? '<div class="actions"><button type="button" class="btn" id="b-refaire">Nouvel entraînement (autres situations)</button></div>' : ''}
+      <div class="actions"><button type="button" class="btn" id="b-pdf">Télécharger ma copie en PDF</button></div><p class="muted" id="st-pdf"></p></div>
+      <div class="scroll"><table class="tb">${lignes}</table></div>`;
+    $('resultat').hidden = false; $('zone-envoi').hidden = true;
+    $('b-pdf').addEventListener('click', () => pdfCopie(res, total, note, parties));
+    if (entr) $('b-refaire').addEventListener('click', () => { window.scrollTo(0, 0); demarrer('entrainement', BANQUE_ENTR); });
+    $('resultat').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ---------- envoi ---------- */
+  function envoyer() {
+    // 05/12/2026 : il faut avoir tout complété avant de voir les réponses (demande de l'enseignant)
+    const manquantes = ordreAffichage().filter((i) => !repondu(i));
+    /* 09/12/2026 : le jour de l'évaluation, la copie peut partir inachevée, après confirmation (l'entraînement reste complet) */
+    if (S.mode === 'evaluation' && !S.confirme) {
+      const n = manquantes.length, tot = ordreAffichage().length;
+      $('ce-texte').textContent = n
+        ? `Tu as répondu à ${tot - n} question${tot - n > 1 ? 's' : ''} sur ${tot}. Il en reste ${n} sans réponse (n° ${manquantes.map((i) => S.num[i]).join(', ')}) : elle${n > 1 ? 's compteront' : ' comptera'} 0. Une fois envoyée, ta copie ne peut plus être modifiée.`
+        : 'Tu as répondu à toutes les questions. As-tu bien relu ? Une fois envoyée, ta copie ne peut plus être modifiée.';
+      $('confirm-envoi').hidden = false; $('ce-non').focus();
+      return;
+    }
+    S.confirme = false;
+    if (S.mode !== 'evaluation' && manquantes.length) {
+      $('st-envoi').textContent = `Il reste ${manquantes.length} question${manquantes.length > 1 ? 's' : ''} à compléter (n° ${manquantes.map((i) => S.num[i]).join(', ')}). Toutes les cases doivent être remplies avant l’envoi. Les valeurs s’écrivent avec des chiffres seulement (par exemple 12,5), l’unité se choisit dans le menu.`;
+      $('q' + manquantes[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    $('st-envoi').textContent = '';
+    document.querySelectorAll('#quiz input, #quiz select').forEach((el) => { el.disabled = true; });   // 05/12 : plus de modification possible une fois l'envoi lancé
+    revenir();
+    const res = corrigerTout();
+    const total = res.reduce((a, c) => a + c.pts, 0);
+    const note = Math.round(10 * 20 * total / TOTAL_BAREME) / 10;
+    const parties = {}; Object.keys(PARTIES).forEach((p) => { parties[p] = { pts: 0, max: 0 }; });
+    res.forEach((c) => { parties[c.it.slot.partie].pts += c.pts; parties[c.it.slot.partie].max += c.max; });
+    const payload = { action: 'envoyer', jeton: S.jeton, mode: S.mode, ticket: S.ticket, note: note, total: total, parties: parties,
+      questions: res.map((c) => ({ slot: c.it.slot.id, variante: c.it.variante, pts: c.pts, max: c.max,
+        detail: c.champs.map((x, i) => `${c.it.q.fields[i].label || 'formules'} : ${x.reponse} (attendu ${x.attendu})${x.nature ? ' [' + x.nature + ']' : ''}`).join(' || '),
+        erreurs: c.champs.map((x, i) => ({ champ: c.it.q.fields[i].label || 'Formules', nature: x.nature, reponse: x.reponse, attendu: x.attendu })).filter((x) => x.nature) })),
+      dureeS: Math.round((Date.now() - S.debut) / 1000), sorties: sorties, horsPageS: Math.round(horsMs / 1000), version: PAGE_VERSION, appareil: navigator.userAgent.slice(0, 120) };
+    if (S.apercu) { S.envoye = true; afficherResultat(res, total, note, parties); return; }
+    const libelle = S.mode === 'entrainement' ? 'Corriger mon entraînement' : 'Envoyer ma copie';
+    const attente = (txt) => { $('attente-txt').textContent = txt; $('attente').hidden = !txt; };
+    $('b-envoi').disabled = true; $('b-envoi').textContent = S.mode === 'entrainement' ? 'Correction en cours…' : 'Envoi en cours…';
+    $('st-envoi').className = 'status';
+    if (S.mode === 'entrainement') {
+      /* 05/12/2026 : la correction s'affiche tout de suite ; l'enregistrement se fait ensuite, en arrière-plan */
+      S.envoye = true; afficherResultat(res, total, note, parties);
+      $('st-envoi').textContent = 'Enregistrement de ton entraînement…';
+      const enreg = (n) => appel(payload).then((d) => {
+        if (d && d.ok) $('st-envoi').textContent = 'Entraînement enregistré ✓';
+        else $('st-envoi').textContent = 'Ta correction est valable, mais cet entraînement n’a pas pu être enregistré.';
+      }).catch(() => {
+        if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => enreg(n + 1));
+        $('st-envoi').className = 'status err'; $('st-envoi').textContent = 'Ta correction est valable, mais cet entraînement n’a pas pu être enregistré (réseau).';
+      });
+      enreg(0); return;
+    }
+    attente('Envoi de ta copie en cours… ne ferme pas la page (jusqu’à 10 secondes).');
+    $('st-envoi').textContent = 'Envoi en cours…';
+    const tenter = (n) => appel(payload).then((d) => {
+      attente('');
+      if (d && d.ok) { S.envoye = true; S.copieEnvoyee = true; $('st-envoi').textContent = ''; afficherResultat(res, total, note, parties); }
+      else { $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err'; $('st-envoi').textContent = (d && d.msg) || 'Envoi refusé. Réessaie.'; }
+    }).catch(() => {
+      if (n < 2) return new Promise((ok) => setTimeout(ok, 1500)).then(() => tenter(n + 1));
+      attente('');
+      $('b-envoi').disabled = false; $('b-envoi').textContent = libelle; $('st-envoi').className = 'status err';
+      $('st-envoi').textContent = 'Connexion impossible : vérifie ton réseau puis appuie de nouveau sur « Envoyer » (tes réponses sont toujours là).';
+    });
+    tenter(0);
+  }
+
+  /* ---------- démarrage d'un sujet ---------- */
+  function demarrer(mode, banque, opt) {
+    opt = opt || {};
+    S.graine = mode === 'evaluation' ? (opt.graine || null) : null; S.fin = false; S.copieEnvoyee = false; progDernier = '';
+    $('alerte-fin').hidden = true;
+    S.mode = mode; S.envoye = false; S.confirme = false; sorties = 0; horsMs = 0; horsDebut = null;
+    const nom = S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu';
+    $('filigrane').innerHTML = mode === 'evaluation' ? Array.from({ length: 40 }, () => '<span>' + esc(nom) + '</span>').join('') : '';
+    $('filigrane').hidden = mode !== 'evaluation';
+    S.questions = tirer(banque, mode);
+    $('resultat').hidden = true; $('carte-mode').hidden = true; $('carte-connexion').hidden = true; $('rules').hidden = mode === 'entrainement';
+    $('carte-ens-lien').hidden = true; $('carte-ens').hidden = true;
+    $('b-envoi').disabled = false; $('st-envoi').textContent = '';
+    $('b-envoi').textContent = mode === 'entrainement' ? 'Corriger mon entraînement' : 'Envoyer ma copie';
+    $('pb-eleve').textContent = (S.eleve ? S.eleve.prenom + ' ' + S.eleve.nom : 'Aperçu') + ' · ' + (mode === 'entrainement' ? 'entraînement' : 'évaluation');
+    rendre();
+    S.debut = Date.now();
+    if (mode === 'evaluation' && opt.brouillon) restaurer(opt.brouillon);
+    else if (!(mode === 'evaluation' && opt.reprise)) journal(mode === 'entrainement' ? 'Début d’entraînement' : 'Début d’évaluation', S.questions.map((x) => x.variante).join(' '));
+  }
+
+  /* 09/12 : boîte de confirmation de l'envoi */
+  $('ce-oui').addEventListener('click', () => { $('confirm-envoi').hidden = true; S.confirme = true; envoyer(); });
+  $('ce-non').addEventListener('click', () => { $('confirm-envoi').hidden = true; });
+  $('version-page').textContent = 'Version de la page : ' + PAGE_VERSION;
+
+  /* ---------- connexion élève ---------- */
+  function ouvrirSession(d) {
+    S.jeton = d.jeton; S.eleve = d.eleve; ecrire('seq6.jeton', d.jeton); ecrire('seq6.eleve', JSON.stringify(d.eleve));
+    $('carte-connexion').hidden = true; $('carte-mode').hidden = false;
+    $('m-nom').textContent = d.eleve.prenom + ' ' + d.eleve.nom + ' (' + d.eleve.classe + ')';
+  }
+  $('b-connexion').addEventListener('click', () => {
+    const classe = $('c-classe').value.trim(), nom = $('c-nom').value.trim(), code = $('c-code').value;
+    const st = $('st-connexion'); st.className = 'status';
+    if (!classe || !nom || !code) { st.className += ' err'; st.textContent = 'Remplis les trois cases : classe, nom et code.'; return; }
+    if (!RELIEE) { st.className += ' err'; st.textContent = 'Cette page n’est pas encore reliée au Google Sheet : préviens ton professeur.'; return; }
+    if (FICHIER_LOCAL) { st.className += ' err'; st.textContent = 'Tu as ouvert un fichier téléchargé : ouvre plutôt le LIEN de la page donné par ton professeur.'; return; }
+    ecrireL('seq6.classe', classe);
+    $('b-connexion').disabled = true; st.textContent = 'Vérification…';
+    appel({ action: 'connexion', classe: classe, nom: nom, code: code, appareil: navigator.userAgent.slice(0, 120) }).then((d) => {
+      $('b-connexion').disabled = false;
+      if (d && d.ok) { st.textContent = ''; $('c-code').value = ''; ouvrirSession(d); }
+      else { st.className += ' err'; st.textContent = (d && d.msg) || 'Classe, nom ou code incorrect.'; }
+    }).catch(() => { $('b-connexion').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Vérifie ta connexion et réessaie.'; });
+  });
+  $('b-deco').addEventListener('click', () => { S.jeton = null; S.eleve = null; ecrire('seq6.jeton', null); ecrire('seq6.eleve', null); $('carte-mode').hidden = true; $('carte-connexion').hidden = false; });
+  $('b-apercu').addEventListener('click', () => { S.apercu = true; S.eleve = null; demarrer('entrainement', BANQUE_ENTR); });
+  $('t-entr').addEventListener('click', () => { $('t-entr').classList.add('active'); $('t-eval').classList.remove('active'); $('p-entr').hidden = false; $('p-eval').hidden = true; $('st-mode').textContent = ''; });
+  $('t-eval').addEventListener('click', () => { $('t-eval').classList.add('active'); $('t-entr').classList.remove('active'); $('p-eval').hidden = false; $('p-entr').hidden = true; $('st-mode').textContent = ''; });
+  $('b-entr').addEventListener('click', () => { S.ticket = null; demarrer('entrainement', BANQUE_ENTR); });
+  $('b-eval').addEventListener('click', () => {
+    const code = $('c-jour').value.replace(/[\s-]/g, '').toUpperCase(), st = $('st-mode');
+    st.className = 'status';
+    if (!code) { st.className += ' err'; st.textContent = 'Tape le code du jour.'; return; }
+    $('b-eval').disabled = true; st.textContent = 'Ouverture…';
+    appel({ action: 'ouvrirEval', jeton: S.jeton, codeJour: code }).then((d) => {
+      $('b-eval').disabled = false;
+      if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg === 'SESSION') ? 'Session expirée : reconnecte-toi.' : ((d && d.msg) || 'Code du jour incorrect.'); if (d && d.msg === 'SESSION') $('b-deco').click(); return; }
+      let banque;
+      try { banque = new Function('K', d.banque)(K); } catch (e) { st.className += ' err'; st.textContent = 'Sujet illisible : préviens ton professeur.'; return; }
+      st.textContent = ''; S.ticket = d.ticket; demarrer('evaluation', banque, { graine: d.graine, brouillon: d.brouillon, reprise: d.reprise });
+    }).catch(() => { $('b-eval').disabled = false; st.className += ' err'; st.textContent = 'Le serveur ne répond pas. Réessaie.'; });
+  });
+  $('b-envoi').addEventListener('click', envoyer);
+  $('quiz').addEventListener('input', majProgression); $('quiz').addEventListener('change', majProgression);
+  window.addEventListener('beforeunload', (e) => { if (S.questions.length && !S.envoye && S.mode === 'evaluation') { e.preventDefault(); e.returnValue = ''; } });
+
+  /* =======================================================================
+     ESPACE ENSEIGNANT : tableau de bord (consultations, entraînements, évaluations, erreurs)
+     ======================================================================= */
+  $('b-ens').addEventListener('click', () => { $('carte-ens').hidden = false; $('carte-ens-lien').hidden = true; $('c-mdp').focus(); });
+  $('b-ens-ok').addEventListener('click', () => {
+    const st = $('st-ens'); st.className = 'status';
+    if (!RELIEE) { st.className += ' err'; st.textContent = 'La page n’est pas encore reliée au Google Sheet.'; return; }
+    st.textContent = 'Vérification…';
+    appel({ action: 'ensConnexion', mdp: $('c-mdp').value }).then((d) => {
+      if (!d || !d.ok) { st.className += ' err'; st.textContent = (d && d.msg) || 'Mot de passe incorrect.'; return; }
+      S.ens = d.jeton; $('c-mdp').value = ''; st.textContent = ''; $('ens-login').hidden = true; chargerTB();
+    }).catch(() => { st.className += ' err'; st.textContent = 'Le serveur ne répond pas.'; });
+  });
+  let TB = null, ongletTB = 'eleves', EP = null;
+  function chargerEpreuve(op, id) {
+    return appel({ action: 'epreuve', jeton: S.ens, op: op || 'etat', id: id || '' }).then((d) => {
+      if (d && d.ok) { EP = d; EP.msg = op === 'fermer' ? `Épreuve terminée : ${d.ramassees} copie${d.ramassees > 1 ? 's' : ''} ramassée${d.ramassees > 1 ? 's' : ''}.` : op === 'ouvrir' ? 'Épreuve rouverte.' : op === 'autoriser' ? 'Reprise autorisée : l’élève peut se reconnecter avec le code du jour.' : ''; }
+      else EP = { erreur: (d && d.msg) || 'Erreur' };
+      rendreTB();
+    }).catch(() => { EP = { erreur: 'Le serveur ne répond pas.' }; rendreTB(); });
+  }
+  function carteEpreuve() {
+    if (!EP) return '<div class="card"><div class="label">Épreuve du jour</div><p class="small muted">Chargement…</p></div>';
+    if (EP.erreur) return `<div class="card"><div class="label">Épreuve du jour</div><p class="status err">${esc(EP.erreur)}</p></div>`;
+    const fermee = EP.etat === 'fermee', n = (st) => EP.eleves.filter((e) => e.statut === st).length;
+    const lignes = EP.eleves.map((e) => `<tr><td><b>${esc(e.prenom)} ${esc(e.nom)}</b><br><span class="small muted">${esc(e.classe)}</span></td><td>${esc(e.statut)}</td><td class="small">${date(e.maj)}</td><td>${e.statut === 'ramassée' ? `<button type="button" class="btn sec" data-aut="${esc(e.id)}">Autoriser la reprise</button>` : ''}${EP.autorises.indexOf(e.id) >= 0 ? ' <span class="pastille">reprise autorisée</span>' : ''}</td></tr>`).join('');
+    return `<div class="card"><div class="label">Épreuve du jour · ${fermee ? '<span class="pastille">terminée</span>' : '<span class="pastille" style="background:#dff3e4;color:#1d6b3a">ouverte</span>'}</div>
+      <div class="kpis"><div><b>${n('en cours')}</b><span>copies en cours</span></div><div><b>${n('rendue')}</b><span>rendues par les élèves</span></div><div><b>${n('ramassée')}</b><span>ramassées</span></div></div>
+      ${EP.msg ? `<p class="status">${esc(EP.msg)}</p>` : ''}
+      <div class="actions">${fermee ? '<button type="button" class="btn sec" data-ep="ouvrir">Rouvrir l’épreuve (autre classe)</button>' : '<button type="button" class="btn" data-ep="fermer">Terminer l’épreuve et ramasser les copies</button>'}<button type="button" class="btn sec" data-ep="etat">Actualiser</button></div>
+      <p class="small muted">Tant que l’épreuve est ouverte, un élève qui ferme la page peut revenir (avec le code du jour) et retrouver sa copie. « Terminer » rend toutes les copies non envoyées avec les réponses enregistrées, et plus rien ne peut être repris sauf autorisation individuelle ci-dessous. L’état se remet à « ouverte » le lendemain.</p>
+      ${lignes ? `<div class="scroll"><table class="tb"><tr><th>Élève</th><th>Copie</th><th>Dernière sauvegarde</th><th></th></tr>${lignes}</table></div>` : '<p class="small muted">Aucun élève n’a ouvert le sujet aujourd’hui.</p>'}</div>`;
+  }
+  function chargerTB() {
+    $('ens-tb').hidden = false; $('ens-tb').innerHTML = '<p class="status">Chargement du tableau de bord…</p>';
+    appel({ action: 'tableauBord', jeton: S.ens }).then((d) => {
+      if (!d || !d.ok) { $('ens-tb').innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; if (d && d.msg === 'SESSION') { $('ens-login').hidden = false; $('ens-tb').hidden = true; } return; }
+      TB = d; rendreTB(); chargerEpreuve('etat');
+    }).catch(() => { $('ens-tb').innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
+  }
+  const barre = (pc) => `<div class="barre"><i style="width:${Math.max(0, Math.min(100, pc || 0))}%"></i></div>`;
+  const date = (t) => (t ? new Date(t).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—');
+  const nb = (x) => (x == null || x === '' ? '—' : v2(x));
+  function rendreTB() {
+    const d = TB, k = d.synthese;
+    let h = carteEpreuve() + `<div class="kpis"><div><b>${k.eleves}</b><span>élèves connectés</span></div><div><b>${k.entrainements}</b><span>entraînements corrigés</span></div>
+      <div><b>${nb(k.moyEntr)}</b><span>moyenne entraînement /20</span></div><div><b>${k.copies}</b><span>copies notées</span></div><div><b>${nb(k.moyEval)}</b><span>moyenne évaluation /20</span></div></div>
+      <div class="tabs" style="margin-top:14px">${[['eleves', 'Élèves'], ['questions', 'Questions'], ['erreurs', 'Erreurs'], ['activite', 'Consultations']].map(([c, t]) => `<button type="button" class="tab${ongletTB === c ? ' active' : ''}" data-tb="${c}">${t}</button>`).join('')}</div><div id="tb-contenu"></div>
+      <div class="actions"><button type="button" class="btn sec" id="b-tb-maj">Actualiser</button></div><p class="small muted" style="text-align:center">Mis à jour : ${date(d.genere)}. Les mêmes informations sont dans le Google Sheet (onglets « Tableau de bord », « Erreurs », « Consultations »).</p>`;
+    $('ens-tb').innerHTML = h;
+    $('ens-tb').querySelectorAll('[data-tb]').forEach((b) => b.addEventListener('click', () => { ongletTB = b.dataset.tb; rendreTB(); }));
+    $('b-tb-maj').addEventListener('click', chargerTB);
+    $('ens-tb').querySelectorAll('[data-ep]').forEach((b) => b.addEventListener('click', () => {
+      const op = b.dataset.ep;
+      if (op === 'fermer' && !confirm('Terminer l’épreuve ? Toutes les copies non envoyées seront rendues avec les réponses enregistrées, et les élèves ne pourront plus rien modifier.')) return;
+      b.disabled = true; chargerEpreuve(op);
+    }));
+    $('ens-tb').querySelectorAll('[data-aut]').forEach((b) => b.addEventListener('click', () => {
+      if (!confirm('Autoriser cet élève à reprendre sa copie ? La copie ramassée sera retirée des résultats et il pourra continuer à partir de ses réponses enregistrées.')) return;
+      b.disabled = true; chargerEpreuve('autoriser', b.dataset.aut);
+    }));
+    const c = $('tb-contenu');
+    if (ongletTB === 'eleves') {
+      c.innerHTML = `<p class="small muted">Clique sur un élève pour voir ses tentatives et ses erreurs.</p><div class="scroll"><table class="tb"><tr><th>Élève</th><th>Connexions</th><th>Entraînements</th><th>Moy. entr.</th><th>Meilleure</th><th>Temps entr.</th><th>Évaluation</th><th>Sorties</th><th>Erreur la plus fréquente</th></tr>
+        ${d.eleves.map((e, i) => `<tr class="clic" data-i="${i}"><td><b>${esc(e.prenom)} ${esc(e.nom)}</b><br><span class="small muted">${esc(e.classe)} · vu ${date(e.derniere)}</span></td><td>${e.connexions}</td><td>${e.nbEntr}</td><td>${nb(e.moyEntr)}</td><td>${nb(e.meilleure)}</td><td>${e.tempsEntrMin} min</td><td>${e.noteEval != null ? '<b>' + v2(e.noteEval) + '</b>' : '<span class="muted">—</span>'}</td><td>${e.sortiesEval != null ? e.sortiesEval : '—'}</td><td class="small">${esc(e.erreurFreq || '—')}</td></tr>`).join('')}</table></div><div id="tb-detail"></div>`;
+      c.querySelectorAll('tr.clic').forEach((tr) => tr.addEventListener('click', () => detailEleve(d.eleves[+tr.dataset.i])));
+    }
+    if (ongletTB === 'questions') {
+      c.innerHTML = `<div class="scroll"><table class="tb"><tr><th>Question</th><th>Entraînement</th><th></th><th>Évaluation</th><th></th><th>Variantes les plus ratées</th></tr>
+        ${d.questions.map((q) => `<tr><td><b>${q.slot}</b> ${esc(q.titre)}</td><td>${nb(q.pcEntr)} %<br><span class="small muted">${q.nEntr} rép.</span></td><td>${barre(q.pcEntr)}</td><td>${nb(q.pcEval)} %<br><span class="small muted">${q.nEval} rép.</span></td><td>${barre(q.pcEval)}</td><td class="small">${q.pires.map((p) => esc(p.v) + ' (' + p.pc + ' %)').join('<br>') || '—'}</td></tr>`).join('')}</table></div>`;
+    }
+    if (ongletTB === 'erreurs') {
+      const max = Math.max(1, ...d.natures.map((n) => n.n));
+      c.innerHTML = `<div class="label">Nature des erreurs (toutes tentatives)</div><div class="scroll"><table class="tb"><tr><th>Nature</th><th>Nombre</th><th></th><th>Questions les plus touchées</th></tr>
+        ${d.natures.map((n) => `<tr><td>${esc(n.nature)}</td><td>${n.n}</td><td style="width:30%">${barre(100 * n.n / max)}</td><td class="small">${esc(n.questions)}</td></tr>`).join('')}</table></div>
+        <div class="label" style="margin-top:16px">Dernières erreurs</div><div class="scroll"><table class="tb"><tr><th>Date</th><th>Élève</th><th>Question</th><th>Nature</th><th>Réponse → attendu</th></tr>
+        ${d.dernieresErreurs.map((e) => `<tr><td class="small">${date(e.date)}<br><span class="pastille">${esc(e.mode)}</span></td><td>${esc(e.eleve)}</td><td>${esc(e.question)}<br><span class="small muted">${esc(e.champ)}</span></td><td>${esc(e.nature)}</td><td class="small">${esc(e.reponse)} → <b>${esc(e.attendu)}</b></td></tr>`).join('')}</table></div>`;
+    }
+    if (ongletTB === 'activite') {
+      c.innerHTML = `<div class="scroll"><table class="tb"><tr><th>Date</th><th>Élève</th><th>Événement</th><th>Détail</th></tr>
+        ${d.activite.map((a) => `<tr><td class="small">${date(a.date)}</td><td>${esc(a.eleve)}</td><td>${esc(a.evenement)}</td><td class="small">${esc(a.detail)}</td></tr>`).join('')}</table></div>`;
+    }
+  }
+  function detailEleve(e) {
+    const z = $('tb-detail'); z.innerHTML = '<p class="status">Chargement…</p>';
+    appel({ action: 'detailEleve', jeton: S.ens, id: e.id }).then((d) => {
+      if (!d || !d.ok) { z.innerHTML = `<p class="status err">${esc((d && d.msg) || 'Erreur')}</p>`; return; }
+      z.innerHTML = `<div class="card"><div class="label">${esc(e.prenom)} ${esc(e.nom)} · ${esc(e.classe)}</div>
+        <div class="scroll"><table class="tb"><tr><th>Date</th><th>Mode</th><th>Note /20</th><th>Durée</th><th>Sorties</th><th>Erreurs</th></tr>
+        ${d.tentatives.map((t) => `<tr><td class="small">${date(t.date)}</td><td>${esc(t.mode)}</td><td><b>${v2(t.note)}</b></td><td>${nb(t.duree)} min</td><td>${t.sorties}</td><td>${t.nbErreurs}</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Aucune tentative</td></tr>'}</table></div>
+        <div class="label" style="margin-top:12px">Erreurs</div><div class="scroll"><table class="tb"><tr><th>Date</th><th>Question</th><th>Nature</th><th>Réponse → attendu</th></tr>
+        ${d.erreurs.map((x) => `<tr><td class="small">${date(x.date)}<br><span class="pastille">${esc(x.mode)}</span></td><td>${esc(x.question)}<br><span class="small muted">${esc(x.champ)}</span></td><td>${esc(x.nature)}</td><td class="small">${esc(x.reponse)} → <b>${esc(x.attendu)}</b></td></tr>`).join('') || '<tr><td colspan="4" class="muted">Aucune erreur enregistrée</td></tr>'}</table></div></div>`;
+      z.scrollIntoView({ behavior: 'smooth' });
+    }).catch(() => { z.innerHTML = '<p class="status err">Le serveur ne répond pas.</p>'; });
+  }
+
+  /* ---------- au chargement ---------- */
+  const cl = lireL('seq6.classe'); if (cl) $('c-classe').value = cl;
+  if (!RELIEE) $('zone-apercu').hidden = false;
+  const j = lire('seq6.jeton'), el = lire('seq6.eleve');
+  if (RELIEE && j && el) { try { ouvrirSession({ jeton: j, eleve: JSON.parse(el) }); } catch (e) { /* on redemande */ } }
+  if (FICHIER_LOCAL && RELIEE) { $('st-connexion').className = 'status err'; $('st-connexion').textContent = 'Page ouverte comme fichier téléchargé : certains navigateurs (iPhone, Brave) bloquent alors la connexion. Ouvre le LIEN donné par ton professeur.'; }
+
+  window.__seq6 = { K: K, S: S, corrigerTout: corrigerTout, demarrer: demarrer, BANQUE_ENTR: BANQUE_ENTR };
+})();
+</script>
+</body>
+</html>
